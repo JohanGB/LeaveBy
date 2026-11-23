@@ -1,0 +1,25 @@
+# Tarifa y ventana de trasbordo (regla versionada; nunca escrita a mano en el código).
+# estado: verificado | por_verificar
+
+tarifas:
+  - vigente_desde: "2026-01-14"
+    vigente_hasta: null
+    valor_cop: 3550
+    aplica_a: [troncal, zonal, cable]
+    fuente: "https://bogota.gov.co/mi-ciudad/movilidad/tarifa-transmilenio-transmicable-y-transmizonal-2026-bogota (9-ene-2026)"
+    cita: "A partir del 14 de enero de 2026 entrará en vigencia la nueva tarifa ... será de $3.550"
+    contraste_gtfs: "fare_attributes.txt del GTFS 42bb5cbc8efb: price=3550, currency_type=COP"
+    estado: verificado
+    verificado_el: "2026-11-23"
+
+trasbordo:
+  - vigente_desde: "2026-01-14"
+    vigente_hasta: null
+    ventana_min: 125
+    costo_cop: 0
+    requiere: tarjeta_personalizada
+    fuente: "https://bogota.gov.co/mi-ciudad/movilidad/tarifa-transmilenio-transmicable-y-transmizonal-2026-bogota (9-ene-2026)"
+    cita: "los transbordos gratis en un tiempo de 125 minutos solo se pueden hacer con las tarjetas personalizadas"
+    contraste_gtfs: "fare_attributes.txt: transfer_duration=7500 s (= 125 min); transfers vacío"
+    estado: verificado
+    verificado_el: "2026-11-23"

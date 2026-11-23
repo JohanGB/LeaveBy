@@ -1,0 +1,31 @@
+# Cierres, suspensiones y estaciones temporales que distorsionan la historia (regla versionada).
+# Los modelos excluyen o marcan estos periodos; el código nunca los escribe a mano.
+# estado: verificado | por_verificar
+
+cierres:
+  - id: pradera_oriente_occidente_2025
+    estacion_gtfs: "5105"
+    alcance: "vagones sentido oriente-occidente (vagón 1: F23, F51 a Portal Américas; M51, J23 al Eje Ambiental y la Séptima)"
+    desde: "2025-02-22"
+    hasta: "2026-01-09"          # operación completa desde el sábado 10-ene-2026
+    parcial:
+      - {desde: "2025-10-04", nota: "vuelve el vagón 2"}
+    causa: "socavación asociada a redes del acueducto"
+    fuente: "https://bogota.gov.co/mi-ciudad/movilidad/transmilenio-bogota-estacion-pradera-retoma-operacion-con-vagon-1 (10-ene-2026)"
+    estado: verificado
+    verificado_el: "2026-11-23"
+
+  - id: eje_ambiental_2024
+    estaciones_gtfs: ["14005", "14004"]   # Las Aguas, Museo del Oro
+    alcance: "estaciones cerradas por rehabilitación del carril del Eje Ambiental"
+    desde: null                  # el prompt dice junio de 2024; la fuente leída NO da la fecha de cierre
+    hasta: "2024-08-11"          # se reabren el 12-ago-2024
+    fuente: "https://bogota.gov.co/mi-ciudad/movilidad/movilidad-en-bogota-en-servicio-estaciones-museo-del-oro-y-las-aguas (13-ago-2024)"
+    estado: por_verificar        # falta la fecha de cierre; se puede inferir de las salidas de jun-ago 2024
+    verificado_el: "2026-11-23"
+
+estaciones_temporales:
+  - id: caracas_obras_metro
+    estaciones_gtfs: ["9116"]    # Av. 39 aparece en el GTFS 42bb5cbc8efb con andenes "-T"
+    nota: "Estaciones temporales de la Av. Caracas por obras del metro (Av. 39, Flores). Fechas por confirmar."
+    estado: por_verificar
