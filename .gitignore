@@ -1,0 +1,22 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+
+# Datos: crudos inmutables y grabación del Realtime (fuera de git; se versionan los manifiestos)
+data/raw/
+data/rt/
+data/procesado/
+data/privado/
+data/muestras/
+
+# Secretos (sal para re-cifrar identificadores, si algún día se usa): nunca en el repositorio
+*.sal
+.env
+secretos/
+
+# Viajes propios del autor: privados
+config/viajes_propios*.yaml

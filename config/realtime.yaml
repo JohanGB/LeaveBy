@@ -1,0 +1,24 @@
+# Configuración del grabador del GTFS Realtime de TRANSMILENIO (`python -m salgo.grabador`).
+# Revisión: 23-nov-2026 (docs/fase0_datos.md, sección 2).
+#
+# El feed no guarda historia: solo existe lo que se graba. Cada lectura queda en el registro de
+# lecturas, también las fallidas ("sin dato"), para medir la cobertura.
+
+feed:
+  posiciones: "https://gtfs.transmilenio.gov.co/positions.pb"
+  alertas: "https://gtfs.transmilenio.gov.co/alerts.pb"
+  # tripupdates.pb NO se graba: pesa unos 8 MB por lectura (≈23 GB/día) y solo trae un retraso por
+  # viaje, sin paradas (verificado el 23-nov-2026; ver docs/fase0_datos.md).
+  pagina: "https://gtfs.transmilenio.gov.co/"
+
+intervalo_s: 30            # una lectura cada 30 s, alineada al reloj (no más rápido)
+alertas_cada_n: 10         # alertas cada 10 lecturas (5 min); se guardan solo si cambian
+tiempo_espera_s: 20        # tiempo máximo por petición
+atraso_max_s: 300          # se descarta la posición cuyo reloj va más de 5 min atrás de la lectura
+encabezado_viejo_s: 300    # si el encabezado del feed tiene más de 5 min, la lectura es "congelado"
+vaciar_cada_s: 300         # cada 5 min se escribe una parte en disco (lo máximo que se pierde si se cae)
+zstd_nivel_parte: 3
+zstd_nivel_dia: 9
+servicio_desde_h: 4        # ventana de servicio para la cobertura "en servicio" (04:00 a 24:00)
+servicio_hasta_h: 24
+user_agent: "salgo-grabador/0.1 (proyecto personal; datos abiertos de TRANSMILENIO)"
