@@ -21,4 +21,4 @@ franjas_prueba:
   manana: {llegar_antes_de: "07:30"}
   tarde:  {llegar_antes_de: "18:30"}
 
-favoritos: []   # por_confirmar (decisión 9.3 del autor)
+favoritos: []   # D-018: el autor no tiene pares fijos; la página permite escoger cualquier par

@@ -378,6 +378,14 @@ terreno sale de posiciones cada 30–60 s: la hora de llegada a una parada tiene
 
 ## 9. Qué necesita el autor
 
+> **Actualización (23-nov-2026, respuestas del autor):**
+> - El grabador corre con tarea programada en su PC (D-016).
+> - La consola de Google tampoco le deja listar el bucket ("Se requieren permisos adicionales…
+>   storage.objects.list"), así que queda el derecho de petición (`docs/peticion_validaciones.md`,
+>   D-017).
+> - El nombre del repositorio es LeaveBy (D-015) y no hay pares favoritos fijos (D-018).
+> - La licencia del GTFS es CC BY-SA 4.0 según Datos Abiertos Bogotá (R8 resuelto en parte; D-007).
+
 1. **Validaciones:** entre en https://console.cloud.google.com/storage/browser/validaciones_tmsa con su
    cuenta de Google y diga si puede ver los archivos.
    - Si puede, baje 3 días por componente: un martes hábil, un sábado y un domingo o festivo, por

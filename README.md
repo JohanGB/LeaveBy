@@ -1,4 +1,4 @@
-# ¿A qué hora salgo? — TransMilenio troncal y SITP zonal
+# LeaveBy — ¿A qué hora salgo? (TransMilenio troncal y SITP zonal)
 
 **"Si tengo que llegar a X a tal hora, ¿a qué hora salgo y por dónde me voy?"** La respuesta que busca
 el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 de cada 10 días como hoy".
@@ -21,7 +21,8 @@ el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 d
 
 - **Realtime:** unos 5.000 vehículos, con parada en el 98,8 % de las posiciones. Los `trip_id` troncales
   no cruzan con el GTFS: los tiempos se reconstruyen por ruta y parada.
-- **Validaciones TuLlave:** bloqueadas para descarga anónima (403) al menos desde el 19-nov-2026.
+- **Validaciones TuLlave:** bloqueadas (403, también con sesión de Google) al menos desde el 19-nov-2026.
+  Se pidieron formalmente a TRANSMILENIO.
 - **Salidas troncales:** disponibles de may-2020 a nov-2024; su lectura cuadra al 100 % con el total
   del archivo.
 - **GTFS:** 169 versiones archivadas desde 2020. Entre dos versiones solo se conserva el 27 % de los
@@ -35,7 +36,8 @@ python -m venv .venv
 pip install -e .[dev]
 ```
 
-`data/raw/`, `data/rt/` y `data/procesado/` no se versionan; los manifiestos sí.
+`data/raw/`, `data/rt/` y `data/procesado/` no se versionan; los manifiestos sí. El repositorio se
+llama **LeaveBy**; el paquete de Python, **`salgo`**.
 
 ## Fuentes
 

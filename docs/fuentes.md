@@ -7,9 +7,9 @@ SHA-256), y la grabación del Realtime en `data/manifest_rt.json`.
 
 | Fuente | URL | Licencia (y dónde se leyó) | Estado |
 |---|---|---|---|
-| GTFS estático vigente | https://gtfs.transmilenio.gov.co/GTFS.zip | **No declarada** en gtfs.transmilenio.gov.co. El sitio de TRANSMILENIO tiene el pie "Todos los derechos reservados - Prohibida su reproducción parcial o total". La nota de la Alcaldía (4-nov-2026) apoya la apertura en la Ley 1712 de 2014 | Descargado |
-| GTFS estático, archivo de versiones | https://storage.googleapis.com/gtfs-estaticos/GTFS_AAAAMMDD.zip (y `GTFS-AAAA-MM-DD.zip`), listado en el portal ArcGIS | No declarada en los ítems | 169 versiones; 1 descargada |
-| GTFS Realtime | https://gtfs.transmilenio.gov.co/{positions,alerts,tripupdates}.pb | No declarada (igual que el GTFS) | Grabándose desde el 23-nov-2026, 13:18 |
+| GTFS estático vigente | https://gtfs.transmilenio.gov.co/GTFS.zip | **CC BY-SA 4.0**: así figura el conjunto "Especificación GTFS (General Transport Feed Specification) - SITP" en Datos Abiertos Bogotá (API CKAN, modificado el 18-dic-2023), que enlaza los GTFS del portal ArcGIS. gtfs.transmilenio.gov.co no declara licencia, y el sitio de TRANSMILENIO tiene el pie "Todos los derechos reservados" | Descargado |
+| GTFS estático, archivo de versiones | https://storage.googleapis.com/gtfs-estaticos/GTFS_AAAAMMDD.zip (y `GTFS-AAAA-MM-DD.zip`), listado en el portal ArcGIS | CC BY-SA 4.0 (el mismo conjunto del portal de Bogotá) | 169 versiones; 1 descargada |
+| GTFS Realtime | https://gtfs.transmilenio.gov.co/{positions,alerts,tripupdates}.pb | No declarada. Se asume la misma del GTFS (CC BY-SA 4.0) **[SIN CONFIRMAR]** | Grabándose desde el 23-nov-2026, 13:18 |
 | Validaciones diarias SITP | https://datosabiertos.bogota.gov.co/dataset/validaciones-diarias-sitp → https://storage.googleapis.com/validaciones_tmsa/validaciones_diarias.html | **CC BY 4.0** (`license_id` en la API CKAN del portal) | **Bloqueado (403)** |
 | Validaciones mensuales por franja | https://datosabiertos.bogota.gov.co/dataset/validaciones-mensuales-del-sitp-por-franja-horaria | **CC BY-SA 4.0** (API CKAN) | Mismo bucket, bloqueado |
 | Consolidado de salidas troncales por franja | https://datosabiertos.bogota.gov.co/dataset/consolidado-de-salidas-sistema-troncal-por-franja-horaria | **CC BY 4.0** (API CKAN) | 2 meses descargados (oct y nov de 2024) |

@@ -38,9 +38,13 @@ Motivo: ~8 MB por lectura (≈23 GB/día) y solo un `delay` por viaje, sin parad
 se quiere una muestra horaria. Estado: vigente.
 
 **D-007 · No se redistribuyen datos crudos; se publican derivados con cita.**
-Motivo: el GTFS y el Realtime no declaran licencia; las validaciones traen seudónimos de tarjeta.
-`data/raw/`, `data/rt/` y `data/procesado/` están fuera de git; los manifiestos sí se versionan.
-Estado: vigente. Antes de publicar se pregunta a TRANSMILENIO por la licencia del GTFS.
+Motivo: las validaciones traen seudónimos de tarjeta, y el Realtime no declara licencia. `data/raw/`,
+`data/rt/` y `data/procesado/` están fuera de git; los manifiestos sí se versionan. Estado: vigente.
+
+**Actualización (23-nov-2026):** el GTFS es **CC BY-SA 4.0** según Datos Abiertos Bogotá. Lo que se
+publique derivado del GTFS (horarios, tiempos y la página) se publica con **CC BY-SA 4.0** y con la cita
+"Fuente: TRANSMILENIO S.A: www.transmilenio.gov.co". El código puede llevar otra licencia (se decide
+al publicar).
 
 **D-008 · La versión de un GTFS es el SHA-256 del zip (12 caracteres).**
 Motivo: `feed_version` vale siempre "1". Cada versión se convierte a parquet en
@@ -72,17 +76,49 @@ pyarrow. Estado: vigente.
 Motivo: mismo autor y mismo estándar (idempotente, inmutable, versiones con sufijo `__AAAAMMDD`). Estado:
 vigente.
 
+## Respuestas del autor (23-nov-2026)
+
+**D-015 · Nombre público del repositorio: LeaveBy.**
+El paquete de Python sigue siendo `salgo` (como en NowMarket / `mercado_al_dia`). Los comandos no
+cambian. Estado: vigente.
+
+**D-016 · El grabador corre en el PC del autor con tarea programada (opción a).**
+El autor delegó la elección.
+- Tarea `salgo-grabador` registrada el 23-nov-2026 a las 14:27: al iniciar sesión y cada 15 min.
+- Probada: cuando el grabador ya corre, la instancia nueva sale con código 0 por el candado.
+- **Huecos medidos el primer día:** el portátil, en batería, entró en suspensión moderna de 13:42:53 a
+  13:48:45 y de 13:48:55 a 14:15:32 (eventos 506/507 de Kernel-Power).
+- En batería la suspensión llega a los 5 min de inactividad; enchufado está en "nunca". No se cambió la
+  configuración de energía.
+- Regla práctica: **dejar el equipo enchufado**.
+
+La opción (b), la nube, queda como respaldo si la cobertura en servicio baja del 80 %. Estado: vigente.
+
+**D-017 · Validaciones: derecho de petición y, mientras tanto, perfiles con salidas.**
+El autor tampoco puede listar el bucket con su cuenta de Google ("Se requieren permisos adicionales…
+storage.objects.list"). No hay copias en Kaggle, Hugging Face ni Zenodo. Plan:
+- (1) Petición a TRANSMILENIO: borrador en `docs/peticion_validaciones.md`.
+- (2) La fase 1 hace el perfil de la estación con las **salidas** troncales de 2020–2024, rotulado
+  "salidas, no entradas; datos hasta nov-2024".
+- (3) La fase 2-A (demanda) y la 2-D (destino inferido) quedan en pausa hasta tener validaciones.
+- (4) Se adelantan 2-B y 2-C en cuanto haya semanas grabadas.
+
+Estado: vigente.
+
+**D-018 · Sin pares favoritos fijos por ahora.**
+El autor dice que sus viajes son muy variables. La página deja escoger cualquier par de estaciones; se
+precalculan solo los pares de prueba. `config/pares.yaml` → `favoritos: []`. Estado: vigente; se revisa
+en la fase 3.
+
 ## Pendientes del autor
 
-**P-1 · Dónde corre el grabador (9.1).** Por defecto (a), el PC con tarea programada. Hoy corre como
-proceso suelto: se detiene al reiniciar si no se registra la tarea.
+**P-1 · ~~Dónde corre el grabador~~** → D-016.
 
-**P-2 · Acceso a las validaciones.** Probar la consola de Google Cloud con su cuenta; si falla, hacer
-una petición formal a TRANSMILENIO.
+**P-2 · Enviar la petición de validaciones** (`docs/peticion_validaciones.md`) y anotar la respuesta.
 
-**P-3 · Nombre público del repositorio (9.2).** Propuestas: "salgo" o "LeaveBy".
+**P-3 · ~~Nombre del repositorio~~** → D-015 (LeaveBy).
 
-**P-4 · Pares favoritos y horas (9.3)**, en `config/pares.yaml`.
+**P-4 · ~~Pares favoritos~~** → D-018 (ninguno fijo por ahora).
 
 **P-5 · Registro privado de viajes propios (9.4).**
 
