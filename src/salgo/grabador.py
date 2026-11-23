@@ -66,8 +66,8 @@ ESQUEMA_POSICIONES = pa.schema([
     ("viaje_inicio", pa.string()),      # HH:MM:SS del horario (puede pasar de 24 h)
     ("viaje_fecha", pa.string()),       # AAAAMMDD del día de servicio
     ("relacion", pa.int8()),            # schedule_relationship del viaje
-    ("lat", pa.float64()),
-    ("lon", pa.float64()),
+    ("lat", pa.float32()),           # el protobuf usa float de 32 bits: no se pierde precisión
+    ("lon", pa.float32()),
     ("parada_id", pa.string()),
     ("secuencia", pa.int32()),          # current_stop_sequence (puede faltar)
 ])
