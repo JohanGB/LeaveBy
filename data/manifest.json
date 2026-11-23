@@ -1,5 +1,5 @@
 {
-  "actualizado_utc": "2026-11-23T18:26:01Z",
+  "actualizado_utc": "2026-11-23T18:32:16Z",
   "archivos": {
     "arcgis/estaciones_troncales.geojson": {
       "bytes": 109833,
@@ -33,6 +33,17 @@
       "sha256": "42bb5cbc8efb70690d4f871999eca2e53ce0668f095bdaf11bb5b6053d122c21",
       "tipo": "zip",
       "url": "https://gtfs.transmilenio.gov.co/GTFS.zip"
+    },
+    "lluvia/era5_bogota_2024_11.json": {
+      "bytes": 17554,
+      "destino": "lluvia/era5_bogota_2024_11.json",
+      "fecha_descarga_utc": "2026-11-23T18:32:16Z",
+      "id": "lluvia_era5_2024_11",
+      "origen": "descarga",
+      "pagina_origen": "https://open-meteo.com/en/docs/historical-weather-api",
+      "sha256": "a781c423f6384577b28779975a852776eece033f0d8344e137b2cfa6c6c4481f",
+      "tipo": "json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=4.61&longitude=-74.08&start_date=2024-11-01&end_date=2024-11-30&hourly=precipitation&models=era5&timezone=America%2FBogota"
     },
     "lluvia/observada_bogota_2024_11.json": {
       "bytes": 17564,

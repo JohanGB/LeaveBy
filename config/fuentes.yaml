@@ -87,6 +87,15 @@ fuentes:
     tipo: json
     activo: true
 
+  - id: lluvia_era5_2024_11
+    descripcion: "Lluvia horaria del reanálisis ERA5 pedido explícitamente (models=era5), Bogotá centro, noviembre de 2024. El 'best_match' del archivo resultó idéntico al pronóstico del día 0, así que no sirve como oráculo."
+    url: "https://archive-api.open-meteo.com/v1/archive?latitude=4.61&longitude=-74.08&start_date=2024-11-01&end_date=2024-11-30&hourly=precipitation&models=era5&timezone=America%2FBogota"
+    pagina_origen: "https://open-meteo.com/en/docs/historical-weather-api"
+    licencia: "CC BY 4.0 (Open-Meteo); ERA5: Copernicus Climate Change Service"
+    destino: "lluvia/era5_bogota_2024_11.json"
+    tipo: json
+    activo: true
+
   - id: lluvia_pronosticada_2024_11
     descripcion: "Lluvia horaria PRONOSTICADA tal como se conocía 1 y 7 días antes (Open-Meteo Previous Runs), Bogotá centro, noviembre de 2024. Es la versión que usa la validación."
     url: "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=4.61&longitude=-74.08&start_date=2024-11-01&end_date=2024-11-30&hourly=precipitation,precipitation_previous_day1,precipitation_previous_day2,precipitation_previous_day7&timezone=America%2FBogota"

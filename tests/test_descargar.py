@@ -198,7 +198,7 @@ def test_config_del_proyecto_es_valida():
     raiz = Path(__file__).resolve().parents[1]
     config = d.cargar_config(raiz / "config" / "fuentes.yaml")
     activas = [f for f in config["fuentes"] if f["activo"]]
-    assert len(activas) == 8
+    assert len(activas) == 9
     # trazabilidad: cada fuente dice dónde se publicó y con qué licencia
     assert all(f.get("pagina_origen") and f.get("licencia") for f in config["fuentes"])
     assert all(f["url"].startswith("https://") for f in activas)

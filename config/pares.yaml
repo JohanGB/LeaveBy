@@ -1,0 +1,24 @@
+# Pares origen-destino.
+# - pares_prueba: obligatorios (prompt maestro, sección 2), en ambos sentidos, mañana y tarde.
+# - favoritos: DECISIÓN DEL AUTOR (sección 9.3), con su hora de llegada habitual. Por confirmar.
+# Las estaciones se identifican por el stop_id de la estación (location_type=1) del GTFS, que coincide
+# con el código de 5 dígitos de las salidas troncales y con num_est de ArcGIS (fase0_datos.md, §4).
+
+estaciones_prueba:
+  portal_80:   {gtfs_stop_id: "4000",  nombre: "Portal 80"}
+  las_aguas:   {gtfs_stop_id: "14005", nombre: "Las Aguas - Centro Colombo Americano"}
+  pradera:     {gtfs_stop_id: "5105",  nombre: "Pradera - Plaza Central"}
+
+pares_prueba:
+  - {origen: portal_80, destino: las_aguas}
+  - {origen: pradera,   destino: las_aguas}
+  - {origen: portal_80, destino: pradera}
+  # Viaje con trasbordo troncal <-> zonal: se fija en la fase 1 con el enrutador (candidato: Pradera
+  # troncal <-> paraderos zonales "Estación Pradera", stop_id 56144/56145).
+  - {origen: pradera, destino: null, estado: por_definir_fase_1, nota: "trasbordo troncal-zonal"}
+
+franjas_prueba:
+  manana: {llegar_antes_de: "07:30"}
+  tarde:  {llegar_antes_de: "18:30"}
+
+favoritos: []   # por_confirmar (decisión 9.3 del autor)
