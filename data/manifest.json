@@ -1,0 +1,94 @@
+{
+  "actualizado_utc": "2026-11-23T18:26:01Z",
+  "archivos": {
+    "arcgis/estaciones_troncales.geojson": {
+      "bytes": 109833,
+      "destino": "arcgis/estaciones_troncales.geojson",
+      "fecha_descarga_utc": "2026-11-23T18:25:59Z",
+      "id": "arcgis_estaciones_troncales",
+      "origen": "descarga",
+      "pagina_origen": "https://datosabiertos-transmilenio.hub.arcgis.com/ (ítem 'Estaciones Troncales de TRANSMILENIO', id 5365d814bbdd4062a59234eea7d70db7)",
+      "sha256": "174b385814367aab64930b0c52c9388a066afa037946c5f9f4b5e150b25025e1",
+      "tipo": "geojson",
+      "url": "https://gis.transmilenio.gov.co/arcgis/rest/services/ConsultaSubgerenciaPlanificacionSITP/Consulta_Planificacion_SITP/FeatureServer/2/query?where=1%3D1&outFields=*&f=geojson"
+    },
+    "gtfs/archivo/GTFS_20261027.zip": {
+      "bytes": 119305053,
+      "destino": "gtfs/archivo/GTFS_20261027.zip",
+      "fecha_descarga_utc": "2026-11-23T18:25:19Z",
+      "id": "gtfs_archivo_20261027",
+      "origen": "descarga",
+      "pagina_origen": "https://datosabiertos-transmilenio.hub.arcgis.com/ (ítem 'GTFS Estáticos 2026-10-27', id 6d0043cf1ba443a699bad973539a1422)",
+      "sha256": "f72c48df3d6461663dc0d47f2ba06191b6943ab9f37e5a1ed95fd73a4df7be12",
+      "tipo": "zip",
+      "url": "https://storage.googleapis.com/gtfs-estaticos/GTFS_20261027.zip"
+    },
+    "gtfs/gtfs_actual.zip": {
+      "bytes": 117917842,
+      "destino": "gtfs/gtfs_actual.zip",
+      "fecha_descarga_utc": "2026-11-23T18:24:56Z",
+      "id": "gtfs_actual",
+      "origen": "descarga",
+      "pagina_origen": "https://gtfs.transmilenio.gov.co/",
+      "sha256": "42bb5cbc8efb70690d4f871999eca2e53ce0668f095bdaf11bb5b6053d122c21",
+      "tipo": "zip",
+      "url": "https://gtfs.transmilenio.gov.co/GTFS.zip"
+    },
+    "lluvia/observada_bogota_2024_11.json": {
+      "bytes": 17564,
+      "destino": "lluvia/observada_bogota_2024_11.json",
+      "fecha_descarga_utc": "2026-11-23T18:26:00Z",
+      "id": "lluvia_observada_2024_11",
+      "origen": "descarga",
+      "pagina_origen": "https://open-meteo.com/en/docs/historical-weather-api",
+      "sha256": "14dccb1e27c4eb2b288330236edd207b51b5646ca9380064577347ffbdb63d0a",
+      "tipo": "json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=4.61&longitude=-74.08&start_date=2024-11-01&end_date=2024-11-30&hourly=precipitation&timezone=America%2FBogota"
+    },
+    "lluvia/pronosticada_bogota_2024_11.json": {
+      "bytes": 28563,
+      "destino": "lluvia/pronosticada_bogota_2024_11.json",
+      "fecha_descarga_utc": "2026-11-23T18:26:01Z",
+      "id": "lluvia_pronosticada_2024_11",
+      "origen": "descarga",
+      "pagina_origen": "https://open-meteo.com/en/docs/previous-runs-api",
+      "sha256": "23fb1189499bf3a65c27d4128f77d2fddf23c769dcb5b548fdaba97981b35cd4",
+      "tipo": "json",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=4.61&longitude=-74.08&start_date=2024-11-01&end_date=2024-11-30&hourly=precipitation,precipitation_previous_day1,precipitation_previous_day2,precipitation_previous_day7&timezone=America%2FBogota"
+    },
+    "salidas/metadatos_salidas.csv": {
+      "bytes": 1345,
+      "destino": "salidas/metadatos_salidas.csv",
+      "fecha_descarga_utc": "2026-11-23T18:25:58Z",
+      "id": "salidas_metadatos",
+      "origen": "descarga",
+      "pagina_origen": "https://datosabiertos.bogota.gov.co/dataset/consolidado-de-salidas-sistema-troncal-por-franja-horaria",
+      "sha256": "ba6069e7aae62a4fb0008edb89170b64556da09d4c703069be4eb05aac56e1e5",
+      "tipo": "csv",
+      "url": "https://datosabiertos.bogota.gov.co/dataset/fa3172c1-3c1a-4d7f-8445-a487c9357714/resource/094219cd-2581-491a-8991-3cb6ec089918/download/metadatos-consolidado-de-salidas-sistema-troncal.csv"
+    },
+    "salidas/salidas_franja_2024_10.csv": {
+      "bytes": 11114170,
+      "destino": "salidas/salidas_franja_2024_10.csv",
+      "fecha_descarga_utc": "2026-11-23T18:25:38Z",
+      "id": "salidas_franja_2024_10",
+      "origen": "descarga",
+      "pagina_origen": "https://datosabiertos.bogota.gov.co/dataset/consolidado-de-salidas-sistema-troncal-por-franja-horaria",
+      "sha256": "7d3e964c9241d4d5ce26be06606ce6f95a1210faddb02a857baf3de86871963e",
+      "tipo": "csv",
+      "url": "https://datosabiertos.bogota.gov.co/dataset/fa3172c1-3c1a-4d7f-8445-a487c9357714/resource/c3d3ac28-0cd3-4ac8-98d6-1f75148336ed/download/consolidado-de-salidas-sistema-troncal-por-franja-horaria-octubre-2024.csv"
+    },
+    "salidas/salidas_franja_2024_11.csv": {
+      "bytes": 11163603,
+      "destino": "salidas/salidas_franja_2024_11.csv",
+      "fecha_descarga_utc": "2026-11-23T18:25:52Z",
+      "id": "salidas_franja_2024_11",
+      "origen": "descarga",
+      "pagina_origen": "https://datosabiertos.bogota.gov.co/dataset/consolidado-de-salidas-sistema-troncal-por-franja-horaria",
+      "sha256": "7e8c27956a1739f4b8e11fbb72470721f8f8aa346fd6ad3afa8e925bbe4165a0",
+      "tipo": "csv",
+      "url": "https://datosabiertos.bogota.gov.co/dataset/fa3172c1-3c1a-4d7f-8445-a487c9357714/resource/7da651b0-f165-4634-beac-bff54e937440/download/consolidado-de-salidas-sistema-troncal-por-franja-horaria-noviembre-2024.csv"
+    }
+  },
+  "version": 1
+}

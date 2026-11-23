@@ -1,0 +1,112 @@
+# Fuentes públicas que descarga `python -m salgo.ingesta.descargar` (muestras de la fase 0).
+#
+# Cada fuente:
+#   id            identificador único
+#   descripcion   texto libre
+#   url           enlace exacto (salido de la página oficial indicada)
+#   pagina_origen página oficial donde aparece publicado el enlace
+#   licencia      licencia declarada por el publicador (y dónde se leyó)
+#   destino       ruta relativa dentro de data/raw/ ("/" también en Windows)
+#   tipo          zip | csv | json | geojson (valida que no llegó una página HTML de error)
+#   activo        true/false
+#
+# El GTFS Realtime NO está aquí: lo graba `python -m salgo.grabador` (config/realtime.yaml).
+# Revisión de enlaces: 23-nov-2026 (docs/fase0_datos.md).
+
+descarga:
+  tiempo_espera_s: 120
+  reintentos: 3
+  espera_entre_reintentos_s: 5
+  user_agent: "salgo/0.1 (descarga de datos abiertos; proyecto personal sin fines comerciales)"
+
+fuentes:
+  # ---------- GTFS estático ----------
+  - id: gtfs_actual
+    descripcion: "GTFS estático vigente de TRANSMILENIO (troncal, zonal, dual, cable). Se reemplaza a diario en la misma URL: usar --actualizar para guardar una versión nueva con sufijo __AAAAMMDD."
+    url: "https://gtfs.transmilenio.gov.co/GTFS.zip"
+    pagina_origen: "https://gtfs.transmilenio.gov.co/"
+    licencia: "No declarada en gtfs.transmilenio.gov.co (por confirmar). El portal ArcGIS de TRANSMILENIO autoriza 'el uso, aprovechamiento, transformación y análisis' en sus capas."
+    destino: "gtfs/gtfs_actual.zip"
+    tipo: zip
+    activo: true
+
+  - id: gtfs_archivo_20261027
+    descripcion: "GTFS estático archivado del 27-oct-2026 (versión anterior, para comparar identificadores entre versiones)"
+    url: "https://storage.googleapis.com/gtfs-estaticos/GTFS_20261027.zip"
+    pagina_origen: "https://datosabiertos-transmilenio.hub.arcgis.com/ (ítem 'GTFS Estáticos 2026-10-27', id 6d0043cf1ba443a699bad973539a1422)"
+    licencia: "No declarada en el ítem (por confirmar)"
+    destino: "gtfs/archivo/GTFS_20261027.zip"
+    tipo: zip
+    activo: true
+
+  # ---------- Salidas troncales (única verdad de salidas) ----------
+  - id: salidas_franja_2024_10
+    descripcion: "Consolidado de salidas del sistema troncal por franja horaria, octubre de 2024"
+    url: "https://datosabiertos.bogota.gov.co/dataset/fa3172c1-3c1a-4d7f-8445-a487c9357714/resource/c3d3ac28-0cd3-4ac8-98d6-1f75148336ed/download/consolidado-de-salidas-sistema-troncal-por-franja-horaria-octubre-2024.csv"
+    pagina_origen: "https://datosabiertos.bogota.gov.co/dataset/consolidado-de-salidas-sistema-troncal-por-franja-horaria"
+    licencia: "CC-BY-4.0 (license_id en la API CKAN del portal, 23-nov-2026)"
+    destino: "salidas/salidas_franja_2024_10.csv"
+    tipo: csv
+    activo: true
+
+  - id: salidas_franja_2024_11
+    descripcion: "Consolidado de salidas del sistema troncal por franja horaria, noviembre de 2024"
+    url: "https://datosabiertos.bogota.gov.co/dataset/fa3172c1-3c1a-4d7f-8445-a487c9357714/resource/7da651b0-f165-4634-beac-bff54e937440/download/consolidado-de-salidas-sistema-troncal-por-franja-horaria-noviembre-2024.csv"
+    pagina_origen: "https://datosabiertos.bogota.gov.co/dataset/consolidado-de-salidas-sistema-troncal-por-franja-horaria"
+    licencia: "CC-BY-4.0 (license_id en la API CKAN del portal, 23-nov-2026)"
+    destino: "salidas/salidas_franja_2024_11.csv"
+    tipo: csv
+    activo: true
+
+  - id: salidas_metadatos
+    descripcion: "Diccionario de datos del consolidado de salidas troncales"
+    url: "https://datosabiertos.bogota.gov.co/dataset/fa3172c1-3c1a-4d7f-8445-a487c9357714/resource/094219cd-2581-491a-8991-3cb6ec089918/download/metadatos-consolidado-de-salidas-sistema-troncal.csv"
+    pagina_origen: "https://datosabiertos.bogota.gov.co/dataset/consolidado-de-salidas-sistema-troncal-por-franja-horaria"
+    licencia: "CC-BY-4.0"
+    destino: "salidas/metadatos_salidas.csv"
+    tipo: csv
+    activo: true
+
+  # ---------- Capas del portal ArcGIS de TRANSMILENIO ----------
+  - id: arcgis_estaciones_troncales
+    descripcion: "Estaciones troncales de TRANSMILENIO (capa vigente, GeoJSON)"
+    url: "https://gis.transmilenio.gov.co/arcgis/rest/services/ConsultaSubgerenciaPlanificacionSITP/Consulta_Planificacion_SITP/FeatureServer/2/query?where=1%3D1&outFields=*&f=geojson"
+    pagina_origen: "https://datosabiertos-transmilenio.hub.arcgis.com/ (ítem 'Estaciones Troncales de TRANSMILENIO', id 5365d814bbdd4062a59234eea7d70db7)"
+    licencia: "Texto del ítem: 'Se autoriza el uso, aprovechamiento, transformación y análisis...' (por transcribir completo en docs/fuentes.md)"
+    destino: "arcgis/estaciones_troncales.geojson"
+    tipo: geojson
+    activo: true
+
+  # ---------- Lluvia (Open-Meteo) ----------
+  - id: lluvia_observada_2024_11
+    descripcion: "Lluvia horaria reanálisis/observada (Open-Meteo Archive), Bogotá centro, noviembre de 2024. Solo para validar como 'oráculo'."
+    url: "https://archive-api.open-meteo.com/v1/archive?latitude=4.61&longitude=-74.08&start_date=2024-11-01&end_date=2024-11-30&hourly=precipitation&timezone=America%2FBogota"
+    pagina_origen: "https://open-meteo.com/en/docs/historical-weather-api"
+    licencia: "CC BY 4.0 (datos de Open-Meteo; atribución a Open-Meteo y a las fuentes de modelos). Uso no comercial gratuito."
+    destino: "lluvia/observada_bogota_2024_11.json"
+    tipo: json
+    activo: true
+
+  - id: lluvia_pronosticada_2024_11
+    descripcion: "Lluvia horaria PRONOSTICADA tal como se conocía 1 y 7 días antes (Open-Meteo Previous Runs), Bogotá centro, noviembre de 2024. Es la versión que usa la validación."
+    url: "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=4.61&longitude=-74.08&start_date=2024-11-01&end_date=2024-11-30&hourly=precipitation,precipitation_previous_day1,precipitation_previous_day2,precipitation_previous_day7&timezone=America%2FBogota"
+    pagina_origen: "https://open-meteo.com/en/docs/previous-runs-api"
+    licencia: "CC BY 4.0 (Open-Meteo)"
+    destino: "lluvia/pronosticada_bogota_2024_11.json"
+    tipo: json
+    activo: true
+
+  # ---------- Validaciones (bloqueadas para descarga anónima desde el 19-nov-2026 o antes) ----------
+  # El bucket validaciones_tmsa responde 403 a cualquier acceso anónimo (página, listado y zips).
+  # El autor debe intentarlo con su cuenta de Google en la consola:
+  #   https://console.cloud.google.com/storage/browser/validaciones_tmsa
+  # y guardar los archivos a mano en data/raw/validaciones/<componente>/ con su nombre original.
+  # El descargador los registra como "manual" en el manifiesto.
+  - id: validaciones_troncal_20261117
+    descripcion: "Validaciones diarias troncales, 17-nov-2026 (martes hábil; el 16 fue festivo). Descarga manual."
+    url: "https://storage.googleapis.com/validaciones_tmsa/ValidacionTroncal/validacionTroncal20261117.zip"
+    pagina_origen: "https://datosabiertos.bogota.gov.co/dataset/validaciones-diarias-sitp"
+    licencia: "CC-BY-4.0 (license_id en la API CKAN, 23-nov-2026; un tercero cita CC BY-SA 4.0)"
+    destino: "validaciones/troncal/validacionTroncal20261117.zip"
+    tipo: zip
+    activo: false
