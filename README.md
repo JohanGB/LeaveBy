@@ -22,7 +22,7 @@ el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 d
 - **Realtime:** unos 5.000 vehículos, con parada en el 98,8 % de las posiciones. Los `trip_id` troncales
   no cruzan con el GTFS: los tiempos se reconstruyen por ruta y parada.
 - **Validaciones TuLlave:** bloqueadas (403, también con sesión de Google) al menos desde el 19-nov-2026.
-  Se pidieron formalmente a TRANSMILENIO.
+  Petición formal a TRANSMILENIO redactada (`docs/peticion_validaciones.md`), pendiente de envío.
 - **Salidas troncales:** disponibles de may-2020 a nov-2024; su lectura cuadra al 100 % con el total
   del archivo.
 - **GTFS:** 169 versiones archivadas desde 2020. Entre dos versiones solo se conserva el 27 % de los
