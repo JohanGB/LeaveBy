@@ -23,6 +23,8 @@ máquina gratuita de Oracle, con respaldo diario a un bucket privado y avisos po
 1. Entre a <https://signup.cloud.oracle.com/> y cree la cuenta con su correo.
 2. **Tarjeta:** Oracle la pide solo para verificar que usted es una persona. Puede hacer un cobro de
    verificación pequeño y temporal, que se reversa. Con los recursos *Always Free* no cobra nada.
+   - **No acepta** tarjetas virtuales de un solo uso, tarjetas prepago ni tarjetas débito que piden
+     PIN. Use una tarjeta de crédito (o débito sin PIN) a su nombre.
 3. **Región de casa (home region): elíjala con cuidado.**
    - Escoja **Colombia Central (Bogotá)** si aparece. Si no aparece, escoja la más cercana: Querétaro
      (México), Santiago (Chile) o São Paulo (Brasil). Así la latencia con el feed de TRANSMILENIO es
@@ -43,19 +45,27 @@ Lo es cuando, durante 7 días, se cumplen las tres condiciones:
 - en las máquinas A1, la memoria está por debajo del 20 %.
 
 El grabador es eficiente: lee unos 590 KB cada 30 s y casi no usa CPU. **Por eso cumple las tres
-condiciones.** Oracle avisa por correo antes de recuperar la máquina.
+condiciones.**
+
+- ⚠️ **Oracle puede recuperar recursos inactivos de cuentas gratis sin aviso previo.** No cuente con
+  un correo antes: la máquina puede desaparecer de un día para otro. Por eso existen el respaldo
+  diario al bucket y la Parte C.
+- Si llega el correo de Oracle sobre inactividad, ese mismo correo dice que **pasar la cuenta a Pay As
+  You Go evita la recuperación**.
 
 | | Quedarse en Always Free | Pasar a Pay As You Go (PAYG) |
 |---|---|---|
 | Costo de los recursos Always Free | USD 0 | USD 0 (siguen siendo gratis) |
-| Recuperación por inactividad | Posible | La comunidad reporta que no pasa con cuentas PAYG; Oracle no lo dice por escrito |
+| Recuperación por inactividad | Posible, **sin aviso previo** | Evitada: lo dice el propio correo de Oracle sobre inactividad |
 | Riesgo de cobro | Ninguno: lo que no es gratis no se puede crear | Si alguien crea algo pago por error, se cobra. Lo evitan las cuotas y el presupuesto de abajo |
-| Tarjeta | Solo verificación | Queda como medio de pago; usuarios reportan una retención temporal al hacer el cambio |
+| Tarjeta | Solo verificación | Queda como medio de pago. **Al pasar a PAYG, Oracle hace una retención o cargo cercano a USD 100** (artículo propio de Oracle sobre el cambio), que luego libera. Mismas reglas de tarjeta del paso 1 |
 | Si recuperan la máquina | Se pierden horas de grabación, no datos: está el respaldo en el bucket y en el PC, y `instalar.sh` rearma todo en menos de 30 min (Parte C) | — |
 
 **Mi recomendación:** PAYG, con el presupuesto y las cuotas de abajo, si le parece aceptable tener la
-tarjeta como medio de pago bajo esos controles. Si no, quédese en Always Free: el respaldo y la
-reinstalación rápida hacen que una recuperación cueste horas de grabación, no datos.
+tarjeta como medio de pago bajo esos controles y la retención de unos USD 100 al cambiar. Si no,
+quédese en Always Free: el respaldo y la reinstalación rápida hacen que una recuperación cueste horas
+de grabación, no datos. Pero como puede llegar sin aviso, el hueco dura hasta que usted lo note: el
+aviso de healthchecks (paso 6) es lo que se lo dice.
 **No se hace trampa:** nada de rellenar CPU o memoria para parecer activo, porque eso engaña al
 proveedor.
 
@@ -94,10 +104,16 @@ La frase de paso tiene dos opciones:
   ssh-add "$env:USERPROFILE\.ssh\salgo_oracle"
   ```
 
-**3.2 La máquina:** menú ☰ → **Compute** → **Instances** → *Create instance*.
+**3.2 Compartimento:** menú ☰ → **Identity & Security** → **Compartments** → *Create Compartment*.
+Nombre `salgo`, padre el raíz. La máquina vive ahí: así el permiso del paso 4 vale para cualquier
+máquina de ese compartimento, también si hay que recrearla.
+
+**3.3 La máquina:** menú ☰ → **Compute** → **Instances** → elija el compartimento **`salgo`** a la
+izquierda → *Create instance*.
 | Campo | Valor |
 |---|---|
 | Name | `salgo-grabador` |
+| Compartment | `salgo` |
 | Image | **Canonical Ubuntu 24.04** (la normal, no "Minimal") |
 | Shape | *Ampere* → **VM.Standard.A1.Flex**, **1 OCPU** y **6 GB** de memoria (aparece "Always Free-eligible") |
 | Networking | *Create new virtual cloud network* y *public subnet*; **Assign a public IPv4 address**: sí |
@@ -107,12 +123,13 @@ La frase de paso tiene dos opciones:
 - **"Out of host capacity":** no hay A1 libres en ese momento.
   - Pruebe otro *Availability domain* si la región tiene varios; Bogotá tiene uno solo.
   - Si no, reintente más tarde. Suele haber cupo de madrugada.
-- **Plan B:** forma **VM.Standard.E2.1.Micro** (AMD, 1 GB). El grabador está hecho para caber ahí: el
-  servicio tiene un límite de 700 MB y el instalador crea 2 GB de swap.
-- Cuando la máquina esté *Running*, copie la **Public IP address** y el **OCID** de la instancia
-  (botón *Copy*). El OCID se usa en el paso 4.
+- **Plan B:** forma **VM.Standard.E2.1.Micro** (AMD x86_64, 1 GB). El grabador está hecho para caber
+  ahí: en esa máquina el límite del servicio baja a 600 MB y la swap es de 1 GB. El lock de versiones
+  trae hashes para las dos arquitecturas.
+- Cuando la máquina esté *Running*, copie la **Public IP address** (botón *Copy*). Va en `nube.env`
+  (paso 5), nunca en git.
 
-**3.3 Lista de seguridad (firewall de Oracle):**
+**3.4 Lista de seguridad (firewall de Oracle):**
 1. Entre a *Networking* → *Virtual cloud networks* → su VCN → *Security Lists* → *Default Security List*.
 2. En **Ingress rules** debe quedar solo TCP **22** (más las de ICMP que trae por defecto). Si hay otra
    regla de entrada, bórrela.
@@ -135,23 +152,24 @@ derecha) → *Tenancy* → **Object storage namespace**.
 **4.2 Grupo dinámico** (identifica a la máquina sin llaves guardadas en disco):
 1. Menú ☰ → **Identity & Security** → **Domains** → *Default* → **Dynamic groups** → *Create*.
 2. Nombre: `salgo-grabador`.
-3. Regla (pegue el OCID de la instancia del paso 3.2):
+3. Regla **por compartimento**, no por instancia: así sobrevive si la máquina se recrea. Pegue el OCID
+   del compartimento `salgo` (*Identity* → *Compartments* → `salgo` → *Copy*):
    ```
-   instance.id = 'ocid1.instance.oc1....'
+   instance.compartment.id = 'ocid1.compartment.oc1..…'
    ```
+   El OCID va solo en la consola; no lo copie a ningún archivo del proyecto.
 
-**4.3 Política:** **Identity & Security** → **Policies**, en el compartimento raíz → *Create Policy*.
+**4.3 Política:** **Identity & Security** → **Policies**, en el compartimento **raíz** → *Create Policy*.
 - Nombre: `salgo-respaldo`.
-- *Show manual editor*. Si el bucket está en el compartimento raíz, copie:
+- *Show manual editor* y copie. Lleva el prefijo del dominio `Default`, que es como lo acepta la
+  consola en las cuentas con dominios de identidad:
   ```
-  Allow dynamic-group salgo-grabador to manage objects in tenancy where target.bucket.name = 'salgo-rt'
+  Allow dynamic-group 'Default'/'salgo-grabador' to manage objects in tenancy where target.bucket.name = 'salgo-rt'
   ```
-- Si lo creó en otro compartimento, cambie `in tenancy` por `in compartment <nombre>`.
-- Si la consola se queja del grupo, use la forma con dominio:
-  `Allow dynamic-group 'Default'/'salgo-grabador' to manage objects in tenancy where target.bucket.name = 'salgo-rt'`.
+- Dice `in tenancy` porque el bucket está en el compartimento raíz.
 
-La máquina queda con permiso para leer, escribir y borrar objetos **solo en ese bucket**. El respaldo
-borra únicamente lo que ya está verificado en su PC (Parte B).
+Cualquier máquina del compartimento `salgo` queda con permiso para leer, escribir y borrar objetos
+**solo en ese bucket**. El respaldo borra únicamente lo que ya está verificado en su PC (Parte B).
 
 ### Paso 5 · `nube.env` en su PC
 
@@ -162,10 +180,11 @@ Copy-Item nube\nube.env.ejemplo "$env:USERPROFILE\.salgo\nube.env"
 notepad "$env:USERPROFILE\.salgo\nube.env"
 ```
 Llene:
-- `SALGO_NUBE_IP` (paso 3.2);
+- `SALGO_NUBE_IP` (paso 3.3);
 - `SALGO_NUBE_LLAVE` (la ruta a `salgo_oracle`, sin `.pub`);
 - `SALGO_OCI_BUCKET=salgo-rt`;
-- `SALGO_OCI_NAMESPACE` (paso 4.1).
+- `SALGO_OCI_NAMESPACE` (paso 4.1);
+- `SALGO_OCI_REGION=sa-bogota-1` (ya viene en la plantilla).
 
 Pruebe la conexión. La primera vez pregunta si confía en la máquina: responda `yes`.
 ```powershell
@@ -198,6 +217,19 @@ Escríbame "la máquina está lista", y si creó o no la cuenta de healthchecks.
 ---
 
 ## Parte B · Cómo está armado
+
+**Esta cuenta (la creó el autor el 24-nov-2026):**
+| Pieza | Valor |
+|---|---|
+| Región de casa | `sa-bogota-1` (Colombia Central, Bogotá). Free Tier, sin Pay As You Go |
+| Compartimento | `salgo` (la máquina vive ahí) |
+| Máquina | `salgo-grabador`: Ubuntu 24.04, VM.Standard.A1.Flex 1 OCPU / 6 GB (aarch64), arranque 50 GB, VCN `salgo-vcn` con subred pública, IP pública efímera |
+| Bucket | `salgo-rt`: privado, Standard, sin versionado, en el compartimento raíz. Namespace: en `nube.env` |
+| Grupo dinámico | `salgo-grabador` (dominio *Default*), regla `instance.compartment.id = '<OCID del compartimento salgo>'` |
+| Política | `salgo-respaldo` (raíz): `Allow dynamic-group 'Default'/'salgo-grabador' to manage objects in tenancy where target.bucket.name = 'salgo-rt'` |
+
+Los OCID, la IP y el namespace no van en git: viven en la consola de Oracle y en
+`%USERPROFILE%\.salgo\nube.env`.
 
 ```
             cada 30 s                              cada hora y al sellar un día
@@ -259,8 +291,8 @@ journalctl -u salgo-grabador -f      # el grabador en vivo
 3. Mientras tanto, corra `scripts\sincronizar_nube.ps1` para tener todo en el PC.
 
 **Recrear la máquina desde cero (< 30 min):**
-1. Pasos 3.2 y 3.3 de nuevo.
-2. Actualice el OCID en el grupo dinámico (paso 4.2) y la IP en `nube.env`.
+1. Pasos 3.3 y 3.4 de nuevo, con la máquina en el compartimento `salgo`.
+2. El grupo dinámico (paso 4.2) la reconoce sola, por el compartimento. Actualice la IP en `nube.env`.
 3. Corra `scripts\desplegar_nube.ps1`. En una máquina nueva, `instalar.sh` trae del bucket el
    manifiesto y las partes del día en curso (`salgo respaldo --restaurar`) antes de arrancar.
 

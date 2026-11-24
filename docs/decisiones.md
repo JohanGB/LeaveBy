@@ -125,6 +125,21 @@ La verdad de terreno de la fase 2-C es solo la "repetición" sobre posiciones gr
 cada bus por cada parada. Sin validación externa con viajes reales del autor; se declara como
 limitación. Estado: vigente.
 
+## Grabador en la nube (24-nov-2026)
+
+**D-021 · El PC del autor no se deja encendido para ninguna etapa: toda grabación ocurre en Oracle.**
+El autor creó la cuenta de Oracle Cloud Free Tier (región de casa `sa-bogota-1`, sin Pay As You Go),
+el compartimento `salgo`, el bucket privado `salgo-rt`, el grupo dinámico por compartimento y la
+política `salgo-respaldo`. Con eso P-7 queda resuelta: Oracle.
+- La doble grabación PC + nube de 48 h (etapa 4 de `PROMPT_GRABADOR_NUBE.md`) queda **anulada**. La
+  reemplaza un **testigo independiente** en la misma máquina (D-022).
+- La tarea de Windows `salgo-grabador` queda **deshabilitada, no borrada**, al terminar la etapa 3:
+  `Disable-ScheduledTask -TaskName salgo-grabador` (la corre el autor).
+- Los días que grabó el PC (23 y 24-nov) se conservan y sirven de referencia de perfil para el primer
+  día de la nube (no de igualdad).
+
+Estado: vigente.
+
 ## Pendientes del autor
 
 **P-1 · ~~Dónde corre el grabador~~** → D-016.
@@ -139,4 +154,4 @@ limitación. Estado: vigente.
 
 **P-6 · Confirmar D-009** cuando haya validaciones.
 
-**P-7 · Dónde graba la nube:** Oracle Always Free (con tarjeta) o GitHub Actions (sin tarjeta). Ver D-019.
+**P-7 · ~~Dónde graba la nube~~** → D-021 (Oracle Always Free, región `sa-bogota-1`).
