@@ -1,0 +1,36 @@
+# Testigo independiente (python -m salgo.testigo, D-022): una muestra de positions.pb. La dispara
+# salgo-testigo.timer cada 5 min. Escribe solo en su carpeta; lee la del grabador solo al comparar.
+[Unit]
+Description=salgo: testigo independiente (una muestra de positions.pb)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=salgo
+Group=salgo
+EnvironmentFile=/etc/salgo/entorno
+WorkingDirectory=/var/lib/salgo
+ExecStart=/opt/salgo/venv/bin/python -m salgo.testigo
+# Una muestra sin datos sale con 1 y queda anotada: no es una falla del servicio (la próxima va en 5 min).
+SuccessExitStatus=1
+TimeoutStartSec=90
+MemoryMax=150M
+Nice=10
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/salgo/testigo
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

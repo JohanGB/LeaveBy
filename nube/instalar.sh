@@ -66,7 +66,7 @@ fi
 id salgo >/dev/null 2>&1 || { useradd --system --home-dir /var/lib/salgo --shell /usr/sbin/nologin salgo; log "usuario salgo creado"; }
 # El usuario de SSH entra al grupo salgo: puede leer (no escribir) los datos para bajarlos por scp.
 id -nG "$USUARIO_SSH" | tr ' ' '\n' | grep -qx salgo || usermod -aG salgo "$USUARIO_SSH"
-install -d -o salgo -g salgo -m 750 /var/lib/salgo "$DATOS"
+install -d -o salgo -g salgo -m 750 /var/lib/salgo "$DATOS" /var/lib/salgo/testigo
 install -d -o root -g root -m 755 "$BASE" "$BASE/releases"
 install -d -o root -g salgo -m 750 "$ETC"
 
@@ -112,6 +112,7 @@ poner "$ETC/entorno" 644 root:root <<EOF && REINICIAR_GRABADOR=1 || true
 SALGO_RAIZ=$BASE/actual
 SALGO_DATOS=$DATOS
 SALGO_FUENTE=nube
+SALGO_TESTIGO_DIR=/var/lib/salgo/testigo
 PYTHONPATH=$BASE/actual/src
 PYTHONUNBUFFERED=1
 PYTHONDONTWRITEBYTECODE=1
@@ -231,7 +232,8 @@ EOF
 
 # ------------------------------------------------------------------ 13. servicios de systemd
 for u in salgo-grabador.service salgo-vigilante.service salgo-vigilante.timer salgo-respaldo.service \
-         salgo-respaldo.timer salgo-respaldo.path salgo-resumen.service salgo-resumen.timer; do
+         salgo-respaldo.timer salgo-respaldo.path salgo-resumen.service salgo-resumen.timer \
+         salgo-testigo.service salgo-testigo.timer; do
     if poner "/etc/systemd/system/$u" 644 root:root < "$BASE/actual/nube/$u"; then
         RECARGAR_SYSTEMD=1
         [[ "$u" == salgo-grabador.service ]] && REINICIAR_GRABADOR=1
@@ -263,8 +265,9 @@ if [[ ! -f "$DATOS/manifest_rt.json" && ! -d "$DATOS/rt/partes" ]] && grep -q '^
 fi
 
 systemctl enable salgo-grabador.service salgo-vigilante.timer salgo-respaldo.timer salgo-respaldo.path \
-    salgo-resumen.timer >/dev/null
-systemctl start salgo-vigilante.timer salgo-respaldo.timer salgo-respaldo.path salgo-resumen.timer
+    salgo-resumen.timer salgo-testigo.timer >/dev/null
+systemctl start salgo-vigilante.timer salgo-respaldo.timer salgo-respaldo.path salgo-resumen.timer \
+    salgo-testigo.timer
 if [[ $REINICIAR_GRABADOR -eq 1 ]]; then
     log "reiniciando el grabador (cambió código, entorno o unidad)"
     systemctl restart salgo-grabador.service

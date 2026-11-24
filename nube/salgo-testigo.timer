@@ -1,0 +1,11 @@
+# Cada 5 min, 10 s después de una lectura del grabador (que lee en :00 y :30): así la mayoría de las
+# muestras caen sobre el mismo archivo que leyó el grabador y se comparan por SHA-256.
+[Unit]
+Description=salgo: testigo cada 5 min
+
+[Timer]
+OnCalendar=*:0/5:10
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

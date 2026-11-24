@@ -140,6 +140,23 @@ política `salgo-respaldo`. Con eso P-7 queda resuelta: Oracle.
 
 Estado: vigente.
 
+**D-022 · Testigo independiente en la misma máquina (`salgo.testigo`) en vez de la doble grabación.**
+- Código propio: no importa `salgo.grabador` ni `salgo.comun` (lo verifica una prueba). Descarga
+  `positions.pb` con urllib cada 5 min (timer `*:0/5:10`, 10 s después de una lectura del grabador) y
+  anota la hora, el SHA-256 y los pares (vehículo, hora del vehículo) comprimidos, en
+  `/var/lib/salgo/testigo/muestras/<día>.jsonl`.
+- `--comparar`: una muestra pasa si el grabador tiene una lectura a ±45 s con el mismo hash o, si
+  no, si lo que el grabador sabía en su lectura `ok` más cercana coincide con Jaccard ≥ 0,98 (ambos
+  con la ventana de frescura de ±5 min de D-003). Los fallos en ventanas de pruebas de falla
+  declaradas quedan como `explicado`.
+- `--perfil`: compara el primer día de la nube con los días del PC (23 y 24-nov) por franja de
+  15 min, rutas y lecturas viejas. Busca diferencias mayores del 10 %, no igualdad.
+- Cortesía con el feed: suma 1 lectura cada 5 min a las 10 del grabador (+10 %). Es temporal: se
+  apaga al cerrar la aceptación de 48 h (`systemctl disable --now salgo-testigo.timer`) o se deja si
+  el autor lo prefiere como verificación continua.
+
+Estado: vigente.
+
 ## Pendientes del autor
 
 **P-1 · ~~Dónde corre el grabador~~** → D-016.

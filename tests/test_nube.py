@@ -107,3 +107,13 @@ def test_region_de_casa_en_el_ejemplo_y_en_el_despliegue():
     assert "$ClavesMaquina" in (RAIZ / "scripts" / "desplegar_nube.ps1").read_text(encoding="utf-8-sig")
     # instalar.sh rellena nube.env de la máquina con las mismas claves si no llegó ninguno.
     assert "SALGO_\(HC\|OCI\)" in (NUBE / "instalar.sh").read_text(encoding="utf-8")
+
+
+def test_testigo_corre_aparte_cada_5_min_sin_escribir_en_los_datos_del_grabador():
+    u = unidad("salgo-testigo.service")
+    assert u["ExecStart"] == ["/opt/salgo/venv/bin/python -m salgo.testigo"]
+    assert u["ReadWritePaths"] == ["/var/lib/salgo/testigo"] and u["ProtectSystem"] == ["strict"]
+    t = unidad("salgo-testigo.timer")
+    assert t["OnCalendar"] == ["*:0/5:10"]  # 10 s después de una lectura del grabador
+    instalar = (NUBE / "instalar.sh").read_text(encoding="utf-8")
+    assert "SALGO_TESTIGO_DIR=/var/lib/salgo/testigo" in instalar and "salgo-testigo.timer" in instalar
