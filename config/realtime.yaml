@@ -14,11 +14,35 @@ feed:
 intervalo_s: 30            # una lectura cada 30 s, alineada al reloj (no más rápido)
 alertas_cada_n: 10         # alertas cada 10 lecturas (5 min); se guardan solo si cambian
 tiempo_espera_s: 20        # tiempo máximo por petición
+reintentos_por_ciclo: 1    # tras un error de red, 5xx o respuesta vacía, un reintento si cabe en el ciclo
+pausa_reintento_s: 3
 atraso_max_s: 300          # se descarta la posición cuyo reloj va más de 5 min atrás de la lectura
 encabezado_viejo_s: 300    # si el encabezado del feed tiene más de 5 min, la lectura es "congelado"
 vaciar_cada_s: 300         # cada 5 min se escribe una parte en disco (lo máximo que se pierde si se cae)
+disco_minimo_mb: 1024      # con menos libre, no se guardan posiciones y la lectura queda "disco_lleno"
+filas_por_grupo: 200000    # lote del sellado en streaming (acota la memoria: cabe en MemoryMax=700M)
 zstd_nivel_parte: 3
 zstd_nivel_dia: 9
 servicio_desde_h: 4        # ventana de servicio para la cobertura "en servicio" (04:00 a 24:00)
 servicio_hasta_h: 24
 user_agent: "salgo-grabador/0.1 (proyecto personal; datos abiertos de TRANSMILENIO)"
+
+# Vigilante (python -m salgo.vigilante, cada 5 min en la nube). Ver docs/nube_oracle.md.
+vigilante:
+  sin_ok_max_s: 180          # alerta si no hubo lectura "ok" en 3 min (de 04 a 24 h; de noche solo se anota)
+  latido_max_s: 180          # alerta si el grabador no escribe su latido en 3 min (proceso muerto o colgado)
+  disco_alerta_mb: 3072      # alerta con menos de 3 GB libres
+  desfase_reloj_max_s: 2     # alerta si chrony dice que el reloj se desvía más de 2 s
+  memoria_disponible_min_mb: 100
+  memoria_grabador_max_mb: 600   # alerta antes de llegar a MemoryMax=700M
+  error_formato_max_pct: 20  # en la última hora, con al menos 20 lecturas
+  respaldo_atraso_max_h: 3   # un día sellado debe estar verificado en el bucket a las 3 h
+  resumen_umbral_pct: 99     # el resumen diario se envía como falla si la cobertura en servicio de ayer es menor
+
+# Respaldo fuera de la máquina (python -m salgo.respaldo; OCI Object Storage, bucket privado).
+respaldo:
+  conservar_dias_maquina: 30   # en la máquina, días sellados que se guardan aunque ya estén en bucket y PC
+  intentos: 7                  # por objeto y corrida, con espera creciente: 5, 10, 20... s (≈ 10 min en total)
+  espera_inicial_s: 5
+  bucket_conservar_dias: null  # null: no se borra nada del bucket. Con un número, se borran solo días
+                               # más viejos que ese número Y ya verificados en el PC (límite gratis: 20 GB)
