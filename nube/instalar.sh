@@ -53,7 +53,7 @@ poner() {
 
 # ------------------------------------------------------------------ 1. paquetes
 export DEBIAN_FRONTEND=noninteractive
-PAQUETES=(python3 python3-venv chrony fail2ban nftables unattended-upgrades)
+PAQUETES=(python3 python3-venv chrony fail2ban nftables unattended-upgrades sysstat)
 FALTAN=()
 for p in "${PAQUETES[@]}"; do dpkg -s "$p" >/dev/null 2>&1 || FALTAN+=("$p"); done
 if [[ ${#FALTAN[@]} -gt 0 ]]; then
@@ -133,10 +133,15 @@ then systemctl enable --now chrony; chronyc reload sources >/dev/null || systemc
 systemctl enable --now chrony >/dev/null
 
 # ------------------------------------------------------------------ 7. swap (necesaria en la máquina de 1 GB)
+# Máquina pequeña (VM.Standard.E2.1.Micro, 1 GB, x86_64): grabador con MemoryMax=600M y 1 GB de swap
+# (el disco de arranque también es la swap: no conviene más). En A1 (6 GB): 700M y 2 GB de swap.
+MEM_MB=$(( $(awk '/^MemTotal:/ {print $2}' /proc/meminfo) / 1024 ))
+if [[ $MEM_MB -lt 2048 ]]; then PEQUENA=1; SWAP=1G; else PEQUENA=0; SWAP=2G; fi
+log "máquina: $(uname -m), ${MEM_MB} MB de memoria$([[ $PEQUENA -eq 1 ]] && echo ' (pequeña: E2.1.Micro)')"
 if ! swapon --show=NAME --noheadings | grep -q .; then
     if [[ ! -f /swapfile ]]; then
-        fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null
-        log "swap de 2 GB creada"
+        fallocate -l "$SWAP" /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null
+        log "swap de $SWAP creada"
     fi
     swapon /swapfile
 fi
@@ -146,6 +151,18 @@ fi
 poner /etc/sysctl.d/90-salgo.conf 644 root:root <<'EOF' && sysctl -q --system || true
 vm.swappiness = 10
 EOF
+
+# Uso de CPU, memoria y red cada 5 min (sysstat: `sar`), para medir contra la regla de inactividad de
+# Oracle (percentil 95 < 20 % durante 7 días). Solo se mide; no se genera carga de relleno.
+if grep -q '^ENABLED="false"' /etc/default/sysstat 2>/dev/null; then
+    sed -i 's/^ENABLED="false"/ENABLED="true"/' /etc/default/sysstat; log "sysstat activado"
+fi
+poner /etc/systemd/system/sysstat-collect.timer.d/10-salgo.conf 644 root:root <<'EOF' && systemctl daemon-reload || true
+[Timer]
+OnCalendar=
+OnCalendar=*:00/5
+EOF
+systemctl enable --now sysstat.service sysstat-collect.timer >/dev/null 2>&1 || log "AVISO: no se pudo activar sysstat"
 
 # ------------------------------------------------------------------ 8. journald
 poner /etc/systemd/journald.conf.d/90-salgo.conf 644 root:root <<'EOF' && systemctl restart systemd-journald || true
@@ -220,6 +237,17 @@ for u in salgo-grabador.service salgo-vigilante.service salgo-vigilante.timer sa
         [[ "$u" == salgo-grabador.service ]] && REINICIAR_GRABADOR=1
     fi
 done
+PEQ=/etc/systemd/system/salgo-grabador.service.d/10-maquina-pequena.conf
+if [[ $PEQUENA -eq 1 ]]; then
+    poner "$PEQ" 644 root:root <<'EOF' && { RECARGAR_SYSTEMD=1; REINICIAR_GRABADOR=1; } || true
+# Lo escribe nube/instalar.sh en la máquina de 1 GB (E2.1.Micro).
+[Service]
+MemoryMax=600M
+MemoryHigh=500M
+EOF
+elif [[ -f "$PEQ" ]]; then
+    rm -f "$PEQ"; RECARGAR_SYSTEMD=1; REINICIAR_GRABADOR=1
+fi
 [[ $RECARGAR_SYSTEMD -eq 1 ]] && systemctl daemon-reload
 systemctl enable salgo-firewall.service >/dev/null
 if [[ $CAMBIO_FW -eq 1 ]] || ! systemctl is-active -q salgo-firewall.service; then
