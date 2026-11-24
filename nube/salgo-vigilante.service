@@ -1,0 +1,34 @@
+# Vigilante (python -m salgo.vigilante): una revisión; la dispara salgo-vigilante.timer cada 5 min.
+[Unit]
+Description=salgo: vigilante del grabador (revisión y aviso a healthchecks.io)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=salgo
+Group=salgo
+EnvironmentFile=/etc/salgo/entorno
+EnvironmentFile=-/etc/salgo/nube.env
+WorkingDirectory=/var/lib/salgo
+ExecStart=/opt/salgo/venv/bin/python -m salgo.vigilante
+TimeoutStartSec=2min
+MemoryMax=200M
+Nice=10
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/salgo/data
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

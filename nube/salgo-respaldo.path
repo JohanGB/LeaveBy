@@ -1,0 +1,10 @@
+# Cuando el grabador sella un día escribe el manifiesto: se dispara el respaldo de inmediato.
+[Unit]
+Description=salgo: respaldo en cuanto cambia el manifiesto (día sellado)
+
+[Path]
+PathChanged=/var/lib/salgo/data/manifest_rt.json
+Unit=salgo-respaldo.service
+
+[Install]
+WantedBy=paths.target

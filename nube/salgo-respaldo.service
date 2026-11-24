@@ -1,0 +1,37 @@
+# Respaldo (python -m salgo.respaldo) a OCI Object Storage con instance principal (sin llaves en disco).
+# Lo disparan salgo-respaldo.timer (cada hora) y salgo-respaldo.path (en cuanto se sella un día).
+[Unit]
+Description=salgo: respaldo de días sellados y partes en curso al bucket
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=salgo
+Group=salgo
+EnvironmentFile=/etc/salgo/entorno
+EnvironmentFile=-/etc/salgo/nube.env
+WorkingDirectory=/var/lib/salgo
+ExecStart=/opt/salgo/venv/bin/python -m salgo.respaldo
+# Con el bucket caído, cada objeto reintenta ~10 min antes de rendirse.
+TimeoutStartSec=45min
+MemoryMax=400M
+Nice=10
+IOSchedulingClass=idle
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/salgo/data
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

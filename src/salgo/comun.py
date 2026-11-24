@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, BinaryIO, Callable
@@ -22,6 +23,8 @@ BOGOTA = timezone(timedelta(hours=-5), "America/Bogota")
 RAIZ = Path(os.environ.get("SALGO_RAIZ", Path(__file__).resolve().parents[2]))
 DATOS = Path(os.environ.get("SALGO_DATOS", RAIZ / "data"))
 TAMANO_BLOQUE = 1024 * 1024
+_UMASK = os.umask(0)
+os.umask(_UMASK)
 ARCHIVO_VERSION = "VERSION_DESPLEGADA"  # lo escribe nube/instalar.sh: en la máquina no hay git
 
 
@@ -67,17 +70,34 @@ def escribir_atomico(ruta: Path, escribir: Callable[[BinaryIO], None], durable: 
     ruta.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=ruta.parent, prefix=f".{ruta.name}.", suffix=".tmp")
     try:
+        if os.name != "nt":
+            # mkstemp crea con 0600; se respeta la umask del proceso (en la nube 0027: el grupo salgo
+            # puede leer, así el usuario de SSH baja los días por scp sin sudo).
+            os.fchmod(fd, 0o666 & ~_UMASK)
         with os.fdopen(fd, "wb") as f:
             escribir(f)
             f.flush()
             if durable:
                 os.fsync(f.fileno())
-        os.replace(tmp, ruta)
+        _reemplazar(tmp, ruta)
         if durable:
             fsync_dir(ruta.parent)
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
+
+
+def _reemplazar(tmp: str, ruta: Path, intentos: int = 10) -> None:
+    """os.replace. En Windows falla si otro proceso (antivirus, indexador, un editor) tiene abierto el
+    destino en ese instante: se reintenta unas veces antes de rendirse. En Linux es atómico y no falla así."""
+    for i in range(intentos):
+        try:
+            os.replace(tmp, ruta)
+            return
+        except PermissionError:
+            if os.name != "nt" or i == intentos - 1:
+                raise
+            time.sleep(0.1 * (i + 1))
 
 
 def escribir_json_atomico(ruta: Path, datos: Any, durable: bool = True) -> None:

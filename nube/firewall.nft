@@ -1,0 +1,38 @@
+#!/usr/sbin/nft -f
+# Firewall del grabador (lo carga salgo-firewall.service). Solo toca su propia tabla: las reglas de
+# Oracle (InstanceServices, en iptables-nft) siguen igual y también se aplican.
+#
+# Entrada: solo SSH (22), ICMP y respuestas de DHCP. Lo mismo debe estar en la lista de seguridad
+# de la VCN de Oracle (solo 22 de entrada).
+# Salida: solo HTTPS (443: feed, Object Storage, healthchecks, PyPI), NTP (123), DHCP y los servicios
+# de Oracle en 169.254.0.0/16 (metadatos, instance principal, DNS, NTP; Oracle los filtra a su vez).
+# HTTP (80) solo para apt (usuario _apt): los espejos de Ubuntu sirven por HTTP con firma GPG.
+
+table inet salgo {}
+delete table inet salgo
+
+table inet salgo {
+    chain entrada {
+        type filter hook input priority filter + 10; policy drop;
+        iif "lo" accept
+        ct state established,related accept
+        ct state invalid drop
+        tcp dport 22 accept
+        ip protocol icmp accept
+        ip6 nexthdr ipv6-icmp accept
+        udp sport 67 udp dport 68 accept
+        limit rate 6/minute log prefix "salgo-entrada-bloqueada " level info
+    }
+
+    chain salida {
+        type filter hook output priority filter + 10; policy drop;
+        oif "lo" accept
+        ct state established,related accept
+        ip daddr 169.254.0.0/16 accept
+        udp dport 67 accept
+        udp dport 123 accept
+        tcp dport 443 accept
+        meta skuid "_apt" tcp dport 80 accept
+        limit rate 6/minute log prefix "salgo-salida-bloqueada " level info
+    }
+}

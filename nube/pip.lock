@@ -1,0 +1,5 @@
+# Generado por nube/generar_lock.py a partir de nube/pip.in. No editar a mano.
+# Ubuntu 24.04, CPython 3.12, aarch64 y x86_64. Se instala con:
+#   pip install --require-hashes --only-binary=:all: -r nube/pip.lock
+pip==26.3 \
+    --hash=sha256:f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13

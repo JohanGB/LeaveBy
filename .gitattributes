@@ -1,0 +1,5 @@
+# Lo que corre en Linux va siempre con LF (un CRLF rompe bash y systemd).
+*.sh text eol=lf
+nube/** text eol=lf
+# git archive (scripts/desplegar_nube.ps1) no lleva datos ni manifiestos a la máquina.
+data/** export-ignore

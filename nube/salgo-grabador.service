@@ -1,0 +1,57 @@
+# Grabador del GTFS Realtime de TRANSMILENIO (python -m salgo.grabador), 24/7.
+# Lo instala nube/instalar.sh en /etc/systemd/system/. Ver docs/nube_oracle.md.
+[Unit]
+Description=salgo: grabador del GTFS Realtime de TRANSMILENIO
+Documentation=file:/opt/salgo/actual/docs/nube_oracle.md
+Wants=network-online.target time-sync.target
+After=network-online.target time-sync.target salgo-firewall.service chrony.service
+# Nunca deja de reintentar (sin límite de arranques).
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=salgo
+Group=salgo
+EnvironmentFile=/etc/salgo/entorno
+WorkingDirectory=/var/lib/salgo
+ExecStart=/opt/salgo/venv/bin/python -m salgo.grabador
+Restart=always
+RestartSec=10
+# SIGTERM: termina la lectura en curso, guarda el búfer y sale. El sellado de medianoche puede tardar.
+KillSignal=SIGTERM
+TimeoutStopSec=120
+# Recursos: debe caber también en la máquina pequeña de 1 GB (E2.1.Micro).
+MemoryMax=700M
+MemoryHigh=600M
+Nice=5
+# Límites del journal para este servicio (además de los globales de /etc/systemd/journald.conf.d/).
+LogRateLimitIntervalSec=60s
+LogRateLimitBurst=300
+# Endurecimiento: sin privilegios, sistema de solo lectura salvo la carpeta de datos.
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/salgo/data
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

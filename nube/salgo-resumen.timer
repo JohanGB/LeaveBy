@@ -1,0 +1,10 @@
+[Unit]
+Description=salgo: resumen diario a las 06:00 de Bogotá
+
+[Timer]
+# La máquina está en UTC; la zona va explícita (Bogotá no tiene horario de verano: 11:00 UTC).
+OnCalendar=*-*-* 06:00:00 America/Bogota
+Persistent=true
+
+[Install]
+WantedBy=timers.target

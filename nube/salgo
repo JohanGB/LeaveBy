@@ -1,0 +1,23 @@
+#!/bin/sh
+# Comando de la máquina: corre `python -m salgo.<módulo>` como el usuario salgo, con el mismo entorno
+# que los servicios. Se usa con sudo:
+#   sudo salgo grabador --cobertura        cobertura de hoy
+#   sudo salgo grabador --estado           días sellados
+#   sudo salgo vigilante --estado          estado legible (lo usa scripts/estado_nube.ps1)
+#   sudo salgo respaldo --estado
+#   sudo salgo pruebas                     la suite de pruebas
+set -eu
+[ "$(id -u)" -eq 0 ] || { echo "Use: sudo salgo $*" >&2; exit 1; }
+[ $# -ge 1 ] || { sed -n '2,9p' "$0" >&2; exit 2; }
+modulo="$1"; shift
+set -a
+. /etc/salgo/entorno
+[ -r /etc/salgo/nube.env ] && . /etc/salgo/nube.env
+set +a
+export HOME=/var/lib/salgo
+umask 0027
+cd "$SALGO_RAIZ"
+if [ "$modulo" = "pruebas" ]; then
+    exec setpriv --reuid=salgo --regid=salgo --init-groups -- /opt/salgo/venv/bin/python -m pytest -q "$@"
+fi
+exec setpriv --reuid=salgo --regid=salgo --init-groups -- /opt/salgo/venv/bin/python -m "salgo.$modulo" "$@"

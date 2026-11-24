@@ -57,6 +57,18 @@ def test_escritura_atomica_interrumpida_deja_el_archivo_anterior(tmp_path):
     assert [p.name for p in tmp_path.iterdir()] == ["manifest.json"]  # ni temporales ni restos
 
 
+def _leer_con_paciencia(leer):
+    """En Windows el antivirus puede tener abierto un archivo recién escrito (WinError 32): eso no es
+    corrupción. Se reintenta la lectura; un archivo a medias fallaría igual en todos los intentos."""
+    for i in range(20):
+        try:
+            return leer()
+        except PermissionError:
+            if os.name != "nt" or i == 19:
+                raise
+            time.sleep(0.25)
+
+
 def test_matar_el_proceso_a_mitad_de_escritura_nunca_deja_archivos_corruptos(tmp_path):
     """Mata (kill -9 / TerminateProcess) un proceso que escribe parquet y JSON sin parar, 6 veces en
     momentos al azar. Después, todo .parquet y .json que exista se lee completo."""
@@ -82,9 +94,10 @@ def test_matar_el_proceso_a_mitad_de_escritura_nunca_deja_archivos_corruptos(tmp
         p.kill()
         p.wait()
         for f in tmp_path.glob("*.parquet"):
-            assert pq.read_table(f).num_rows == 400_000
+            assert _leer_con_paciencia(lambda: pq.read_table(f).num_rows) == 400_000
         if (tmp_path / "m.json").exists():
-            assert json.loads((tmp_path / "m.json").read_text(encoding="utf-8"))["i"] >= 1
+            texto = _leer_con_paciencia(lambda: (tmp_path / "m.json").read_text(encoding="utf-8"))
+            assert json.loads(texto)["i"] >= 1
     # Los temporales que queden son ".*.tmp": nadie los lee y el grabador los borra al arrancar.
     alm = g.Almacen(tmp_path, tmp_path / "man.json", g.Config(url_posiciones="a", url_alertas="b"))
     alm.limpiar_temporales()

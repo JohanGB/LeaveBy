@@ -1,0 +1,31 @@
+# Resumen diario de la cobertura de ayer (python -m salgo.vigilante --resumen).
+[Unit]
+Description=salgo: resumen diario de la cobertura de ayer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=salgo
+Group=salgo
+EnvironmentFile=/etc/salgo/entorno
+EnvironmentFile=-/etc/salgo/nube.env
+WorkingDirectory=/var/lib/salgo
+ExecStart=/opt/salgo/venv/bin/python -m salgo.vigilante --resumen
+TimeoutStartSec=5min
+MemoryMax=300M
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadOnlyPaths=/var/lib/salgo/data
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

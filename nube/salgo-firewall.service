@@ -1,0 +1,16 @@
+# Firewall propio del grabador: una tabla nftables "inet salgo" que convive con las reglas de Oracle
+# (iptables en /etc/iptables/rules.v4, que no se tocan). Un paquete debe pasar las dos.
+[Unit]
+Description=salgo: firewall (entrada solo SSH; salida solo HTTPS, NTP y servicios de Oracle)
+Wants=network-pre.target
+Before=network-pre.target salgo-grabador.service
+After=netfilter-persistent.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/salgo/firewall.nft
+ExecStop=/usr/sbin/nft delete table inet salgo
+
+[Install]
+WantedBy=multi-user.target

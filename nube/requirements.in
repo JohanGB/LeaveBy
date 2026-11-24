@@ -1,0 +1,13 @@
+# Dependencias del grabador en la nube (Ubuntu 24.04, Python 3.12). nube/requirements.lock fija
+# versiones y hashes para aarch64 (VM.Standard.A1.Flex) y x86_64 (VM.Standard.E2.1.Micro).
+# Regenerar: python nube/generar_lock.py   (desde el PC, con internet)
+PyYAML==6.0.4
+protobuf==7.36.2
+gtfs-realtime-bindings==3.0.0
+pyarrow==26.0.1
+tzdata==2026.6
+oci
+# Para correr la suite de pruebas en la máquina (las pruebas de fase0 usan polars y duckdb)
+polars==2.1.0
+duckdb==2.0.1
+pytest==9.2.0
