@@ -108,17 +108,34 @@ class AlmacenamientoCarpeta:
                 if p.is_file() and p.relative_to(self.raiz).as_posix().startswith(prefijo)}
 
 
+def elegir_region(configurada: str | None, de_la_maquina: str | None) -> str:
+    """La región del bucket: SALGO_OCI_REGION si está; si no, la de la máquina (metadatos de la instancia).
+
+    Free Tier solo da Object Storage gratis en la región de casa (sa-bogota-1 en esta cuenta). Si la
+    máquina dice otra región, se usa la configurada y se avisa: es señal de una máquina creada en otra
+    región (que cobra)."""
+    configurada = (configurada or "").strip() or None
+    if configurada and de_la_maquina and configurada != de_la_maquina:
+        log.warning("La máquina está en %s pero SALGO_OCI_REGION=%s: se usa %s", de_la_maquina, configurada,
+                    configurada)
+    region = configurada or de_la_maquina
+    if not region:
+        raise ValueError("Sin región de Object Storage: defina SALGO_OCI_REGION (p. ej. sa-bogota-1)")
+    return region
+
+
 class AlmacenamientoOCI:
     """OCI Object Storage con instance principal (la máquina se autentica sola; sin llaves en disco).
 
     El paquete `oci` solo se importa aquí: en el PC no hace falta."""
 
-    def __init__(self, bucket: str, namespace: str | None = None):
+    def __init__(self, bucket: str, namespace: str | None = None, region: str | None = None):
         import oci  # noqa: PLC0415
 
         self.oci = oci
         signer = oci.auth.signers.InstancePrincipalsSecurityTokenSigner()
-        self.cliente = oci.object_storage.ObjectStorageClient(config={"region": signer.region}, signer=signer,
+        self.region = elegir_region(region, getattr(signer, "region", None))
+        self.cliente = oci.object_storage.ObjectStorageClient(config={"region": self.region}, signer=signer,
                                                               timeout=(10, 120))
         self.bucket = bucket
         self.ns = namespace or self.cliente.get_namespace().data
@@ -496,7 +513,8 @@ def almacenamiento_desde_entorno() -> Almacenamiento | None:
     bucket = os.environ.get("SALGO_OCI_BUCKET", "").strip()
     if not bucket:
         return None
-    return AlmacenamientoOCI(bucket, os.environ.get("SALGO_OCI_NAMESPACE", "").strip() or None)
+    return AlmacenamientoOCI(bucket, os.environ.get("SALGO_OCI_NAMESPACE", "").strip() or None,
+                             os.environ.get("SALGO_OCI_REGION", "").strip() or None)
 
 
 def main(argv: list[str] | None = None, alm: Almacenamiento | None = None) -> int:

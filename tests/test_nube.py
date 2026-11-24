@@ -93,3 +93,17 @@ def test_datos_fuera_de_git():
     ignorado = (RAIZ / ".gitignore").read_text(encoding="utf-8")
     assert "data/rt/" in ignorado and "data/rt_nube/" in ignorado
     assert "data/** export-ignore" in (RAIZ / ".gitattributes").read_text(encoding="utf-8")
+
+
+def test_region_de_casa_en_el_ejemplo_y_en_el_despliegue():
+    ejemplo = (NUBE / "nube.env.ejemplo").read_text(encoding="utf-8")
+    assert re.search(r"^SALGO_OCI_REGION=sa-bogota-1$", ejemplo, re.M)
+    comun = (RAIZ / "scripts" / "nube_comun.ps1").read_text(encoding="utf-8-sig")
+    claves = re.search(r"\$ClavesMaquina = @\(([^)]*)\)", comun).group(1)
+    # Toda clave SALGO_HC_* / SALGO_OCI_* del ejemplo viaja a la máquina al desplegar (y la IP no).
+    for k in re.findall(r"^(SALGO_(?:HC|OCI)_[A-Z_]+)=", ejemplo, re.M):
+        assert f"'{k}'" in claves, k
+    assert "SALGO_NUBE_IP" not in claves and "SALGO_NUBE_LLAVE" not in claves
+    assert "$ClavesMaquina" in (RAIZ / "scripts" / "desplegar_nube.ps1").read_text(encoding="utf-8-sig")
+    # instalar.sh rellena nube.env de la máquina con las mismas claves si no llegó ninguno.
+    assert "SALGO_\(HC\|OCI\)" in (NUBE / "instalar.sh").read_text(encoding="utf-8")

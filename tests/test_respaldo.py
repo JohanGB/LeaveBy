@@ -269,3 +269,53 @@ def test_fusion_pc_nube_es_la_union_exacta_sin_duplicados(tmp_path, monkeypatch)
     assert info["filas_union"] == len(a | b) and info["duplicadas_descartadas"] == len(a & b)
     assert set(u["fuente"].to_pylist()) == {"pc", "nube"}
     assert leer_json(datos / "procesado" / "rt_unido" / "posiciones" / f"{DIA}.json", {})["sha256"] == info["sha256"]
+
+
+# --------------------------------------------------------------------------- región (SALGO_OCI_REGION)
+
+
+class _OciFalso:
+    """Módulo `oci` mínimo: registra con qué región se crea el cliente de Object Storage."""
+
+    def __init__(self, region_maquina):
+        self.creados = []
+        oci = self
+
+        class Signer:
+            region = region_maquina
+
+        class Cliente:
+            def __init__(self, config, signer, timeout):
+                oci.creados.append(config["region"])
+
+            def get_namespace(self):
+                return type("R", (), {"data": "ns-de-la-maquina"})()
+
+        self.auth = type("A", (), {"signers": type("S", (), {"InstancePrincipalsSecurityTokenSigner": Signer})})
+        self.object_storage = type("O", (), {"ObjectStorageClient": Cliente})
+
+
+def test_region_configurada_manda_sobre_la_de_la_maquina(monkeypatch, caplog):
+    oci = _OciFalso("us-ashburn-1")
+    monkeypatch.setitem(__import__("sys").modules, "oci", oci)
+    monkeypatch.setenv("SALGO_OCI_BUCKET", "salgo-rt")
+    monkeypatch.setenv("SALGO_OCI_NAMESPACE", "ns")
+    monkeypatch.setenv("SALGO_OCI_REGION", "sa-bogota-1")
+    monkeypatch.delenv("SALGO_RESPALDO_CARPETA", raising=False)
+    alm = r.almacenamiento_desde_entorno()
+    assert isinstance(alm, r.AlmacenamientoOCI)
+    assert alm.region == "sa-bogota-1" and oci.creados == ["sa-bogota-1"] and alm.ns == "ns"
+    assert "us-ashburn-1" in caplog.text  # avisa: la máquina está en otra región
+
+
+def test_sin_region_configurada_usa_la_de_la_maquina(monkeypatch):
+    oci = _OciFalso("sa-bogota-1")
+    monkeypatch.setitem(__import__("sys").modules, "oci", oci)
+    monkeypatch.setenv("SALGO_OCI_BUCKET", "salgo-rt")
+    monkeypatch.delenv("SALGO_OCI_NAMESPACE", raising=False)
+    monkeypatch.setenv("SALGO_OCI_REGION", "  ")
+    monkeypatch.delenv("SALGO_RESPALDO_CARPETA", raising=False)
+    alm = r.almacenamiento_desde_entorno()
+    assert alm.region == "sa-bogota-1" and alm.ns == "ns-de-la-maquina"
+    with pytest.raises(ValueError, match="SALGO_OCI_REGION"):
+        r.elegir_region(None, None)

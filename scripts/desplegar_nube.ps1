@@ -23,7 +23,7 @@ try {
     # Entorno de la máquina: solo las claves que necesita (sin IP ni llave). Con LF y sin BOM.
     $envTmp = Join-Path $env:TEMP "salgo-nube-$commit.env"
     $lineas = @('# /etc/salgo/nube.env: lo escribe scripts/desplegar_nube.ps1 desde el nube.env del PC.')
-    foreach ($k in 'SALGO_HC_URL', 'SALGO_HC_RESUMEN_URL', 'SALGO_OCI_BUCKET', 'SALGO_OCI_NAMESPACE') {
+    foreach ($k in $ClavesMaquina) {
         $lineas += "$k=$($c[$k])"
     }
     [IO.File]::WriteAllText($envTmp, (($lineas -join "`n") + "`n"), (New-Object Text.UTF8Encoding $false))

@@ -8,3 +8,4 @@ Invoke-Nube $c ('sudo salgo vigilante --estado; echo; echo "--- vigilante, ultim
     'sudo journalctl -u salgo-vigilante --since "-1 hour" -o cat --no-pager | grep -E "^(OK|FALLA|- )" | tail -n 12; ' +
     'echo "--- grabador, ultimas lineas ---"; sudo journalctl -u salgo-grabador -n 8 -o short-iso --no-pager; ' +
     'echo "--- respaldo ---"; sudo salgo respaldo --estado')
+Write-Host "Bucket en la consola ($($c['SALGO_OCI_REGION'])): $(Get-UrlConsolaBucket $c)"

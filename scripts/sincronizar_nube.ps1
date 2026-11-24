@@ -19,7 +19,12 @@ if ($Carpeta) {
 }
 else {
     $c = Read-NubeEnv
-    Copy-DesdeNube $c '/var/lib/salgo/data/manifest_rt.json' $manNube
+    try { Copy-DesdeNube $c '/var/lib/salgo/data/manifest_rt.json' $manNube }
+    catch {
+        Write-Warning ("No se pudo bajar el manifiesto por SSH. Si la máquina ya no existe, baje del bucket " +
+            "manifest_rt.json y la carpeta dias\ desde $(Get-UrlConsolaBucket $c) y corra con -Carpeta <carpeta>.")
+        throw
+    }
 }
 $faltan = @(& $Python -m salgo.sincronizar faltantes --manifiesto-nube $manNube)
 if ($LASTEXITCODE -ne 0) { throw "No se pudo leer el manifiesto de la nube" }
