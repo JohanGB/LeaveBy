@@ -9,6 +9,7 @@ __pycache__/
 # Datos: crudos inmutables y grabación del Realtime (fuera de git; se versionan los manifiestos)
 data/raw/
 data/rt/
+data/rt_nube/
 data/procesado/
 data/privado/
 data/muestras/
