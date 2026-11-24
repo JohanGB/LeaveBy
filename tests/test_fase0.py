@@ -45,7 +45,8 @@ def _gtfs_mini(tmp_path):
     z = tmp_path / "g.zip"
     with zipfile.ZipFile(z, "w") as f:
         for n, t in archivos.items():
-            f.writestr(n, t)
+            # Fecha fija: con la hora actual, dos zips creados a segundos de distancia tienen otro hash.
+            f.writestr(zipfile.ZipInfo(n, date_time=(2026, 1, 1, 0, 0, 0)), t)
     return z
 
 
