@@ -110,6 +110,21 @@ El autor dice que sus viajes son muy variables. La página deja escoger cualquie
 precalculan solo los pares de prueba. `config/pares.yaml` → `favoritos: []`. Estado: vigente; se revisa
 en la fase 3.
 
+**D-019 · El grabador no se queda en el PC del autor (23-nov-2026, 18:56).**
+El autor no dejará el equipo encendido 8 semanas y no quiere una tarea programada interna.
+La tarea `salgo-grabador` queda solo como puente hasta que exista el grabador en la nube; se borra
+después (`Unregister-ScheduledTask salgo-grabador`). Opciones en la nube, por decidir (P-7):
+(a) Oracle Cloud Always Free: 24/7, $0, pide tarjeta para verificar;
+(b) GitHub Actions en un repositorio público: sin tarjeta, con relevo de trabajos de ~6 h, datos
+cifrados antes de subirlos; zona gris de los términos de uso de Actions.
+La cobertura se mide igual que hoy (registro de cada lectura y clases por minuto), más un resumen
+diario. Estado: vigente; falta P-7.
+
+**D-020 · Sin registro privado de viajes (9.4).**
+La verdad de terreno de la fase 2-C es solo la "repetición" sobre posiciones grabadas: a qué hora pasó
+cada bus por cada parada. Sin validación externa con viajes reales del autor; se declara como
+limitación. Estado: vigente.
+
 ## Pendientes del autor
 
 **P-1 · ~~Dónde corre el grabador~~** → D-016.
@@ -120,6 +135,8 @@ en la fase 3.
 
 **P-4 · ~~Pares favoritos~~** → D-018 (ninguno fijo por ahora).
 
-**P-5 · Registro privado de viajes propios (9.4).**
+**P-5 · ~~Registro privado de viajes propios~~** → D-020 (no).
 
 **P-6 · Confirmar D-009** cuando haya validaciones.
+
+**P-7 · Dónde graba la nube:** Oracle Always Free (con tarjeta) o GitHub Actions (sin tarjeta). Ver D-019.
