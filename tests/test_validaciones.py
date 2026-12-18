@@ -370,3 +370,48 @@ def test_privacidad_de_todo_lo_publicado_en_el_repositorio():
     # Cada parquet publicado tiene su manifiesto al lado.
     for parquet in carpeta.rglob("*.parquet") if carpeta.exists() else []:
         assert parquet.with_suffix(".json").is_file(), f"{parquet} sin manifiesto"
+
+
+# --------------------------------------------------------------------------- totales del manifiesto
+
+
+def test_total_seguro_coincide_con_la_enumeracion_exhaustiva():
+    """El criterio cerrado k+8 ≤ r ≤ 9k−8 equivale a: con el total, cada celda suprimida puede seguir
+    valiendo cualquier cosa entre 1 y 9 (se comprueba enumerando todas las combinaciones)."""
+    from itertools import product
+
+    for k in range(0, 5):
+        for r in range(0, 9 * k + 2):
+            posibles = [set() for _ in range(k)]
+            for combo in product(range(1, v.UMBRAL), repeat=k):
+                if sum(combo) == r:
+                    for i, x in enumerate(combo):
+                        posibles[i].add(x)
+            if k == 0:
+                esperado = r == 0
+            else:
+                esperado = all(s == set(range(1, v.UMBRAL)) for s in posibles)
+            assert v.total_seguro(r, k) == esperado, (r, k)
+
+
+def test_manifiesto_oculta_totales_que_despejarian_celdas_suprimidas(tmp_path):
+    # Fecha suelta del 16 con 4 filas en una sola celda suprimida: publicar "4" la despejaría.
+    filas = base_del_dia() + repetir(4, "2026-12-16 23:50:00")
+    salida = tmp_path / "pub"
+    m = v.procesar_y_guardar(escribir_zip(tmp_path, filas), FECHA, "troncal", salida)
+    assert m["filas_por_fecha"] == {"2026-12-16": None, "2026-12-17": 50}
+    assert m["total_validaciones"] is None and m["filas_leidas"] is None and m["filas_validas"] is None
+    assert m["validaciones_visibles"] == {"2026-12-16": 0, "2026-12-17": 50}
+    assert len(m["totales_ocultos"]) == 2
+    _, man = v.ruta_salida(salida, "troncal", FECHA)
+    texto = man.read_text(encoding="utf-8")
+    assert '"total_validaciones": null' in texto and ': 54' not in texto
+
+
+def test_manifiesto_publica_el_total_si_lo_oculto_junto_es_seguro(tmp_path):
+    # Dos fechas sueltas de 5 filas, cada una en una celda: solas no se publican, pero juntas
+    # (k = 2, r = 10) no acotan nada y el total del archivo sí se puede publicar.
+    filas = base_del_dia() + repetir(5, "2026-12-16 23:50:00") + repetir(5, "2026-12-18 00:10:00")
+    m = v.procesar_y_guardar(escribir_zip(tmp_path, filas), FECHA, "troncal", tmp_path / "pub")
+    assert m["filas_por_fecha"] == {"2026-12-16": None, "2026-12-17": 50, "2026-12-18": None}
+    assert m["total_validaciones"] == 60 and m["filas_leidas"] == 60

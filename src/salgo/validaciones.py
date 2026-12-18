@@ -421,8 +421,10 @@ def _total_previo(carpeta: Path, componente: str, d: date) -> int | None:
         return None
     try:
         m = json.loads(man.read_text(encoding="utf-8"))
-        return int(m.get("filas_por_fecha", {}).get(d.isoformat(), m["total_validaciones"]))
-    except (ValueError, KeyError, AttributeError):
+        por_fecha = m.get("filas_por_fecha") or {}
+        valor = por_fecha[d.isoformat()] if d.isoformat() in por_fecha else m.get("total_validaciones")
+        return int(valor) if valor is not None else None  # None: oculto por privacidad
+    except (ValueError, TypeError, AttributeError):
         return None
 
 
@@ -459,6 +461,61 @@ def _escribir_json(ruta: Path, datos: dict[str, Any]) -> None:
     os.replace(tmp, ruta)
 
 
+def total_seguro(residuo: int, suprimidas: int) -> bool:
+    """¿Se puede publicar un total sin acotar ninguna celda suprimida?
+
+    Si un total publicado cubre `suprimidas` celdas suprimidas (cada una entre 1 y UMBRAL − 1) y, al
+    restarle las celdas publicadas, deja `residuo`, cada celda suprimida queda en
+    [max(1, residuo − (U−1)(k−1)), min(U−1, residuo − (k−1))]. Ese intervalo es el completo [1, U−1]
+    (es decir, el total no enseña nada nuevo) si y solo si k + (U−2) ≤ residuo ≤ (U−1)k − (U−2).
+    Sin celdas suprimidas el total es la suma de lo publicado y no revela nada.
+    """
+    if suprimidas == 0:
+        return residuo == 0
+    u = UMBRAL
+    return suprimidas + (u - 2) <= residuo <= (u - 1) * suprimidas - (u - 2)
+
+
+def totales_publicables(informe: dict[str, Any], df: pl.DataFrame) -> dict[str, Any]:
+    """Versión publicable del informe: oculta los totales que permitirían despejar celdas suprimidas.
+
+    Cada `filas_por_fecha[d]` se publica solo si es seguro frente a las celdas de total de esa fecha;
+    el total del archivo (y `filas_leidas`, `filas_validas`), solo si también lo es la suma de las fechas
+    ocultas (porque se despejaría restando las publicadas). Agrega `validaciones_visibles`: lo que suman
+    las celdas de total no suprimidas, por fecha (exacto y siempre publicable).
+    """
+    tot = df.filter(pl.col("desglose") == TOTAL)
+    por_fecha = {
+        f.isoformat(): (int(p or 0), int(k))
+        for f, p, k in tot.group_by("fecha")
+        .agg(pl.col("validaciones").sum().alias("p"), pl.col("suprimida").sum().alias("k"))
+        .iter_rows()
+    }
+    publico = dict(informe)
+    filas, ocultas_r, ocultas_k, ocultas = {}, 0, 0, []
+    for d, n in informe["filas_por_fecha"].items():
+        p, k = por_fecha.get(d, (0, 0))
+        if total_seguro(n - p, k):
+            filas[d] = n
+        else:
+            filas[d] = None
+            ocultas.append(d)
+            ocultas_r += n - p
+            ocultas_k += k
+    publico["filas_por_fecha"] = filas
+    publico["validaciones_visibles"] = {d: por_fecha.get(d, (0, 0))[0] for d in informe["filas_por_fecha"]}
+    notas = []
+    if ocultas:
+        notas.append(f"filas_por_fecha oculto para {', '.join(ocultas)}: con las celdas publicadas "
+                     "permitiría acotar celdas suprimidas")
+    if ocultas and not total_seguro(ocultas_r, ocultas_k):
+        for clave in ("filas_leidas", "filas_validas", "total_validaciones"):
+            publico[clave] = None
+        notas.append("totales del archivo ocultos por la misma razón")
+    publico["totales_ocultos"] = notas
+    return publico
+
+
 def procesar_y_guardar(
     ruta: Path,
     fecha: date,
@@ -477,12 +534,17 @@ def procesar_y_guardar(
     tmp = parquet.with_suffix(".parquet.tmp")
     df.write_parquet(tmp, compression="zstd", compression_level=9, statistics=True)
     os.replace(tmp, parquet)
+    publico = totales_publicables(informe, df)
+    avisos = avisos_de_rango(carpeta_salida, componente, fecha, informe["filas_por_fecha"][fecha.isoformat()])
+    if avisos and publico["filas_por_fecha"].get(fecha.isoformat()) is None:
+        avisos = ["total del día fuera del rango razonable frente a días anteriores (cifra oculta por "
+                  "privacidad): revisar si es festivo, paro o un archivo incompleto"]
     manifiesto = {
         "url_origen": url or url_de(componente, fecha, ruta.suffix.lstrip(".").lower() or None),
         "sha256_crudo": sha256_de(ruta),
         "bytes_crudo": ruta.stat().st_size,
-        **informe,
-        "avisos": avisos_de_rango(carpeta_salida, componente, fecha, informe["filas_por_fecha"][fecha.isoformat()]),
+        **publico,
+        "avisos": avisos,
         "parquet": parquet.name,
         "sha256_parquet": sha256_de(parquet),
         "bytes_parquet": parquet.stat().st_size,
@@ -622,6 +684,10 @@ def diario(
     return resumen, errores
 
 
+def _cifra(x: Any) -> str:
+    return "oculto" if x is None else str(x)
+
+
 def resumen_markdown(resumen: list[dict[str, Any]], archivos: int, problemas: list[str]) -> str:
     lineas = [
         "## Validaciones TuLlave: proceso diario",
@@ -631,8 +697,8 @@ def resumen_markdown(resumen: list[dict[str, Any]], archivos: int, problemas: li
     ]
     for r in resumen:
         lineas.append(
-            f"| {r['fecha']} | {r['componente']} | {r['estado']} | {r.get('filas', '')} | "
-            f"{r.get('validaciones', '')} | {r.get('celdas', '')} | {r.get('suprimidas', '')} | "
+            f"| {r['fecha']} | {r['componente']} | {r['estado']} | {_cifra(r.get('filas'))} | "
+            f"{_cifra(r.get('validaciones'))} | {r.get('celdas', '')} | {r.get('suprimidas', '')} | "
             f"`{r['sha256'][:16]}…` |" if r.get("sha256") else
             f"| {r['fecha']} | {r['componente']} | {r['estado']} |  |  |  |  | {r.get('detalle', '')} |"
         )
