@@ -54,7 +54,8 @@ Motivo: `feed_version` vale siempre "1". Cada versión se convierte a parquet en
 Motivo: 18 meses podrían ocupar 20–50 GB comprimidos y el disco tiene unos 22 GB libres. Se registrará
 el SHA-256 de cada zip procesado aunque luego se borre, para poder rehacer la descarga. Esto es una
 **excepción a "data/raw inmutable"** y se confirma con el autor cuando haya acceso a los datos. Estado:
-propuesta.
+confirmada por D-023 (el crudo se borra en el mismo job); lo de conservar una muestra cruda queda
+anulado por D-024.
 
 **D-010 · Los tiempos se reconstruyen por ruta + parada + secuencia + hora, no por `trip_id`.**
 Motivo: solo el 22,6 % de los `trip_id` troncales del Realtime existen en el GTFS (fase0_datos §2.3).
@@ -174,6 +175,33 @@ Estado: vigente.
   manifiesto de cada día.
 
 Estado: vigente (18-dic-2026).
+
+**D-024 · Decisiones de cierre de las validaciones (18-dic-2026; el autor las delegó).**
+- **Totales del manifiesto:** un total (por fecha o del archivo) se publica solo si, con las celdas
+  publicadas, deja a cada celda suprimida en todo el intervalo [1, 9]: con k celdas suprimidas que
+  suman r, si y solo si k + 8 ≤ r ≤ 9k − 8 (comprobado por enumeración exhaustiva hasta k = 4). Si no,
+  queda en `null` y se explica en `totales_ocultos`. Motivo: el troncal del 17-dic traía 15 filas del
+  18-dic en pocas celdas suprimidas; publicar "15" las acotaba. Rige también para el resumen del job,
+  que es público.
+- **Zonal y dual se quedan en parada × 15 min**, como dice D-023, aunque la supresión oculte cerca de la
+  mitad del zonal. No se agrega otra vista (por hora o por ruta): restada de las celdas de 15 min
+  despejaría celdas suprimidas, y evitarlo exige supresión cruzada entre jerarquías, que no está hecha.
+  Para que la pérdida se vea, cada manifiesto trae `validaciones_visibles` por fecha.
+- **Histórico fuera de git:** ~240 MB de agregados por año. Se publica como dataset público de Kaggle
+  (donde se procesa), con su enlace en el README. En git va solo lo del flujo diario; se revisa si el
+  repositorio pasa de 1 GB.
+- **Licencia del código: MIT** (`LICENSE`). Los datos derivados conservan la de su fuente (D-007).
+- **Acciones del flujo fijadas por SHA** (checkout v7.0.1 y setup-python v7.1.0, comprobado en su
+  `action.yml` que aceptan las entradas usadas).
+- **Muestras crudas borradas** el 18-dic-2026: traían `Numero_Tarjeta` y D-023 prohíbe guardarlo. Sus
+  SHA-256 quedan en `data/manifest.json`. Reemplaza lo de D-009 sobre conservar una muestra cruda.
+- **Archivos que entran al repositorio:** `data/manifest_rt.json` (D-005 dice que se versiona),
+  `nube/oracle_formulario.md` y `PROMPT_VALIDACIONES_ACTIONS.md` (revisados: sin correo, IP, OCID ni
+  llaves). `.vscode/` queda ignorado.
+- **La petición** (`docs/peticion_validaciones.md`) se queda como plantilla con los datos personales
+  entre corchetes; el correo del autor no va en ningún archivo.
+
+Estado: vigente.
 
 ## Pendientes del autor
 

@@ -2,7 +2,8 @@
 
 Inspección del 18-dic-2026 sobre **un día de troncal y uno de zonal** (jueves 17-dic-2026, día hábil),
 bajados con `python -m salgo.ingesta.descargar --solo validaciones_troncal_20261217 --solo
-validaciones_zonal_20261217` (huellas en `data/manifest.json`). Se leyeron **en streaming por bloques
+validaciones_zonal_20261217` (huellas en `data/manifest.json`). Los zips se borraron el mismo día al
+terminar (traen `Numero_Tarjeta`; D-023 y D-024). Se leyeron **en streaming por bloques
 de 16 MiB** con pyarrow, cargando solo columnas permitidas. Aquí no hay ninguna fila cruda ni ningún
 hash de tarjeta: solo nombres de columna, formatos, conteos y valores de categorías.
 
@@ -56,8 +57,8 @@ tampoco se cargaron: sus nulos no se midieron.
 | 2026-12-17 | 1.129.404 (99,0 %) | 1.323.342 (98,4 %) |
 | 2026-12-18 | 15 (hasta las 00:26) | 1.653 (hasta las 03:56) |
 
-  Parece que el archivo se arma por llegada del registro al sistema central y no por la hora del
-  viaje. `salgo.validaciones` **no descarta** esas filas: las cuenta con su fecha real (columna
+  **[SIN CONFIRMAR]** Puede que el archivo se arme por llegada del registro al sistema central y no
+  por la hora del viaje. `salgo.validaciones` **no descarta** esas filas: las cuenta con su fecha real (columna
   `fecha`) y anota en el manifiesto `fecha_archivo` y `filas_por_fecha`. Para el total de un día hay
   que sumar las celdas con esa `fecha` en todos los archivos. Se exige que la fecha mayoritaria
   coincida con la del nombre del archivo.
@@ -102,7 +103,8 @@ Notas:
 - `Tipo_Tarifa` viene como `"1,0"` en troncal y `1` en zonal: el código lo normaliza a `1`, `2`, `3`.
   El significado de 1/2/3 no está en el diccionario. **[SIN CONFIRMAR]** que 2 y 3 sean trasbordos
   (cuadra con `Valor` = 0: troncal 13,5 % con valor 0 frente a 12,5 % con tarifa 2 o 3).
-- `(001) Anonymous` coincide exactamente con `tullave Básica` (tarjeta sin personalizar).
+- `(001) Anonymous` tiene el mismo conteo que `tullave Básica` en las dos muestras (333.632 y 145.664):
+  **[SIN CONFIRMAR]** que sean siempre las mismas filas (tarjeta sin personalizar).
 - El código de parada entre paréntesis (`02000`, `54870`) se publica aparte como `codigo_parada`
   para cruzar con el GTFS (en salidas, `(04000)` era el `stop_id` `4000`; fase0_datos §4).
 

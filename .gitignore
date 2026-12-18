@@ -28,3 +28,6 @@ config/viajes_propios*.yaml
 
 # Crudos de validaciones (también cubiertos por data/raw/): nunca en git
 *.zip
+
+# Configuración del editor (local)
+.vscode/

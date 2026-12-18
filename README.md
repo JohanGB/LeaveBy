@@ -18,7 +18,7 @@ el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 d
 | Perfil de viabilidad | `python -m salgo.fase0` | Cifras de [`docs/fase0_datos.md`](docs/fase0_datos.md) |
 | Validaciones diarias a agregados | `python -m salgo.validaciones diario` | Corre en GitHub Actions ([flujo](.github/workflows/validaciones_diarias.yml)); privacidad: `python -m salgo.validaciones verificar` |
 | Histórico de validaciones | [`cuadernos/historico_validaciones.ipynb`](cuadernos/historico_validaciones.ipynb) | En Kaggle, por meses ([guía](docs/historico_kaggle.md)) |
-| Pruebas (sin internet) | `python -m pytest -q` | 94 pruebas |
+| Pruebas (sin internet) | `python -m pytest -q` | 97 pruebas |
 
 ## Hallazgos de la fase 0
 
@@ -54,6 +54,10 @@ el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 d
   SHA-256), el identificador del validador (`Dispositivo`), el del vehículo (`ID_Vehiculo`), los
   saldos ni la fecha de liquidación (`Fecha_Clearing`). Esas columnas ni siquiera se cargan al leer.
   El archivo crudo se borra en el mismo trabajo que lo procesa y no se guarda en ningún lado.
+- Los manifiestos tampoco publican un total que, restándole las celdas publicadas, permita acotar
+  celdas suprimidas (D-024): esos totales quedan en `null`.
+- El histórico (2020 a hoy) se publica aparte como dataset de Kaggle, no en este repositorio (enlace
+  cuando exista).
 - Una prueba (`tests/test_validaciones.py`) recorre todo lo publicado y falla si aparece una columna
   prohibida o una celda no suprimida con menos de 10. El flujo diario no publica si esa prueba falla.
 
@@ -74,5 +78,7 @@ llama **LeaveBy**; el paquete de Python, **`salgo`**.
 Fuente: TRANSMILENIO S.A: www.transmilenio.gov.co · Validaciones Diarias SITP (CC-BY 4.0) · Datos
 Abiertos Bogotá · Datos meteorológicos:
 Open-Meteo.com (CC BY 4.0). Licencias y citas en [`docs/fuentes.md`](docs/fuentes.md).
+
+Código con licencia MIT ([`LICENSE`](LICENSE)); los datos derivados conservan la licencia de su fuente.
 
 Proyecto personal de Johan García. TRANSMILENIO S.A. no participa ni lo respalda.

@@ -17,7 +17,7 @@ days like today".
 | GTFS to parquet, one folder per version | `python -m salgo.gtfs <zip>` |
 | Data feasibility profile | `python -m salgo.fase0` |
 | Daily validations to aggregates (GitHub Actions) | `python -m salgo.validaciones diario` |
-| Tests (offline) | `python -m pytest -q` (94 tests) |
+| Tests (offline) | `python -m pytest -q` (97 tests) |
 
 ## Phase 0 findings
 

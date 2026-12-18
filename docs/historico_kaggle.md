@@ -48,23 +48,23 @@ reglas de privacidad y supresión.
    `PREVIO` (por ejemplo `/kaggle/input/leaveby-historico/publicado/validaciones`). El cuaderno copia
    esos manifiestos y salta los días ya procesados.
 
-## Traer las salidas al repositorio
+## Publicar las salidas (fuera de git, D-024)
 
-1. Baje `historico_validaciones.zip` de la pestaña *Output* de la versión del cuaderno.
-2. Descomprímalo en la raíz del repositorio: crea o completa `data/publicado/validaciones/AAAA/MM/`.
-   Si un día ya existe (lo hizo el flujo diario), conserve el del flujo diario.
-3. Verifique antes del commit:
-   ```
-   python -m salgo.validaciones verificar data/publicado
-   python -m pytest -q tests/test_validaciones.py
-   ```
-4. Commit con un mensaje como `Histórico de validaciones: 2024-07 a 2024-12 (Kaggle)`.
+Cada día de los cuatro componentes ocupa ~0,65 MB en parquet (medido con dic-2026: troncal
+120–140 KB, zonal ~490 KB, dual ~20 KB, cable ~7 KB): unos **20 MB por mes y 240 MB por año**,
+~1,6 GB para 2020–2026. Por eso el histórico **no entra en git** (D-024): se publica como dataset
+público de Kaggle.
 
-**Ojo con el tamaño:** cada día de los cuatro componentes ocupa ~0,65 MB en parquet (medido con
-dic-2026: troncal 120–140 KB, zonal ~490 KB, dual ~20 KB, cable ~7 KB), unos **20 MB por mes y
-240 MB por año**. 2020–2026 serían ~1,6 GB en git: es mucho para un repositorio. Antes de traer años
-enteros conviene decidir (decisión del autor) si el histórico va en git, en un *release* de GitHub o en
-un dataset público de Kaggle/Zenodo con su enlace en el README.
+1. Revise la última celda del cuaderno: `0 problemas` en la prueba de privacidad.
+2. En la versión del cuaderno: *Output → New Dataset*. Nombre sugerido `leaveby-validaciones-historico`,
+   visibilidad **Public**, licencia **CC BY 4.0**, y en la descripción la cita:
+   *"Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y
+   suprimido por LeaveBy."*
+3. Para agregar meses: corra el cuaderno con ese dataset en `PREVIO` y publique una versión nueva del
+   mismo dataset (*New Version*).
+4. Ponga el enlace del dataset en la sección «Datos de validaciones» del README.
+5. Si algún día quiere comprobar una muestra en el PC: bájela del dataset y corra
+   `python -m salgo.validaciones verificar <carpeta>`. No la copie a `data/publicado/`.
 
 ## Tiempo estimado
 

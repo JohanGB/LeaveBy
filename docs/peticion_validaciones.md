@@ -3,6 +3,10 @@
 **Para:** TRANSMILENIO S.A. — radicacion@transmilenio.gov.co
 **Asunto:** Derecho de petición de información: acceso público a "Validaciones Diarias SITP" (datos abiertos)
 
+> **Enviada el 24-nov-2026** (radicado de entrada 2026-ER-71616) y **respondida** con el oficio
+> 2026-EE-44599 (ver `docs/decisiones.md`, P-2). Este es el borrador de la plantilla: los datos
+> personales del autor no se guardan en el repositorio y quedan entre corchetes.
+>
 > Lo envía el autor desde su correo. Complete los datos entre corchetes. No adjunte nada más.
 
 ---

@@ -2,7 +2,8 @@
 
 - **Fase 0 cerrada.** Entregable: `docs/fase0_datos.md`.
 - **Nombre público:** LeaveBy (D-015). Paquete: `salgo`.
-- **Pruebas:** 94 pasan (`python -m pytest -q`, 18-dic-2026; eran 75 antes de las validaciones).
+- **Pruebas:** 97 pasan (`python -m pytest -q`, 18-dic-2026; eran 75 antes de las validaciones).
+- **Licencia del código:** MIT (D-024).
 - **Sin push.** Rama `main`. El repositorio público lo crea el autor: `docs/publicar.md`.
 
 ## Validaciones TuLlave (desbloqueadas el 18-dic-2026)
@@ -15,7 +16,8 @@
 - **Diario:** `.github/workflows/validaciones_diarias.yml` (14:17 UTC). Empieza a correr cuando el
   autor publique el repositorio y active Actions.
 - **Histórico:** `cuadernos/historico_validaciones.ipynb` en Kaggle (`docs/historico_kaggle.md`). No se
-  ha corrido.
+  ha corrido. Se publicará como dataset de Kaggle, fuera de git (D-024).
+- Los totales del manifiesto que permitirían acotar celdas suprimidas quedan ocultos (D-024).
 - El archivo del 17-dic-2026 parece publicado a medias (la mitad de validaciones en cada hora frente al
   16). El flujo diario lo reprocesa solo si TRANSMILENIO lo reemplaza.
 - Con validaciones ya se pueden retomar la fase 2-A (demanda) y la 2-D (destino inferido), que estaban
@@ -38,7 +40,7 @@
   10-dic) con 9–56 % de minutos con dato en 24 h, porque el equipo no está encendido todo el día.
   Según D-021 se deshabilita (no se borra) cuando la nube grabe:
   `Disable-ScheduledTask -TaskName salgo-grabador`.
-- `data/manifest_rt.json` no está en git (D-005 dice que se versiona). Decidir si se agrega.
+- `data/manifest_rt.json` entra a git desde el 18-dic-2026 (D-005, D-024).
 
 ## Siguiente
 
