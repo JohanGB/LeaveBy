@@ -274,7 +274,15 @@ versiones** "GTFS Estáticos AAAA-MM-DD", del 24-ene-2020 al 27-oct-2026. Por a�
 
 ---
 
-## 5. Validaciones TuLlave [BLOQUEADO]
+## 5. Validaciones TuLlave [DESBLOQUEADO 18-dic-2026; antes BLOQUEADO]
+
+> **Desbloqueado el 18-dic-2026.** TRANSMILENIO S.A. respondió la petición 2026-ER-71616 con el oficio
+> 2026-EE-44599: los conjuntos siguen publicados en
+> https://validaciones.datosabiertos.transmilenio.gov.co/validaciones_diarias.html. Ese día se
+> comprobó el acceso sin usuario ni clave a los cuatro componentes (troncal, zonal, dual y cable), con
+> licencia **CC-BY 4.0** indicada en cada página. Enlaces y patrón de archivos en
+> `config/fuentes.yaml` (sección `validaciones`); esquema real en `docs/validaciones_datos.md`; proceso
+> en D-023. Lo que sigue es el registro de la fase 0, cuando todo respondía 403.
 
 | Prueba (23-nov-2026) | Resultado |
 |---|---|

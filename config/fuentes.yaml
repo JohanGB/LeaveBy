@@ -11,7 +11,7 @@
 #   activo        true/false
 #
 # El GTFS Realtime NO está aquí: lo graba `python -m salgo.grabador` (config/realtime.yaml).
-# Revisión de enlaces: 23-nov-2026 (docs/fase0_datos.md).
+# Revisión de enlaces: 23-nov-2026 (docs/fase0_datos.md); validaciones: 18-dic-2026.
 
 descarga:
   tiempo_espera_s: 120
@@ -105,17 +105,64 @@ fuentes:
     tipo: json
     activo: true
 
-  # ---------- Validaciones (bloqueadas para descarga anónima desde el 19-nov-2026 o antes) ----------
-  # El bucket validaciones_tmsa responde 403 a cualquier acceso anónimo (página, listado y zips).
-  # El autor debe intentarlo con su cuenta de Google en la consola:
-  #   https://console.cloud.google.com/storage/browser/validaciones_tmsa
-  # y guardar los archivos a mano en data/raw/validaciones/<componente>/ con su nombre original.
-  # El descargador los registra como "manual" en el manifiesto.
-  - id: validaciones_troncal_20261117
-    descripcion: "Validaciones diarias troncales, 17-nov-2026 (martes hábil; el 16 fue festivo). Descarga manual."
-    url: "https://storage.googleapis.com/validaciones_tmsa/ValidacionTroncal/validacionTroncal20261117.zip"
-    pagina_origen: "https://datosabiertos.bogota.gov.co/dataset/validaciones-diarias-sitp"
-    licencia: "CC-BY-4.0 (license_id en la API CKAN, 23-nov-2026; un tercero cita CC BY-SA 4.0)"
-    destino: "validaciones/troncal/validacionTroncal20261117.zip"
+  # ---------- Validaciones TuLlave (desbloqueadas: oficio 2026-EE-44599, revisado 18-dic-2026) ----------
+  # Muestras para la inspección de la fase de validaciones (docs/validaciones_datos.md). Inactivas:
+  # se bajan con --solo <id>. El proceso diario NO usa esta lista: lo hace salgo.validaciones con la
+  # sección "validaciones" de abajo (GitHub Actions, D-023). El crudo nunca se versiona ni se publica.
+  - id: validaciones_troncal_20261217
+    descripcion: "Validaciones diarias troncales, jueves 17-dic-2026 (día hábil). Muestra de inspección."
+    url: "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionTroncal/validacionTroncal20261217.zip"
+    pagina_origen: "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionTroncal.html"
+    licencia: "CC-BY 4.0 (indicada en la página del componente, 18-dic-2026)"
+    destino: "validaciones/troncal/validacionTroncal20261217.zip"
     tipo: zip
     activo: false
+
+  - id: validaciones_zonal_20261217
+    descripcion: "Validaciones diarias zonales, jueves 17-dic-2026 (día hábil). Muestra de inspección."
+    url: "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionZonal/validacionZonal20261217.zip"
+    pagina_origen: "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionZonal.html"
+    licencia: "CC-BY 4.0 (indicada en la página del componente, 18-dic-2026)"
+    destino: "validaciones/zonal/validacionZonal20261217.zip"
+    tipo: zip
+    activo: false
+
+# ---------- Validaciones diarias: datos de la fuente para salgo.validaciones ----------
+# Estado: DESBLOQUEADO desde el 18-dic-2026. Antes (19-nov a 17-dic-2026) el bucket
+# storage.googleapis.com/validaciones_tmsa respondía 403 (docs/fase0_datos.md §5).
+# Respuesta oficial: oficio 2026-EE-44599 de TRANSMILENIO S.A. (Dirección de TIC) al derecho de
+# petición 2026-ER-71616 (docs/decisiones.md, P-2). Consulta sin usuario ni clave.
+validaciones:
+  pagina_origen: "https://validaciones.datosabiertos.transmilenio.gov.co/validaciones_diarias.html"
+  portal: "https://datosabiertos-transmilenio.hub.arcgis.com/"
+  licencia: "CC-BY 4.0 (indicada en cada página de componente; hay que citar la fuente)"
+  cita: "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0)"
+  referencia_oficial: "Oficio 2026-EE-44599 (respuesta al radicado 2026-ER-71616)"
+  fecha_revision: "2026-12-18"
+  base_url: "https://validaciones.datosabiertos.transmilenio.gov.co"
+  # {comp} = Troncal | Zonal | Dual | Cable ; {fecha} = AAAAMMDD ; {ext} = zip (desde mar-2024) | csv (antes)
+  patron: "{base_url}/Validacion{comp}/validacion{comp}{fecha}.{ext}"
+  publicacion: "un archivo por día y componente, publicado al día siguiente"
+  componentes:
+    troncal:
+      nombre: Troncal
+      indice: "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionTroncal.html"
+      desde: "2018-04-20"
+      notas: "2.530 nombres distintos en el índice del 18-dic-2026 (la página dice 2.531 archivos y 698,4 GiB). Zips de 40-120 MiB. CSV hasta 2024-06-24; ZIP desde 2024-03-01 (hay días con ambos). El archivo validacionTroncal00000000.csv se ignora."
+    zonal:
+      nombre: Zonal
+      indice: "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionZonal.html"
+      desde: "2018-04-20"
+      notas: "CSV hasta 2024-06-24; ZIP desde 2024-03-01."
+    dual:
+      nombre: Dual
+      indice: "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionDual.html"
+      desde: "2019-04-03"
+      notas: "CSV hasta 2024-06-24; ZIP desde 2024-03-01."
+    cable:
+      nombre: Cable
+      indice: "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionCable.html"
+      desde: "2024-03-01"
+      notas: "Solo ZIP. Faltan días en el índice (910 archivos entre mar-2024 y dic-2026)."
+  ignorar:
+    - "validacionTroncal00000000.csv"
