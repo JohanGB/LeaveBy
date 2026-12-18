@@ -21,3 +21,10 @@ secretos/
 
 # Viajes propios del autor: privados
 config/viajes_propios*.yaml
+
+# PDF: oficios y documentos con datos personales (van en data/privado/). Ningún PDF va al repositorio;
+# si alguno debiera ir, agregar aquí una excepción explícita con "!ruta/archivo.pdf".
+*.pdf
+
+# Crudos de validaciones (también cubiertos por data/raw/): nunca en git
+*.zip

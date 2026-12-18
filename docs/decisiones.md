@@ -157,11 +157,41 @@ Estado: vigente.
 
 Estado: vigente.
 
+## Validaciones TuLlave (18-dic-2026)
+
+**D-023 · Validaciones diarias en GitHub Actions; histórico en Kaggle; nada en el PC del autor.**
+- Las **validaciones diarias** se procesan en **GitHub Actions** (servidores estándar, gratis en
+  repositorio público), una vez al día. El **histórico** se procesa aparte en un cuaderno de **Kaggle**
+  (o Colab), por meses. El **grabador GTFS-RT** sigue pendiente de Oracle (D-021 no cambia para el
+  tiempo real).
+- Nada de esto corre en el PC del autor.
+- **Privacidad (regla dura):** `Numero_Tarjeta` (hash SHA-256), `Dispositivo`, `ID_Vehiculo`, saldos y
+  `Fecha_Clearing` **nunca** se guardan ni se publican. Solo se publican conteos agregados. Ninguna
+  celda publicada puede tener menos de **10** validaciones: si tiene menos, se suprime (se deja vacía y
+  se marca), para no permitir reidentificar viajes de una persona en estaciones o franjas poco usadas.
+  El ZIP crudo se borra en el mismo job.
+- Con esto D-009 queda confirmada en la práctica: el crudo no se conserva; se anota su SHA-256 en el
+  manifiesto de cada día.
+
+Estado: vigente (18-dic-2026).
+
 ## Pendientes del autor
 
 **P-1 · ~~Dónde corre el grabador~~** → D-016.
 
-**P-2 · Enviar la petición de validaciones** (`docs/peticion_validaciones.md`) y anotar la respuesta.
+**P-2 · ~~Enviar la petición de validaciones~~** → resuelta (18-dic-2026).
+- Petición enviada el 24-nov-2026; radicado de entrada **2026-ER-71616**.
+- Respuesta: oficio **2026-EE-44599** de la Dirección de TIC de TRANSMILENIO S.A. (fechado 2-dic-2026,
+  radicado 17-dic-2026, notificado por correo certificado el 18-dic-2026). Dice que los conjuntos
+  siguen publicados y se pueden consultar y descargar en:
+  - Portal: https://datosabiertos-transmilenio.hub.arcgis.com/
+  - Validaciones diarias: https://validaciones.datosabiertos.transmilenio.gov.co/validaciones_diarias.html
+  - Validaciones mensuales por franja: https://validaciones.datosabiertos.transmilenio.gov.co/validaciones_mensuales.html
+  - Salidas mensuales troncal: https://validaciones.datosabiertos.transmilenio.gov.co/salidas_mensuales.html
+- El PDF del oficio trae datos personales: se guarda fuera de git en
+  `data/privado/oficios/2026-EE-44599.pdf`, SHA-256
+  `15c9d199494e0f1eaef5f7241f6e26f3a89fb0811a3b72cc01b7cc5f1090bb4b`.
+- Acceso comprobado sin usuario ni clave el 18-dic-2026. Decisión que sigue: D-023.
 
 **P-3 · ~~Nombre del repositorio~~** → D-015 (LeaveBy).
 
@@ -169,6 +199,6 @@ Estado: vigente.
 
 **P-5 · ~~Registro privado de viajes propios~~** → D-020 (no).
 
-**P-6 · Confirmar D-009** cuando haya validaciones.
+**P-6 · ~~Confirmar D-009~~** → D-023 (el crudo se borra en el mismo job; queda su SHA-256).
 
 **P-7 · ~~Dónde graba la nube~~** → D-021 (Oracle Always Free, región `sa-bogota-1`).
