@@ -27,7 +27,7 @@ git log --all --format='%an <%ae> | %cn <%ce>' | Sort-Object -Unique
 #    Esperado: autor y committer "Johan García <89744401+JohanGB@users.noreply.github.com>".
 
 # 5. Cédula, teléfono, nombre del funcionario que firmó el oficio, IP pública o OCID reales.
-git grep -nIiE 'c\.c\. *[0-9]|c[eé]dula *[0-9]|\+57|\b3[0-9]{9}\b|ocid1\.[a-z]+\.oc1\.[a-z-]+\.[a-z0-9]{20,}'
+git grep -nIiE 'c\.c\. *[0-9]|c[eé]dula *[0-9]|\+57|\b3[0-9]{9}\b|ocid1\.[a-z]+\.oc1\.[a-z-]+\.[a-z0-9]{20,}'  -- ':!docs/publicar.md'
 #    Esperado: nada. Busque también a mano el nombre de quien firmó el oficio:
 #    git grep -niI "<apellido del funcionario>"   -> nada.
 
