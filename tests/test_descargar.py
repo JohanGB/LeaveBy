@@ -36,7 +36,7 @@ class _Servidor:
                 self.end_headers()
                 self.wfile.write(cuerpo)
 
-            def log_message(self, *args):  # silencio
+            def log_message(self, format, *args):  # silencio
                 pass
 
         self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Manejador)

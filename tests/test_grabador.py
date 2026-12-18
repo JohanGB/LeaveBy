@@ -205,6 +205,7 @@ def test_recuperacion_tras_caida_entre_sellar_y_borrar(tmp_path):
     alm.sellar_dia("2026-11-23")
     shutil.copytree(copia, partes)  # simula que las partes no se alcanzaron a borrar
     e = alm.sellar_dia("2026-11-23")
+    assert e is not None
     assert not partes.exists() and e["posiciones"]["filas"] == 4
 
 
