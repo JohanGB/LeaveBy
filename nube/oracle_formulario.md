@@ -42,4 +42,4 @@ El «costo estimado» de ~USD 2/mes es solo el estimador de la consola: no refle
 2. Probar: `ssh -i "$env:USERPROFILE\.ssh\salgo_oracle" ubuntu@IP "uname -a"`.
 3. Antes de instalar nada: `curl -sI https://gtfs.transmilenio.gov.co/GTFS.zip | head -1` desde la máquina.
    Si no responde 200, avisar.
-4. Seguir con `PROMPT_ETAPAS_3_5.md`.
+4. Seguir con las etapas 3 a 5 del plan del grabador en la nube (`docs/estado.md`).

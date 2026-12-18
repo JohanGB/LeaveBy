@@ -38,8 +38,10 @@
 - **Puente en el PC:** la tarea programada `salgo-grabador` sigue habilitada y grabando (estado
   "Running" el 18-dic). Hay 20 días sellados entre el 23-nov y el 17-dic (faltan 28-nov, 4, 5, 6 y
   10-dic) con 9–56 % de minutos con dato en 24 h, porque el equipo no está encendido todo el día.
-  Según D-021 se deshabilita (no se borra) cuando la nube grabe:
-  `Disable-ScheduledTask -TaskName salgo-grabador`.
+  D-021 dice deshabilitarla (no borrarla) al terminar la etapa 3, que no ha ocurrido porque no hay
+  máquina: `Disable-ScheduledTask -TaskName salgo-grabador`. Si se deshabilita antes, no se graba nada
+  hasta que exista la máquina (el feed no tiene historia). Decisión del autor. Lo grabado está en
+  `data/rt/`, fuera de git.
 - `data/manifest_rt.json` entra a git desde el 18-dic-2026 (D-005, D-024).
 
 ## Siguiente

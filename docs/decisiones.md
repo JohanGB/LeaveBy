@@ -132,7 +132,7 @@ limitación. Estado: vigente.
 El autor creó la cuenta de Oracle Cloud Free Tier (región de casa `sa-bogota-1`, sin Pay As You Go),
 el compartimento `salgo`, el bucket privado `salgo-rt`, el grupo dinámico por compartimento y la
 política `salgo-respaldo`. Con eso P-7 queda resuelta: Oracle.
-- La doble grabación PC + nube de 48 h (etapa 4 de `PROMPT_GRABADOR_NUBE.md`) queda **anulada**. La
+- La doble grabación PC + nube de 48 h (etapa 4 del plan del grabador en la nube) queda **anulada**. La
   reemplaza un **testigo independiente** en la misma máquina (D-022).
 - La tarea de Windows `salgo-grabador` queda **deshabilitada, no borrada**, al terminar la etapa 3:
   `Disable-ScheduledTask -TaskName salgo-grabador` (la corre el autor).
@@ -195,9 +195,11 @@ Estado: vigente (18-dic-2026).
   `action.yml` que aceptan las entradas usadas).
 - **Muestras crudas borradas** el 18-dic-2026: traían `Numero_Tarjeta` y D-023 prohíbe guardarlo. Sus
   SHA-256 quedan en `data/manifest.json`. Reemplaza lo de D-009 sobre conservar una muestra cruda.
-- **Archivos que entran al repositorio:** `data/manifest_rt.json` (D-005 dice que se versiona),
-  `nube/oracle_formulario.md` y `PROMPT_VALIDACIONES_ACTIONS.md` (revisados: sin correo, IP, OCID ni
-  llaves). `.vscode/` queda ignorado.
+- **Archivos que entran al repositorio:** `data/manifest_rt.json` (D-005 dice que se versiona) y
+  `nube/oracle_formulario.md` (revisados: sin correo, IP, OCID ni llaves). `.vscode/` queda ignorado.
+- **Los `PROMPT_*.md` salen del repositorio y de su historia local** antes del primer push: traen la
+  ruta de la carpeta del autor y un enlace sin revisar, y no le sirven a quien lee el código. Copia en
+  `data/privado/prompts/`; respaldo del repositorio anterior en `data/privado/respaldo_git/`.
 - **La petición** (`docs/peticion_validaciones.md`) se queda como plantilla con los datos personales
   entre corchetes; el correo del autor no va en ningún archivo.
 

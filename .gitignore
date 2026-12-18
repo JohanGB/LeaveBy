@@ -31,3 +31,7 @@ config/viajes_propios*.yaml
 
 # Configuración del editor (local)
 .vscode/
+
+# Prompts del autor para Claude Code: privados (rutas locales, enlaces sin revisar). Copia en data/privado/prompts/
+PROMPT_*.md
+PROMPTS_*.md
