@@ -1,0 +1,1545 @@
+{
+  "actualizado_utc": "2026-12-18T13:40:15Z",
+  "dias": {
+    "2026-11-23": {
+      "alertas": {
+        "archivo": "alertas/2026-11-23.parquet",
+        "bytes": 54303,
+        "filas": 624,
+        "sha256": "03043b1185862fec2c33a5f4cade805672d99f1010dad27a19f6db43b13b2431"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 523,
+          "feed_caido": 4,
+          "minutos": 1440,
+          "pct_con_dato": 36.32,
+          "sin_lectura": 913
+        },
+        "dia": "2026-11-23",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 0.0,
+          "13": 40.0,
+          "14": 70.0,
+          "15": 56.67,
+          "16": 53.33,
+          "17": 86.67,
+          "18": 100.0,
+          "19": 100.0,
+          "20": 71.67,
+          "21": 100.0,
+          "22": 100.0,
+          "23": 93.33
+        },
+        "servicio_04_24": {
+          "con_dato": 523,
+          "feed_caido": 4,
+          "minutos": 1200,
+          "pct_con_dato": 43.58,
+          "sin_lectura": 673
+        }
+      },
+      "lecturas": {
+        "archivo": "lecturas/2026-11-23.parquet",
+        "bytes": 61868,
+        "filas": 1148,
+        "sha256": "80be5e02a1e762963b0f0e4e23860adaa7893fa018e405c328c0dd0bb572eff9"
+      },
+      "lecturas_por_estado": {
+        "error_red": 6,
+        "ok": 1037
+      },
+      "posiciones": {
+        "archivo": "posiciones/2026-11-23.parquet",
+        "bytes": 22621313,
+        "filas": 2644019,
+        "sha256": "b76513e32bb189c955540939c027205553bc46f042b72677e19a245b735e235c"
+      },
+      "primera_lectura_utc": "2026-11-23T18:19:00+00:00",
+      "sellado_utc": "2026-11-24T14:48:07Z",
+      "ultima_lectura_utc": "2026-11-24T04:55:30+00:00",
+      "version_codigo": "2c74038a9490+cambios"
+    },
+    "2026-11-24": {
+      "alertas": {
+        "archivo": "alertas/2026-11-24.parquet",
+        "bytes": 33508,
+        "filas": 350,
+        "sha256": "1a9056a5c6be93c6afea5ad78e926039e9ec851974368f25f3e33a46f7b442b9"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 586,
+          "feed_caido": 6,
+          "minutos": 1440,
+          "pct_con_dato": 40.69,
+          "sin_guardar": 0,
+          "sin_lectura": 848
+        },
+        "dia": "2026-11-24",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 21.67,
+          "10": 100.0,
+          "11": 80.0,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 56.67,
+          "15": 100.0,
+          "16": 100.0,
+          "17": 96.67,
+          "18": 100.0,
+          "19": 68.33,
+          "20": 98.33,
+          "21": 46.67,
+          "22": 23.33,
+          "23": 85.0
+        },
+        "servicio_04_24": {
+          "con_dato": 586,
+          "feed_caido": 6,
+          "minutos": 1200,
+          "pct_con_dato": 48.83,
+          "sin_guardar": 0,
+          "sin_lectura": 608
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-11-24.parquet",
+        "bytes": 67093,
+        "filas": 1286,
+        "sha256": "af7c517123d5e9a9742dc2e71d6634353b7965a57085212e9166ffc9bb6427bf"
+      },
+      "lecturas_por_estado": {
+        "congelado": 1,
+        "error_http": 1,
+        "error_red": 7,
+        "ok": 1160
+      },
+      "pico_memoria_proceso_mb": 128.2,
+      "posiciones": {
+        "archivo": "posiciones/2026-11-24.parquet",
+        "bytes": 24732175,
+        "filas": 2379870,
+        "sha256": "0a50fdc0d543654eccad0be8c710fbd656d165f23e23d019ea807299dd7e5e5a"
+      },
+      "primera_lectura_utc": "2026-11-24T14:47:56.586000+00:00",
+      "sellado_utc": "2026-11-25T05:00:23Z",
+      "ultima_lectura_utc": "2026-11-25T04:59:30.029000+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-11-25": {
+      "alertas": {
+        "archivo": "alertas/2026-11-25.parquet",
+        "bytes": 57802,
+        "filas": 670,
+        "sha256": "6de3f516f629ebc6e99842189d616f9d1a9f1f10da926e66ef3dd9f6c90e80d2"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 375,
+          "feed_caido": 356,
+          "minutos": 1440,
+          "pct_con_dato": 26.04,
+          "sin_guardar": 0,
+          "sin_lectura": 709
+        },
+        "dia": "2026-11-25",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 8.33,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 90.0,
+          "10": 91.67,
+          "11": 100.0,
+          "12": 81.67,
+          "13": 35.0,
+          "14": 96.67,
+          "15": 51.67,
+          "16": 35.0,
+          "17": 0.0,
+          "18": 11.67,
+          "19": 23.33,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 370,
+          "feed_caido": 239,
+          "minutos": 1200,
+          "pct_con_dato": 30.83,
+          "sin_guardar": 0,
+          "sin_lectura": 591
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-11-25.parquet",
+        "bytes": 60068,
+        "filas": 1586,
+        "sha256": "1ccea06118bc9bebde6263679b28d02500efb7f43092291e4edfbf52a67f5b88"
+      },
+      "lecturas_por_estado": {
+        "congelado": 699,
+        "error_formato": 1,
+        "error_red": 15,
+        "ok": 728
+      },
+      "pico_memoria_proceso_mb": 148.0,
+      "posiciones": {
+        "archivo": "posiciones/2026-11-25.parquet",
+        "bytes": 14559429,
+        "filas": 1399966,
+        "sha256": "db5b80597f22511d47f74432fd92396295f0a9af6cb03e05186511812caa925c"
+      },
+      "primera_lectura_utc": "2026-11-25T05:00:00.137000+00:00",
+      "sellado_utc": "2026-11-26T12:51:42Z",
+      "ultima_lectura_utc": "2026-11-26T03:58:59.143000+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-11-26": {
+      "alertas": {
+        "archivo": "alertas/2026-11-26.parquet",
+        "bytes": 78197,
+        "filas": 931,
+        "sha256": "22dc5eac05151f521e4930e4d8c036e3bdc850c88a73394ce848242fccb67581"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 637,
+          "feed_caido": 32,
+          "minutos": 1440,
+          "pct_con_dato": 44.24,
+          "sin_guardar": 0,
+          "sin_lectura": 771
+        },
+        "dia": "2026-11-26",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 30.0,
+          "09": 100.0,
+          "10": 51.67,
+          "11": 100.0,
+          "12": 91.67,
+          "13": 58.33,
+          "14": 100.0,
+          "15": 90.0,
+          "16": 58.33,
+          "17": 60.0,
+          "18": 98.33,
+          "19": 83.33,
+          "20": 83.33,
+          "21": 56.67,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 637,
+          "feed_caido": 32,
+          "minutos": 1200,
+          "pct_con_dato": 53.08,
+          "sin_guardar": 0,
+          "sin_lectura": 531
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-11-26.parquet",
+        "bytes": 84751,
+        "filas": 1452,
+        "sha256": "e6e669183ab4460456fa5d376e0ee4dd5899435513093639b85d5dc9c5f3853d"
+      },
+      "lecturas_por_estado": {
+        "congelado": 57,
+        "error_formato": 1,
+        "error_http": 1,
+        "error_red": 8,
+        "ok": 1253
+      },
+      "pico_memoria_proceso_mb": 148.0,
+      "posiciones": {
+        "archivo": "posiciones/2026-11-26.parquet",
+        "bytes": 41123690,
+        "filas": 4085036,
+        "sha256": "af57fa89a8f4f2d56951eb41a4f6cfbe6c47eaba3935fb070f649ea05d33f216"
+      },
+      "primera_lectura_utc": "2026-11-26T12:53:30.032000+00:00",
+      "sellado_utc": "2026-11-27T12:14:14Z",
+      "ultima_lectura_utc": "2026-11-27T02:50:54.302000+00:00",
+      "version_codigo": "desconocido"
+    },
+    "2026-11-27": {
+      "alertas": {
+        "archivo": "alertas/2026-11-27.parquet",
+        "bytes": 42067,
+        "filas": 470,
+        "sha256": "aec58e2651412742526f97ddd86203acffa82d93e8c8de60c24b09fda3837b51"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 437,
+          "feed_caido": 9,
+          "minutos": 1440,
+          "pct_con_dato": 30.35,
+          "sin_guardar": 0,
+          "sin_lectura": 994
+        },
+        "dia": "2026-11-27",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 30.0,
+          "08": 6.67,
+          "09": 93.33,
+          "10": 91.67,
+          "11": 95.0,
+          "12": 100.0,
+          "13": 35.0,
+          "14": 90.0,
+          "15": 60.0,
+          "16": 20.0,
+          "17": 0.0,
+          "18": 35.0,
+          "19": 68.33,
+          "20": 0.0,
+          "21": 3.33,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 437,
+          "feed_caido": 9,
+          "minutos": 1200,
+          "pct_con_dato": 36.42,
+          "sin_guardar": 0,
+          "sin_lectura": 754
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-11-27.parquet",
+        "bytes": 57758,
+        "filas": 934,
+        "sha256": "7bc0292feb0748f1b5d467afec81be7e2eed0a5c87f4d24ea34be0ba27203dd4"
+      },
+      "lecturas_por_estado": {
+        "congelado": 10,
+        "error_formato": 1,
+        "error_red": 3,
+        "ok": 835
+      },
+      "pico_memoria_proceso_mb": 153.8,
+      "posiciones": {
+        "archivo": "posiciones/2026-11-27.parquet",
+        "bytes": 29517482,
+        "filas": 2904300,
+        "sha256": "dcdbc7dca874fadbe7f02faea473812fb9552951d54179dbd3e5a8754bf9525a"
+      },
+      "primera_lectura_utc": "2026-11-27T12:16:30.016000+00:00",
+      "sellado_utc": "2026-11-29T16:22:15Z",
+      "ultima_lectura_utc": "2026-11-28T02:59:00.249000+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-11-29": {
+      "alertas": {
+        "archivo": "alertas/2026-11-29.parquet",
+        "bytes": 59004,
+        "filas": 686,
+        "sha256": "f78d79d1c5839d3de1a8fb80667cca0287d2154dd5035e7f01bca0e9e281431e"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 505,
+          "feed_caido": 33,
+          "minutos": 1440,
+          "pct_con_dato": 35.07,
+          "sin_guardar": 0,
+          "sin_lectura": 902
+        },
+        "dia": "2026-11-29",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 0.0,
+          "10": 0.0,
+          "11": 60.0,
+          "12": 66.67,
+          "13": 73.33,
+          "14": 48.33,
+          "15": 100.0,
+          "16": 100.0,
+          "17": 100.0,
+          "18": 91.67,
+          "19": 48.33,
+          "20": 66.67,
+          "21": 86.67,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 505,
+          "feed_caido": 33,
+          "minutos": 1200,
+          "pct_con_dato": 42.08,
+          "sin_guardar": 0,
+          "sin_lectura": 662
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-11-29.parquet",
+        "bytes": 70835,
+        "filas": 1163,
+        "sha256": "4045ed71a262f8223b729c9d0120f63e0918e75bd0eb5dca7a71584afb652efc"
+      },
+      "lecturas_por_estado": {
+        "congelado": 65,
+        "error_red": 1,
+        "ok": 991
+      },
+      "pico_memoria_proceso_mb": 139.6,
+      "posiciones": {
+        "archivo": "posiciones/2026-11-29.parquet",
+        "bytes": 19556750,
+        "filas": 2017287,
+        "sha256": "c5076dbf6c8e02492e6c0cb65be73439b36f307c9574cb1c626118e339294a56"
+      },
+      "primera_lectura_utc": "2026-11-29T16:13:10.053000+00:00",
+      "sellado_utc": "2026-11-30T12:42:57Z",
+      "ultima_lectura_utc": "2026-11-30T03:23:30+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-11-30": {
+      "alertas": {
+        "archivo": "alertas/2026-11-30.parquet",
+        "bytes": 35028,
+        "filas": 376,
+        "sha256": "9577a1736e16b2dabbf74c0de63c0fc07c70c94ac6f80804d472e50f88b53142"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 525,
+          "feed_caido": 4,
+          "minutos": 1440,
+          "pct_con_dato": 36.46,
+          "sin_guardar": 0,
+          "sin_lectura": 911
+        },
+        "dia": "2026-11-30",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 26.67,
+          "08": 46.67,
+          "09": 98.33,
+          "10": 35.0,
+          "11": 75.0,
+          "12": 98.33,
+          "13": 100.0,
+          "14": 100.0,
+          "15": 86.67,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 53.33,
+          "19": 68.33,
+          "20": 53.33,
+          "21": 33.33,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 525,
+          "feed_caido": 4,
+          "minutos": 1200,
+          "pct_con_dato": 43.75,
+          "sin_guardar": 0,
+          "sin_lectura": 671
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-11-30.parquet",
+        "bytes": 70091,
+        "filas": 1144,
+        "sha256": "40faa22dc7b3fc36edf1172c4e11f88c7644a55a09815dcbc4772aac276d26f2"
+      },
+      "lecturas_por_estado": {
+        "congelado": 1,
+        "error_http": 1,
+        "error_red": 5,
+        "ok": 1033
+      },
+      "pico_memoria_proceso_mb": 139.6,
+      "posiciones": {
+        "archivo": "posiciones/2026-11-30.parquet",
+        "bytes": 17107578,
+        "filas": 1731902,
+        "sha256": "f12a54694ee26dc484d718bf726ad49756376c4358025b2f5f8d20de4f3728d5"
+      },
+      "primera_lectura_utc": "2026-11-30T12:43:30+00:00",
+      "sellado_utc": "2026-12-01T12:49:35Z",
+      "ultima_lectura_utc": "2026-12-01T02:27:30.093000+00:00",
+      "version_codigo": "desconocido"
+    },
+    "2026-12-01": {
+      "alertas": {
+        "archivo": "alertas/2026-12-01.parquet",
+        "bytes": 56882,
+        "filas": 644,
+        "sha256": "e87afc28203509038d82feace8be0333a4f99f5034ed56c9748cd629b5989ca9"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 303,
+          "feed_caido": 3,
+          "minutos": 1440,
+          "pct_con_dato": 21.04,
+          "sin_guardar": 0,
+          "sin_lectura": 1134
+        },
+        "dia": "2026-12-01",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 13.33,
+          "08": 70.0,
+          "09": 100.0,
+          "10": 100.0,
+          "11": 28.33,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0,
+          "20": 0.0,
+          "21": 35.0,
+          "22": 96.67,
+          "23": 61.67
+        },
+        "servicio_04_24": {
+          "con_dato": 303,
+          "feed_caido": 3,
+          "minutos": 1200,
+          "pct_con_dato": 25.25,
+          "sin_guardar": 0,
+          "sin_lectura": 894
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-01.parquet",
+        "bytes": 42059,
+        "filas": 659,
+        "sha256": "ad7347fdca598b8b5fbc6c8a962e505a3ccbc19a6df7489ee6eb1acd1e0f0452"
+      },
+      "lecturas_por_estado": {
+        "congelado": 4,
+        "error_formato": 1,
+        "error_red": 1,
+        "ok": 592
+      },
+      "pico_memoria_proceso_mb": 110.6,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-01.parquet",
+        "bytes": 2179806,
+        "filas": 197908,
+        "sha256": "ac25042b59980dd368a58c73299491910d76dfc060b61b8ac1e960497f0077a6"
+      },
+      "primera_lectura_utc": "2026-12-01T12:51:00.235000+00:00",
+      "sellado_utc": "2026-12-02T05:30:53Z",
+      "ultima_lectura_utc": "2026-12-02T04:51:18.982000+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-12-02": {
+      "alertas": {
+        "archivo": "alertas/2026-12-02.parquet",
+        "bytes": 25798,
+        "filas": 263,
+        "sha256": "28168fc0e2a1874b9d8d8951b193ca04b6eb42987654f3cbeb29938c7ab1c4aa"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 128,
+          "feed_caido": 11,
+          "minutos": 1440,
+          "pct_con_dato": 8.89,
+          "sin_guardar": 0,
+          "sin_lectura": 1301
+        },
+        "dia": "2026-12-02",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 20.0,
+          "08": 61.67,
+          "09": 25.0,
+          "10": 63.33,
+          "11": 43.33,
+          "12": 0.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 128,
+          "feed_caido": 1,
+          "minutos": 1200,
+          "pct_con_dato": 10.67,
+          "sin_guardar": 0,
+          "sin_lectura": 1071
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-02.parquet",
+        "bytes": 21748,
+        "filas": 288,
+        "sha256": "0ecdf83508f48c747ee352d0b718d73ca60769dbe005b4270dfbb1a2d2df9527"
+      },
+      "lecturas_por_estado": {
+        "congelado": 12,
+        "error_red": 6,
+        "ok": 244
+      },
+      "pico_memoria_proceso_mb": 110.6,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-02.parquet",
+        "bytes": 961879,
+        "filas": 88028,
+        "sha256": "f83e05748c1cfed6f25b79c885dc8f6e748394a1b5db81186b0c4cedb3e30180"
+      },
+      "primera_lectura_utc": "2026-12-02T05:30:25.855000+00:00",
+      "sellado_utc": "2026-12-03T14:19:31Z",
+      "ultima_lectura_utc": "2026-12-02T16:25:00+00:00",
+      "version_codigo": "desconocido"
+    },
+    "2026-12-03": {
+      "alertas": {
+        "archivo": "alertas/2026-12-03.parquet",
+        "bytes": 42465,
+        "filas": 466,
+        "sha256": "52663b909a4055404b107354cddd6bc0439329d3ec9473835e30a58479da4f13"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 517,
+          "feed_caido": 0,
+          "minutos": 1440,
+          "pct_con_dato": 35.9,
+          "sin_guardar": 0,
+          "sin_lectura": 923
+        },
+        "dia": "2026-12-03",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 66.67,
+          "10": 100.0,
+          "11": 55.0,
+          "12": 85.0,
+          "13": 100.0,
+          "14": 98.33,
+          "15": 100.0,
+          "16": 93.33,
+          "17": 100.0,
+          "18": 63.33,
+          "19": 0.0,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 517,
+          "feed_caido": 0,
+          "minutos": 1200,
+          "pct_con_dato": 43.08,
+          "sin_guardar": 0,
+          "sin_lectura": 683
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-03.parquet",
+        "bytes": 69047,
+        "filas": 1125,
+        "sha256": "dc57062dc1cbbb38ed262bf9f42e5eed20345f0ff56a06cc678135999cbe98d8"
+      },
+      "lecturas_por_estado": {
+        "error_formato": 1,
+        "ok": 1021
+      },
+      "pico_memoria_proceso_mb": 126.2,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-03.parquet",
+        "bytes": 13830720,
+        "filas": 1388191,
+        "sha256": "314facf0d66e1a16f60d6bd83097a5bd8733e435415afb9ebafdf7cedf360b9c"
+      },
+      "primera_lectura_utc": "2026-12-03T14:15:04.894000+00:00",
+      "sellado_utc": "2026-12-07T14:09:39Z",
+      "ultima_lectura_utc": "2026-12-03T23:37:00+00:00",
+      "version_codigo": "desconocido"
+    },
+    "2026-12-07": {
+      "alertas": {
+        "archivo": "alertas/2026-12-07.parquet",
+        "bytes": 36151,
+        "filas": 391,
+        "sha256": "90290322eda05d46212ced8f6411d2623b205b2008caf7c053e30bfcb52a6db4"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 375,
+          "feed_caido": 8,
+          "minutos": 1440,
+          "pct_con_dato": 26.04,
+          "sin_guardar": 0,
+          "sin_lectura": 1057
+        },
+        "dia": "2026-12-07",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 80.0,
+          "10": 56.67,
+          "11": 41.67,
+          "12": 31.67,
+          "13": 86.67,
+          "14": 20.0,
+          "15": 96.67,
+          "16": 95.0,
+          "17": 100.0,
+          "18": 16.67,
+          "19": 0.0,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 375,
+          "feed_caido": 8,
+          "minutos": 1200,
+          "pct_con_dato": 31.25,
+          "sin_guardar": 0,
+          "sin_lectura": 817
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-07.parquet",
+        "bytes": 50898,
+        "filas": 806,
+        "sha256": "d5ceec57e2e1674745262b41afea1b2ff5437de3f98c541f3bb1b395698dfd45"
+      },
+      "lecturas_por_estado": {
+        "error_red": 14,
+        "ok": 719
+      },
+      "pico_memoria_proceso_mb": 126.2,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-07.parquet",
+        "bytes": 2972602,
+        "filas": 282527,
+        "sha256": "dad208a90930634ef0d507f12a62c83abc2e5f5de82eb647e19d1409125a4534"
+      },
+      "primera_lectura_utc": "2026-12-07T14:10:30.187000+00:00",
+      "sellado_utc": "2026-12-08T17:44:31Z",
+      "ultima_lectura_utc": "2026-12-08T00:46:36.145000+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-12-08": {
+      "alertas": {
+        "archivo": "alertas/2026-12-08.parquet",
+        "bytes": 45091,
+        "filas": 519,
+        "sha256": "bdca8acea523011696d921c15b7848229e59e54cb09e60a084f2919c0b116b24"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 524,
+          "feed_caido": 61,
+          "minutos": 1440,
+          "pct_con_dato": 36.39,
+          "sin_guardar": 0,
+          "sin_lectura": 855
+        },
+        "dia": "2026-12-08",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 25.0,
+          "13": 95.0,
+          "14": 80.0,
+          "15": 36.67,
+          "16": 81.67,
+          "17": 80.0,
+          "18": 83.33,
+          "19": 90.0,
+          "20": 100.0,
+          "21": 96.67,
+          "22": 96.67,
+          "23": 8.33
+        },
+        "servicio_04_24": {
+          "con_dato": 524,
+          "feed_caido": 61,
+          "minutos": 1200,
+          "pct_con_dato": 43.67,
+          "sin_guardar": 0,
+          "sin_lectura": 615
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-08.parquet",
+        "bytes": 76038,
+        "filas": 1233,
+        "sha256": "7ef98098aa429cc5717d332e22a8c1894197c00919f026ae6f8ed9db19b3efcf"
+      },
+      "lecturas_por_estado": {
+        "congelado": 114,
+        "error_formato": 1,
+        "error_red": 10,
+        "ok": 995
+      },
+      "pico_memoria_proceso_mb": 169.3,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-08.parquet",
+        "bytes": 9141060,
+        "filas": 896017,
+        "sha256": "6e39c49b5ab21edc0b4ed3aa4c85eb1005fde4bb6d8ced3d9fd9add391504972"
+      },
+      "primera_lectura_utc": "2026-12-08T17:45:00+00:00",
+      "sellado_utc": "2026-12-09T05:00:00Z",
+      "ultima_lectura_utc": "2026-12-09T04:59:30+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-12-09": {
+      "alertas": {
+        "archivo": "alertas/2026-12-09.parquet",
+        "bytes": 67756,
+        "filas": 817,
+        "sha256": "6193f0526c94a7081ccc483f6ee54d4cc485975ce6631a9e9c1b61ccea6ca213"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 808,
+          "feed_caido": 156,
+          "minutos": 1440,
+          "pct_con_dato": 56.11,
+          "sin_guardar": 0,
+          "sin_lectura": 476
+        },
+        "dia": "2026-12-09",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 8.33,
+          "01": 0.0,
+          "02": 48.33,
+          "03": 88.33,
+          "04": 38.33,
+          "05": 41.67,
+          "06": 73.33,
+          "07": 90.0,
+          "08": 66.67,
+          "09": 3.33,
+          "10": 3.33,
+          "11": 65.0,
+          "12": 73.33,
+          "13": 38.33,
+          "14": 100.0,
+          "15": 100.0,
+          "16": 18.33,
+          "17": 53.33,
+          "18": 100.0,
+          "19": 100.0,
+          "20": 100.0,
+          "21": 100.0,
+          "22": 36.67,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 721,
+          "feed_caido": 10,
+          "minutos": 1200,
+          "pct_con_dato": 60.08,
+          "sin_guardar": 0,
+          "sin_lectura": 469
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-09.parquet",
+        "bytes": 121062,
+        "filas": 2019,
+        "sha256": "2f424fea4e3b47952159307389e039bddd7f23141304857343fdf9cb778c34cb"
+      },
+      "lecturas_por_estado": {
+        "congelado": 291,
+        "error_formato": 1,
+        "error_red": 13,
+        "ok": 1530
+      },
+      "pico_memoria_proceso_mb": 172.2,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-09.parquet",
+        "bytes": 16675578,
+        "filas": 1607954,
+        "sha256": "b0cc4f8e6f1ed3f59136171945404c2b4ca85e82539993a8379cb19376043587"
+      },
+      "primera_lectura_utc": "2026-12-09T05:00:00+00:00",
+      "sellado_utc": "2026-12-11T12:25:00Z",
+      "ultima_lectura_utc": "2026-12-10T03:21:00+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-12-11": {
+      "alertas": {
+        "archivo": "alertas/2026-12-11.parquet",
+        "bytes": 6545,
+        "filas": 28,
+        "sha256": "8b7e07a2a2f84b4cc09dfd5e0749655c455baf85dd307b8100c78b8b092fcbc6"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 252,
+          "feed_caido": 2,
+          "minutos": 1440,
+          "pct_con_dato": 17.5,
+          "sin_guardar": 0,
+          "sin_lectura": 1186
+        },
+        "dia": "2026-12-11",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 48.33,
+          "08": 78.33,
+          "09": 95.0,
+          "10": 100.0,
+          "11": 73.33,
+          "12": 25.0,
+          "13": 0.0,
+          "14": 0.0,
+          "15": 0.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 0.0,
+          "19": 0.0,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 252,
+          "feed_caido": 2,
+          "minutos": 1200,
+          "pct_con_dato": 21.0,
+          "sin_guardar": 0,
+          "sin_lectura": 946
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-11.parquet",
+        "bytes": 36170,
+        "filas": 544,
+        "sha256": "b6802172f6631f3b3c79c9c2c07d4f39da239305b4bf147dc15f6d4120e9656f"
+      },
+      "lecturas_por_estado": {
+        "error_red": 9,
+        "ok": 485
+      },
+      "pico_memoria_proceso_mb": 172.2,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-11.parquet",
+        "bytes": 792517,
+        "filas": 68342,
+        "sha256": "3e79f21167e8059325a71daeee15f6aac6623e0dfbf9e793a36e9295dd4897c0"
+      },
+      "primera_lectura_utc": "2026-12-11T12:25:30+00:00",
+      "sellado_utc": "2026-12-12T12:47:47Z",
+      "ultima_lectura_utc": "2026-12-11T17:16:00+00:00",
+      "version_codigo": "desconocido"
+    },
+    "2026-12-12": {
+      "alertas": {
+        "archivo": "alertas/2026-12-12.parquet",
+        "bytes": 8160,
+        "filas": 43,
+        "sha256": "664654bc16bb52e6195515545ccf94ef624ad6c98cd670a94cbf71177c4f2cfa"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 524,
+          "feed_caido": 7,
+          "minutos": 1440,
+          "pct_con_dato": 36.39,
+          "sin_guardar": 0,
+          "sin_lectura": 909
+        },
+        "dia": "2026-12-12",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 16.67,
+          "08": 100.0,
+          "09": 96.67,
+          "10": 1.67,
+          "11": 0.0,
+          "12": 90.0,
+          "13": 95.0,
+          "14": 100.0,
+          "15": 96.67,
+          "16": 75.0,
+          "17": 0.0,
+          "18": 38.33,
+          "19": 100.0,
+          "20": 55.0,
+          "21": 8.33,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 524,
+          "feed_caido": 7,
+          "minutos": 1200,
+          "pct_con_dato": 43.67,
+          "sin_guardar": 0,
+          "sin_lectura": 669
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-12.parquet",
+        "bytes": 70853,
+        "filas": 1148,
+        "sha256": "083ae3f0175011b63240131963914f4dbf54417dc09360973286d91bb3261381"
+      },
+      "lecturas_por_estado": {
+        "congelado": 1,
+        "error_red": 7,
+        "ok": 1036
+      },
+      "pico_memoria_proceso_mb": 150.8,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-12.parquet",
+        "bytes": 9681625,
+        "filas": 949683,
+        "sha256": "8ae4d6647d00e1dfdb01802e3f48373066b3f628447a80eed72cdeb4a2b42335"
+      },
+      "primera_lectura_utc": "2026-12-12T12:46:05.167000+00:00",
+      "sellado_utc": "2026-12-13T16:04:40Z",
+      "ultima_lectura_utc": "2026-12-13T02:04:30+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-12-13": {
+      "alertas": {
+        "archivo": "alertas/2026-12-13.parquet",
+        "bytes": 8201,
+        "filas": 50,
+        "sha256": "8d11cf961db9ca9b8ad483cd87541949f0f4761e944162df7457b8f0324bafbf"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 543,
+          "feed_caido": 2,
+          "minutos": 1440,
+          "pct_con_dato": 37.71,
+          "sin_guardar": 0,
+          "sin_lectura": 895
+        },
+        "dia": "2026-12-13",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 0.0,
+          "10": 0.0,
+          "11": 93.33,
+          "12": 100.0,
+          "13": 100.0,
+          "14": 100.0,
+          "15": 81.67,
+          "16": 100.0,
+          "17": 100.0,
+          "18": 100.0,
+          "19": 68.33,
+          "20": 11.67,
+          "21": 50.0,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 543,
+          "feed_caido": 2,
+          "minutos": 1200,
+          "pct_con_dato": 45.25,
+          "sin_guardar": 0,
+          "sin_lectura": 655
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-13.parquet",
+        "bytes": 72181,
+        "filas": 1190,
+        "sha256": "7834c4f7f5b6c5b4f2175cf24a0f88fccbd396548e8085e3bb48ec57aa0b2d7d"
+      },
+      "lecturas_por_estado": {
+        "error_red": 8,
+        "ok": 1074
+      },
+      "pico_memoria_proceso_mb": 150.8,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-13.parquet",
+        "bytes": 22743224,
+        "filas": 2363690,
+        "sha256": "e955d765c7ac51488c7e739e36c548257f1aa79e852b67589d9ba1ce7d1030b7"
+      },
+      "primera_lectura_utc": "2026-12-13T16:03:42.738000+00:00",
+      "sellado_utc": "2026-12-14T13:17:05Z",
+      "ultima_lectura_utc": "2026-12-14T02:31:00+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-12-14": {
+      "alertas": {
+        "archivo": "alertas/2026-12-14.parquet",
+        "bytes": 7385,
+        "filas": 40,
+        "sha256": "dcd96de2f6f9faad7e1a9e32a5d30e09843a3514965265995bf2a0166b758e8c"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 755,
+          "feed_caido": 2,
+          "minutos": 1440,
+          "pct_con_dato": 52.43,
+          "sin_guardar": 0,
+          "sin_lectura": 683
+        },
+        "dia": "2026-12-14",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 71.67,
+          "09": 100.0,
+          "10": 98.33,
+          "11": 100.0,
+          "12": 43.33,
+          "13": 100.0,
+          "14": 98.33,
+          "15": 100.0,
+          "16": 100.0,
+          "17": 100.0,
+          "18": 100.0,
+          "19": 100.0,
+          "20": 65.0,
+          "21": 81.67,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 755,
+          "feed_caido": 2,
+          "minutos": 1200,
+          "pct_con_dato": 62.92,
+          "sin_guardar": 0,
+          "sin_lectura": 443
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-14.parquet",
+        "bytes": 102641,
+        "filas": 1661,
+        "sha256": "227b7982edb1eaa45efcdc0c8bfdaf3585a6e2c7c5f2e818100e76c1f2a1f7b5"
+      },
+      "lecturas_por_estado": {
+        "error_red": 8,
+        "ok": 1503
+      },
+      "pico_memoria_proceso_mb": 150.8,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-14.parquet",
+        "bytes": 52112686,
+        "filas": 5249698,
+        "sha256": "b0864f53feeb3d6e3decfbfce5777e58608d7bc3f7818b6075e08aef886b9d40"
+      },
+      "primera_lectura_utc": "2026-12-14T13:15:24.028000+00:00",
+      "sellado_utc": "2026-12-15T14:39:51Z",
+      "ultima_lectura_utc": "2026-12-15T02:48:30+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-12-15": {
+      "alertas": {
+        "archivo": "alertas/2026-12-15.parquet",
+        "bytes": 9233,
+        "filas": 63,
+        "sha256": "a237540640484b801010e09bb7dcb86a24ce9b454be390dd9bc158eddbc37e32"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 732,
+          "feed_caido": 3,
+          "minutos": 1440,
+          "pct_con_dato": 50.83,
+          "sin_guardar": 0,
+          "sin_lectura": 705
+        },
+        "dia": "2026-12-15",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 31.67,
+          "10": 100.0,
+          "11": 100.0,
+          "12": 98.33,
+          "13": 100.0,
+          "14": 100.0,
+          "15": 100.0,
+          "16": 93.33,
+          "17": 93.33,
+          "18": 80.0,
+          "19": 86.67,
+          "20": 65.0,
+          "21": 30.0,
+          "22": 93.33,
+          "23": 48.33
+        },
+        "servicio_04_24": {
+          "con_dato": 732,
+          "feed_caido": 3,
+          "minutos": 1200,
+          "pct_con_dato": 61.0,
+          "sin_guardar": 0,
+          "sin_lectura": 465
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-15.parquet",
+        "bytes": 98500,
+        "filas": 1597,
+        "sha256": "3fcc75ea5452a3d32739cdf9d7f1697232f3008b2df2ac3595221bbc71fdc86f"
+      },
+      "lecturas_por_estado": {
+        "congelado": 1,
+        "error_red": 6,
+        "ok": 1445
+      },
+      "pico_memoria_proceso_mb": 150.8,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-15.parquet",
+        "bytes": 43623394,
+        "filas": 4371657,
+        "sha256": "23a3ad1a4cb654fb2fab48551c3fc4a1c49a3ad0061183fb12904274e996523b"
+      },
+      "primera_lectura_utc": "2026-12-15T14:36:42.394000+00:00",
+      "sellado_utc": "2026-12-16T14:01:21Z",
+      "ultima_lectura_utc": "2026-12-16T04:28:00+00:00",
+      "version_codigo": "f48e8a6032ef+cambios"
+    },
+    "2026-12-16": {
+      "alertas": {
+        "archivo": "alertas/2026-12-16.parquet",
+        "bytes": 8575,
+        "filas": 55,
+        "sha256": "a3e5e268cbc46dc158905d1dc4839ddee8c60ca8ca2b87f641536f82c1d5d323"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 459,
+          "feed_caido": 67,
+          "minutos": 1440,
+          "pct_con_dato": 31.88,
+          "sin_guardar": 0,
+          "sin_lectura": 914
+        },
+        "dia": "2026-12-16",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 1.67,
+          "09": 90.0,
+          "10": 100.0,
+          "11": 100.0,
+          "12": 100.0,
+          "13": 100.0,
+          "14": 65.0,
+          "15": 10.0,
+          "16": 0.0,
+          "17": 51.67,
+          "18": 100.0,
+          "19": 46.67,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 459,
+          "feed_caido": 67,
+          "minutos": 1200,
+          "pct_con_dato": 38.25,
+          "sin_guardar": 0,
+          "sin_lectura": 674
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-16.parquet",
+        "bytes": 65258,
+        "filas": 1148,
+        "sha256": "52dca73d08b64c6bf942290659138cc403b5d4da65cdc3306573fab6634cc2c0"
+      },
+      "lecturas_por_estado": {
+        "congelado": 132,
+        "error_red": 2,
+        "ok": 909
+      },
+      "pico_memoria_proceso_mb": 109.0,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-16.parquet",
+        "bytes": 6266254,
+        "filas": 626622,
+        "sha256": "00760d342307cd5c233d4061510867e33a077e03bcd0e8d63c9fdd84e3782027"
+      },
+      "primera_lectura_utc": "2026-12-16T13:57:47.689000+00:00",
+      "sellado_utc": "2026-12-17T17:33:03Z",
+      "ultima_lectura_utc": "2026-12-17T00:42:57.011000+00:00",
+      "version_codigo": "desconocido"
+    },
+    "2026-12-17": {
+      "alertas": {
+        "archivo": "alertas/2026-12-17.parquet",
+        "bytes": 8018,
+        "filas": 48,
+        "sha256": "e1c3634ba1988b7a4c5eca738f45f74b704aa004e7e530ab0f57cdfea9b62da9"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 466,
+          "feed_caido": 16,
+          "minutos": 1440,
+          "pct_con_dato": 32.36,
+          "sin_guardar": 0,
+          "sin_lectura": 958
+        },
+        "dia": "2026-12-17",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 0.0,
+          "09": 0.0,
+          "10": 0.0,
+          "11": 0.0,
+          "12": 41.67,
+          "13": 56.67,
+          "14": 100.0,
+          "15": 100.0,
+          "16": 100.0,
+          "17": 66.67,
+          "18": 8.33,
+          "19": 96.67,
+          "20": 100.0,
+          "21": 18.33,
+          "22": 35.0,
+          "23": 53.33
+        },
+        "servicio_04_24": {
+          "con_dato": 466,
+          "feed_caido": 16,
+          "minutos": 1200,
+          "pct_con_dato": 38.83,
+          "sin_guardar": 0,
+          "sin_lectura": 718
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-17.parquet",
+        "bytes": 56095,
+        "filas": 1044,
+        "sha256": "108b3223743e46eccbc1e4f369abdf75cf5ebf5e4d8f3a35a2db28ada1f94ed8"
+      },
+      "lecturas_por_estado": {
+        "congelado": 28,
+        "error_red": 1,
+        "ok": 920
+      },
+      "pico_memoria_proceso_mb": 109.0,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-17.parquet",
+        "bytes": 6050115,
+        "filas": 603405,
+        "sha256": "3f46af5d57b76103e7b7cbbecb671e5276a8ee721d2d5eb162781c009ba4c610"
+      },
+      "primera_lectura_utc": "2026-12-17T17:35:00.046000+00:00",
+      "sellado_utc": "2026-12-18T13:39:21Z",
+      "ultima_lectura_utc": "2026-12-18T04:31:00+00:00",
+      "version_codigo": "desconocido"
+    }
+  },
+  "version": 1
+}
