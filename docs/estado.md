@@ -1,19 +1,48 @@
-# Estado (23-nov-2026)
+# Estado (18-dic-2026)
 
-- **Fase 0 cerrada en lo que depende del proyecto.** Entregable: `docs/fase0_datos.md`.
-- **Grabador encendido** desde el 23-nov-2026 a las 13:18. Tarea programada `salgo-grabador`
-  registrada (D-016): retoma sola tras un reinicio. **El portátil en batería se suspende y deja
-  huecos**: dejarlo enchufado.
+- **Fase 0 cerrada.** Entregable: `docs/fase0_datos.md`.
 - **Nombre público:** LeaveBy (D-015). Paquete: `salgo`.
-- **Pruebas:** 25 pasan (`python -m pytest -q`).
-- **Bloqueado:** validaciones TuLlave (403, también con la cuenta de Google del autor). El autor debe
-  enviar la petición (`docs/peticion_validaciones.md`). Sin validaciones no se pueden hacer la fase 2-A
-  (demanda) ni la 2-D (minería). La fase 1 usa salidas (D-017).
-- **Pendiente de la fase 0:**
-  - Muestra de 48 h del Realtime: se completa el 25-nov a las 13:18. Revisar con
-    `python -m salgo.grabador --estado`.
-  - Tamaño real de un día sellado (24-nov).
-  - Esquema de las validaciones, si el autor consigue acceso.
-- **Siguiente sesión:** fase 1 (enrutador RAPTOR, perfiles de demanda con salidas y página). Puede
-  empezar ya: no depende de las validaciones.
-- **Sin push.** Rama `main`.
+- **Pruebas:** 94 pasan (`python -m pytest -q`, 18-dic-2026; eran 75 antes de las validaciones).
+- **Sin push.** Rama `main`. El repositorio público lo crea el autor: `docs/publicar.md`.
+
+## Validaciones TuLlave (desbloqueadas el 18-dic-2026)
+
+- TRANSMILENIO respondió la petición 2026-ER-71616 con el oficio 2026-EE-44599: los datos siguen
+  publicados en https://validaciones.datosabiertos.transmilenio.gov.co (P-2 cerrada; D-023).
+- Esquema real revisado con un día de troncal y uno de zonal: `docs/validaciones_datos.md`.
+- `salgo.validaciones`: lectura por bloques sin cargar las columnas prohibidas, agregados por franja
+  de 15 min, supresión de celdas con menos de 10, parquet + manifiesto con SHA-256 del crudo.
+- **Diario:** `.github/workflows/validaciones_diarias.yml` (14:17 UTC). Empieza a correr cuando el
+  autor publique el repositorio y active Actions.
+- **Histórico:** `cuadernos/historico_validaciones.ipynb` en Kaggle (`docs/historico_kaggle.md`). No se
+  ha corrido.
+- El archivo del 17-dic-2026 parece publicado a medias (la mitad de validaciones en cada hora frente al
+  16). El flujo diario lo reprocesa solo si TRANSMILENIO lo reemplaza.
+- Con validaciones ya se pueden retomar la fase 2-A (demanda) y la 2-D (destino inferido), que estaban
+  en pausa (D-017).
+
+## Grabador del GTFS Realtime
+
+- **Sigue sin máquina en la nube.** Oracle no ha tenido cupo de Ampere A1 en `sa-bogota-1`; la cuenta, el compartimento, el bucket y la política ya existen (D-021).
+- Lo hecho para la nube (24-nov-2026), listo para cuando haya máquina:
+  - Etapa 1 (código): grabador para Linux 24/7, vigilante con avisos, respaldo a Object Storage,
+    sincronización y fusión PC + nube, instalador idempotente con systemd, firewall y lock con hashes.
+  - Etapa 2 (guía): `docs/nube_oracle.md` y `nube/oracle_formulario.md`.
+  - Etapa 3 (desplegar y pruebas de falla en la máquina): **pendiente**, necesita la máquina.
+  - Etapa 4 (doble grabación de 48 h): **anulada** por D-021; la reemplaza el testigo independiente
+    `salgo.testigo` (D-022), ya escrito y probado, que se activa al desplegar.
+  - Etapa 5 (documentar): hecha en lo que no depende de la máquina; faltan las cifras reales de la
+    etapa 3 (fallas, cobertura y consumo).
+- **Puente en el PC:** la tarea programada `salgo-grabador` sigue habilitada y grabando (estado
+  "Running" el 18-dic). Hay 20 días sellados entre el 23-nov y el 17-dic (faltan 28-nov, 4, 5, 6 y
+  10-dic) con 9–56 % de minutos con dato en 24 h, porque el equipo no está encendido todo el día.
+  Según D-021 se deshabilita (no se borra) cuando la nube grabe:
+  `Disable-ScheduledTask -TaskName salgo-grabador`.
+- `data/manifest_rt.json` no está en git (D-005 dice que se versiona). Decidir si se agrega.
+
+## Siguiente
+
+1. El autor publica el repositorio (`docs/publicar.md`) y revisa la primera corrida de Actions.
+2. Un mes viejo del histórico en Kaggle, para medir tiempo y ver el formato de los `.csv`.
+3. Reintentar la máquina A1 en Oracle; al tenerla, etapa 3.
+4. Fase 1 (enrutador RAPTOR, perfiles de demanda y página); ya puede usar validaciones.

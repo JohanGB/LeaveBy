@@ -124,10 +124,24 @@ El zonal pierde la mitad del conteo por supresión: 6.695 paradas × 15 min deja
 menos de 10. Si se quiere más señal en zonal habría que agregar más grueso (por hora, o por ruta en vez
 de parada); queda como decisión del autor.
 
-## 7. Componentes no inspeccionados
+## 7. Dual y Cable (solo con el proceso, 16 y 17-dic-2026)
 
-Dual y Cable no se bajaron: se asume el mismo esquema que zonal (Dual) y troncal sin accesos (Cable).
-El código no depende de eso: exige solo `Estacion_Parada`, `Fecha_Transaccion`, `Tipo_Tarifa` y
-`Nombre_Perfil`, y usa `Acceso_Estacion` si viene. Si falta una obligatoria, falla en voz alta.
-Los archivos `.csv` anteriores a mar-2024 tampoco se revisaron (pueden traer otro formato de fecha u
-otra codificación; el código prueba UTF-8 y si no, Windows-1252, y varios formatos de fecha).
+No se perfilaron como troncal y zonal; se pasaron por `python -m salgo.validaciones diario` (que baja,
+procesa y borra el crudo) para probar el flujo de punta a punta. Del manifiesto:
+
+| | Dual | Cable |
+|---|---|---|
+| Columnas | 20, las mismas que zonal (sin acceso) | 22, las mismas que troncal (con `Acceso_Estacion`) |
+| Zip | 2,4 MB (17-dic) | 0,9 MB (17-dic) |
+| Validaciones | 41.324 (17-dic) · 64.396 (16-dic) | 16.963 (17-dic) · 24.603 (16-dic) |
+| Celdas / suprimidas (17-dic) | 7.407 / 5.235 | 1.154 / 420 |
+
+Los cuatro componentes del 17-dic traen bastante menos que los del 16 (troncal 1,13 M frente a 1,86 M,
+la mitad en cada hora). **Parece que el 17 se publicó a medias** [SIN CONFIRMAR]: el flujo diario
+vuelve a bajar los últimos 3 días y reprocesa si el archivo cambia (`--revisar`), y avisa cuando el
+total se sale de 0,7–1,3 veces el mismo día de las semanas anteriores.
+
+Los `.csv` anteriores a mar-2024 no se revisaron (ver `docs/historico_kaggle.md`): pueden traer otro
+formato de fecha u otra codificación. El código prueba UTF-8 y si no, Windows-1252, y varios formatos
+de fecha. Si falta una columna obligatoria (`Estacion_Parada`, `Fecha_Transaccion`, `Tipo_Tarifa`,
+`Nombre_Perfil`), falla en voz alta.

@@ -4,8 +4,8 @@
 answer the project aims for is probabilistic: "leave at 6:41; you arrive before 7:30 on 9 out of 10
 days like today".
 
-> **Status: phase 0 (23 Nov 2026).** The data sources have been reviewed and the GTFS Realtime
-> recorder is running. There is no router, model or web page yet. Not an official service. Spanish:
+> **Status (18 Dec 2026): phase 0 closed; smart-card validations unblocked and processed daily.**
+> There is no router, model or web page yet. Not an official service. Spanish:
 > [README.md](README.md).
 
 ## What exists today
@@ -16,13 +16,18 @@ days like today".
 | Source download with SHA-256 manifest | `python -m salgo.ingesta.descargar` |
 | GTFS to parquet, one folder per version | `python -m salgo.gtfs <zip>` |
 | Data feasibility profile | `python -m salgo.fase0` |
-| Tests (offline) | `python -m pytest -q` (25 tests) |
+| Daily validations to aggregates (GitHub Actions) | `python -m salgo.validaciones diario` |
+| Tests (offline) | `python -m pytest -q` (94 tests) |
 
 ## Phase 0 findings
 
 - **Realtime:** about 5,000 vehicles, with a stop id in 98.8% of positions. BRT `trip_id`s do not
   match the static GTFS, so travel times will be rebuilt from route and stop.
-- **Smart-card validations:** blocked to anonymous download (HTTP 403) since at least 19 Nov 2026.
+- **Smart-card validations:** blocked (HTTP 403) from 19 Nov 2026; after a formal information request,
+  TRANSMILENIO confirmed (letter 2026-EE-44599) they are published at
+  validaciones.datosabiertos.transmilenio.gov.co (CC-BY 4.0). Only aggregated counts are published
+  here, with every cell under 10 validations suppressed; card numbers, device and vehicle ids,
+  balances and clearing dates are never loaded or published. Details in the Spanish README.
 - **BRT exits:** available from May 2020 to Nov 2024; the parsed data matches the file's own totals
   in 100% of rows.
 - **Static GTFS:** 169 archived versions since 2020. Only 27% of `trip_id`s survive between two
