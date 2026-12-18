@@ -2,7 +2,8 @@
 # con menos de 10 validaciones, borra el crudo y publica solo los agregados en data/publicado/.
 #
 # TRANSMILENIO publica cada día al día siguiente (hora sin confirmar), así que cada corrida revisa una
-# ventana de 3 días hasta ayer y salta lo ya procesado: un día publicado tarde se recoge al siguiente.
+# ventana de 3 días hasta ayer: un día publicado tarde se recoge al siguiente, y un día ya procesado se
+# reprocesa solo si el SHA-256 del archivo cambió (--revisar).
 name: Validaciones diarias
 
 on:
@@ -70,6 +71,9 @@ jobs:
             args+=(--fecha "$FECHA")
           fi
           if [ "${FORZAR:-false}" = "true" ]; then args+=(--forzar); fi
+          # En la corrida programada se vuelve a bajar la ventana: si TRANSMILENIO reemplazó un archivo
+          # (p. ej. uno publicado a medias), cambia su SHA-256 y el día se reprocesa.
+          if [ -z "${FECHA:-}" ]; then args+=(--revisar); fi
           python -m salgo.validaciones "${args[@]}"
 
       - name: Borrar el crudo

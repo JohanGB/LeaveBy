@@ -415,23 +415,36 @@ def procesar_dia(
 # --------------------------------------------------------------------------- calidad entre días
 
 
-def avisos_de_rango(carpeta: Path, componente: str, fecha: date, total: int, dias: int = 28) -> list[str]:
-    """Compara el total del día con la mediana de los días anteriores ya publicados. Solo avisa."""
-    previos = []
-    for i in range(1, dias + 1):
-        _, man = ruta_salida(carpeta, componente, fecha - timedelta(days=i))
-        if man.is_file():
-            try:
-                previos.append(int(json.loads(man.read_text(encoding="utf-8"))["total_validaciones"]))
-            except (ValueError, KeyError):
-                continue
-    if len(previos) < 3:
-        return []
-    mediana = statistics.median(previos)
-    if mediana and not (0.25 * mediana <= total <= 2.5 * mediana):
+def _total_previo(carpeta: Path, componente: str, d: date) -> int | None:
+    _, man = ruta_salida(carpeta, componente, d)
+    if not man.is_file():
+        return None
+    try:
+        m = json.loads(man.read_text(encoding="utf-8"))
+        return int(m.get("filas_por_fecha", {}).get(d.isoformat(), m["total_validaciones"]))
+    except (ValueError, KeyError, AttributeError):
+        return None
+
+
+def avisos_de_rango(carpeta: Path, componente: str, fecha: date, total: int) -> list[str]:
+    """Compara el conteo del día con días anteriores ya publicados. Solo avisa, nunca falla.
+
+    Primero contra el mismo día de la semana de las 4 semanas anteriores (0,7–1,3 × la mediana; un
+    archivo a medias o un festivo saltan). Si hay menos de 2, contra los 14 días anteriores con un
+    rango ancho (0,25–2,5 ×), porque ahí se mezclan hábiles y domingos.
+    """
+    mismos = [x for k in range(1, 5) if (x := _total_previo(carpeta, componente, fecha - timedelta(days=7 * k)))]
+    if len(mismos) >= 2:
+        referencia, bajo, alto, que = statistics.median(mismos), 0.7, 1.3, f"{len(mismos)} mismos días de la semana"
+    else:
+        previos = [x for k in range(1, 15) if (x := _total_previo(carpeta, componente, fecha - timedelta(days=k)))]
+        if len(previos) < 3:
+            return []
+        referencia, bajo, alto, que = statistics.median(previos), 0.25, 2.5, f"{len(previos)} días anteriores"
+    if referencia and not (bajo * referencia <= total <= alto * referencia):
         return [
-            f"total {total} fuera del rango razonable frente a la mediana de {len(previos)} días "
-            f"anteriores ({mediana:.0f}): revisar si es festivo, paro o un archivo incompleto"
+            f"total {total} fuera del rango razonable ({bajo}–{alto} × la mediana de {que}: "
+            f"{referencia:.0f}): revisar si es festivo, paro o un archivo incompleto"
         ]
     return []
 
@@ -469,7 +482,7 @@ def procesar_y_guardar(
         "sha256_crudo": sha256_de(ruta),
         "bytes_crudo": ruta.stat().st_size,
         **informe,
-        "avisos": avisos_de_rango(carpeta_salida, componente, fecha, informe["total_validaciones"]),
+        "avisos": avisos_de_rango(carpeta_salida, componente, fecha, informe["filas_por_fecha"][fecha.isoformat()]),
         "parquet": parquet.name,
         "sha256_parquet": sha256_de(parquet),
         "bytes_parquet": parquet.stat().st_size,
@@ -555,8 +568,13 @@ def diario(
     salida: Path,
     trabajo: Path,
     forzar: bool = False,
+    revisar: bool = False,
 ) -> tuple[list[dict[str, Any]], int]:
-    """Baja, procesa y borra el crudo de cada (fecha, componente). Devuelve (filas del resumen, errores)."""
+    """Baja, procesa y borra el crudo de cada (fecha, componente). Devuelve (filas del resumen, errores).
+
+    Lo ya procesado se salta (reanudable). Con `revisar`, se vuelve a bajar y solo se reprocesa si el
+    SHA-256 del crudo cambió (TRANSMILENIO reemplazó el archivo). Con `forzar`, se reprocesa siempre.
+    """
     resumen: list[dict[str, Any]] = []
     errores = 0
     trabajo.mkdir(parents=True, exist_ok=True)
@@ -564,10 +582,13 @@ def diario(
         for c in componentes:
             fila: dict[str, Any] = {"fecha": f.isoformat(), "componente": c}
             _, man = ruta_salida(salida, c, f)
+            sha_previo = None
             if man.is_file() and not forzar:
-                fila["estado"] = "ya_procesado"
-                resumen.append(fila)
-                continue
+                if not revisar:
+                    fila["estado"] = "ya_procesado"
+                    resumen.append(fila)
+                    continue
+                sha_previo = json.loads(man.read_text(encoding="utf-8")).get("sha256_crudo")
             ruta = None
             try:
                 bajado = descargar_dia(c, f, trabajo)
@@ -575,6 +596,11 @@ def diario(
                     fila["estado"] = "no_publicado"
                     continue
                 ruta, url = bajado
+                if sha_previo is not None and sha256_de(ruta) == sha_previo:
+                    fila["estado"] = "sin_cambios"
+                    continue
+                if sha_previo is not None:
+                    fila["reemplaza_sha256"] = sha_previo
                 m = procesar_y_guardar(ruta, f, c, salida, url)
                 fila.update(
                     estado="procesado", filas=m["filas_leidas"], validaciones=m["total_validaciones"],
@@ -644,6 +670,8 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--salida", type=Path, default=salida_def)
     d.add_argument("--trabajo", type=Path, default=None, help="Carpeta temporal para el crudo.")
     d.add_argument("--forzar", action="store_true", help="Reprocesar aunque ya exista el manifiesto.")
+    d.add_argument("--revisar", action="store_true",
+                   help="Volver a bajar lo ya procesado y reprocesar solo si el crudo cambió.")
     d.add_argument("--resumen", type=Path, default=os.environ.get("GITHUB_STEP_SUMMARY") or None)
 
     a = sub.add_parser("archivo", help="Procesa un archivo local (no lo borra).")
@@ -691,7 +719,7 @@ def main(argv: list[str] | None = None) -> int:
         ayer = (datetime.now(timezone.utc) + OFFSET_BOGOTA).date() - timedelta(days=1)
         fechas = [ayer - timedelta(days=i) for i in range(max(1, args.dias_atras))][::-1]
     trabajo = args.trabajo or Path(tempfile.mkdtemp(prefix="salgo_validaciones_"))
-    resumen, errores = diario(fechas, componentes, args.salida, trabajo, args.forzar)
+    resumen, errores = diario(fechas, componentes, args.salida, trabajo, args.forzar, args.revisar)
     n, problemas = verificar_publicado(args.salida)
     texto = resumen_markdown(resumen, n, problemas)
     print(texto)

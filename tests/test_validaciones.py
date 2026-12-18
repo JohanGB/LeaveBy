@@ -278,6 +278,18 @@ def test_aviso_de_rango_frente_a_dias_anteriores(tmp_path):
     assert v.avisos_de_rango(salida, "troncal", FECHA, 900) == []
 
 
+def test_aviso_de_rango_contra_el_mismo_dia_de_la_semana(tmp_path):
+    # Un archivo a medias (60 % de un jueves normal) avisa aunque esté dentro del rango ancho.
+    salida = tmp_path / "pub"
+    for d, n in ((date(2026, 12, 10), 2000), (date(2026, 12, 3), 2100), (date(2026, 12, 13), 800)):
+        _, man = v.ruta_salida(salida, "troncal", d)
+        man.parent.mkdir(parents=True, exist_ok=True)
+        man.write_text(json.dumps({"total_validaciones": n + 5, "filas_por_fecha": {d.isoformat(): n}}),
+                       encoding="utf-8")
+    assert "mismos días de la semana" in v.avisos_de_rango(salida, "troncal", FECHA, 1200)[0]
+    assert v.avisos_de_rango(salida, "troncal", FECHA, 1900) == []
+
+
 # --------------------------------------------------------------------------- manifiesto y modo diario
 
 
@@ -321,6 +333,14 @@ def test_diario_borra_el_crudo_y_sigue_si_un_componente_no_publico(tmp_path, mon
     # Una segunda corrida no vuelve a bajar lo ya procesado.
     resumen2, _ = v.diario([FECHA], ["troncal"], salida, tmp_path / "trabajo")
     assert resumen2[0]["estado"] == "ya_procesado" and len(bajados) == 1
+    # Con revisar: se vuelve a bajar; mismo SHA-256 -> sin cambios; crudo distinto -> se reprocesa.
+    resumen3, _ = v.diario([FECHA], ["troncal"], salida, tmp_path / "trabajo", revisar=True)
+    assert resumen3[0]["estado"] == "sin_cambios" and len(bajados) == 2
+    sha_viejo = hashlib.sha256(fuente.read_bytes()).hexdigest()
+    escribir_zip(tmp_path, base_del_dia() + repetir(10, "2026-12-17 06:00:00"))
+    resumen4, _ = v.diario([FECHA], ["troncal"], salida, tmp_path / "trabajo", revisar=True)
+    assert resumen4[0]["estado"] == "procesado" and resumen4[0]["reemplaza_sha256"] == sha_viejo
+    assert not any(b.exists() for b in bajados)
     texto = v.resumen_markdown(resumen, *v.verificar_publicado(salida))
     assert "procesado" in texto and "0 problemas" in texto
 
