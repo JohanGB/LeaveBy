@@ -1,5 +1,5 @@
 {
-  "actualizado_utc": "2026-11-23T18:32:16Z",
+  "actualizado_utc": "2026-12-18T21:15:12Z",
   "archivos": {
     "arcgis/estaciones_troncales.geojson": {
       "bytes": 109833,
@@ -99,6 +99,28 @@
       "sha256": "7e8c27956a1739f4b8e11fbb72470721f8f8aa346fd6ad3afa8e925bbe4165a0",
       "tipo": "csv",
       "url": "https://datosabiertos.bogota.gov.co/dataset/fa3172c1-3c1a-4d7f-8445-a487c9357714/resource/7da651b0-f165-4634-beac-bff54e937440/download/consolidado-de-salidas-sistema-troncal-por-franja-horaria-noviembre-2024.csv"
+    },
+    "validaciones/troncal/validacionTroncal20261217.zip": {
+      "bytes": 75132384,
+      "destino": "validaciones/troncal/validacionTroncal20261217.zip",
+      "fecha_descarga_utc": "2026-12-18T21:15:00Z",
+      "id": "validaciones_troncal_20261217",
+      "origen": "descarga",
+      "pagina_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionTroncal.html",
+      "sha256": "19d431c0da0b07b4eb84826ed41fdb9f6b39a459c0356f4114204f57cd978558",
+      "tipo": "zip",
+      "url": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionTroncal/validacionTroncal20261217.zip"
+    },
+    "validaciones/zonal/validacionZonal20261217.zip": {
+      "bytes": 94196368,
+      "destino": "validaciones/zonal/validacionZonal20261217.zip",
+      "fecha_descarga_utc": "2026-12-18T21:15:12Z",
+      "id": "validaciones_zonal_20261217",
+      "origen": "descarga",
+      "pagina_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionZonal.html",
+      "sha256": "10759238d58653e1447b94c6d91857c2da63915cfe1311db49f5303b1acdca2c",
+      "tipo": "zip",
+      "url": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionZonal/validacionZonal20261217.zip"
     }
   },
   "version": 1
