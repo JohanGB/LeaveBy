@@ -1,0 +1,68 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionDual/validacionDual20261217.zip",
+  "sha256_crudo": "aa571a03d8014de9fa53501634dcdacd91237dd25486866dc08094a8717405ee",
+  "bytes_crudo": 2367897,
+  "componente": "dual",
+  "fecha_archivo": "2026-12-17",
+  "archivo_interno": "20261217.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil"
+  ],
+  "filas_leidas": 41324,
+  "filas_validas": 41324,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2026-12-16": 645,
+    "2026-12-17": 40679
+  },
+  "total_validaciones": 41324,
+  "celdas": 7407,
+  "celdas_suprimidas": 5235,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 1120,
+    "tipo_tarifa": 565,
+    "total": 3550
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 0.1,
+  "validaciones_visibles": {
+    "2026-12-16": 257,
+    "2026-12-17": 28987
+  },
+  "totales_ocultos": [],
+  "avisos": [],
+  "parquet": "validaciones_dual_20261217.parquet",
+  "sha256_parquet": "7e01d6d4a122c06b0730735d6f2a18628e3952d9eb0dd459dcc42caa5a4f54e9",
+  "bytes_parquet": 17357,
+  "version_codigo": "0.1.0+4a9b02bc13c4",
+  "procesado_utc": "2026-12-19T15:39:13Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}

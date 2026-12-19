@@ -1,0 +1,69 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionTroncal/validacionTroncal20261216.zip",
+  "sha256_crudo": "4cd0da5522e05bd12169f788a2ae20c2bfb2cefb88e0a165eb4ab81c6f09956f",
+  "bytes_crudo": 126253972,
+  "componente": "troncal",
+  "fecha_archivo": "2026-12-16",
+  "archivo_interno": "20261216.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Acceso_Estacion",
+    "Day_Group_Type",
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil",
+    "Acceso_Estacion"
+  ],
+  "filas_leidas": 1858383,
+  "filas_validas": 1858383,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2026-12-16": 1858383
+  },
+  "total_validaciones": 1858383,
+  "celdas": 95671,
+  "celdas_suprimidas": 35891,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 16829,
+    "tipo_tarifa": 10860,
+    "total": 8202
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 2.5,
+  "validaciones_visibles": {
+    "2026-12-16": 1835996
+  },
+  "totales_ocultos": [],
+  "avisos": [],
+  "parquet": "validaciones_troncal_20261216.parquet",
+  "sha256_parquet": "94485b198ba00d02eadace49ce470a19c123be823fd871ee37cc5bcc30ad960c",
+  "bytes_parquet": 141678,
+  "version_codigo": "0.1.0+4a9b02bc13c4",
+  "procesado_utc": "2026-12-19T15:38:46Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}
