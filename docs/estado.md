@@ -64,8 +64,9 @@
   10-dic) con 9–56 % de minutos con dato en 24 h, porque el equipo no está encendido todo el día.
   D-021 dice deshabilitarla (no borrarla) al terminar la etapa 3, que no ha ocurrido porque no hay
   máquina: `Disable-ScheduledTask -TaskName salgo-grabador`. Si se deshabilita antes, no se graba nada
-  hasta que exista la máquina (el feed no tiene historia). Decisión del autor. Lo grabado está en
-  `data/rt/`, fuera de git.
+  hasta que exista la máquina (el feed no tiene historia). **Decisión (19-dic-2026, delegada por el
+  autor): se deja encendida** hasta que la máquina de Oracle grabe. Graba ~6 MB por día (dic-2026) y
+  quedan ~10 GB libres; lo que no se graba no se recupera. Lo grabado está en `data/rt/`, fuera de git.
 - `data/manifest_rt.json` entra a git desde el 18-dic-2026 (D-005, D-024).
 
 ## Siguiente
