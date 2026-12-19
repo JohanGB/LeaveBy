@@ -249,3 +249,53 @@ def test_salida_mas_tardia_es_exacta(r, limite):
     assert all(x.llegada_s <= limite for x in ops)
     assert mejor_llegada(red, o, d, tarde) <= limite
     assert mejor_llegada(red, o, d, tarde + 1) > limite
+
+
+def exhaustiva(red, o, d, t, adelante, rondas=e.MAX_VIAJES):
+    """Referencia sin podas ni marcas: programación dinámica sobre todos los viajes, ronda por ronda.
+    Devuelve la mejor hora en la meta con al menos un vehículo (llegada, o salida si va hacia atrás)."""
+    sg = 1 if adelante else -1  # con tiempos por sg, "mejor" es siempre "menor"
+    lista = {s: sg * t for s in red.puntos(o if adelante else d)}
+    for s in list(lista):
+        for q, w in red.caminatas[s]:
+            lista[q] = min(lista.get(q, e.INF), sg * t + w)
+    metas, mejor = red.puntos(d if adelante else o), e.INF
+    for _ in range(rondas):
+        en_vehiculo = {}
+        for p in red.patrones:
+            m = len(p.paradas)
+            for i in range(len(p.viajes)):
+                for a in range(m):
+                    for b in range(a + 1, m):
+                        sube, baja = p.salidas[a][i], p.llegadas[b][i]
+                        x, y, ini, fin = (a, b, sube, baja) if adelante else (b, a, -baja, -sube)
+                        if lista.get(p.paradas[x], e.INF) <= ini:
+                            s = p.paradas[y]
+                            en_vehiculo[s] = min(en_vehiculo.get(s, e.INF), fin)
+        for s, v in en_vehiculo.items():
+            for q, w, cambio in [(s, 0, e.CAMBIO_MIN_S)] + [(q, w, 0) for q, w in red.caminatas[s]]:
+                lista[q] = min(lista.get(q, e.INF), v + w + cambio)
+                if q in metas:
+                    mejor = min(mejor, v + w)
+    return None if mejor >= e.INF else sg * mejor
+
+
+@AJUSTES
+@given(redes(), st.integers(5 * H, 9 * H))
+def test_coincide_con_la_busqueda_exhaustiva(r, t):
+    paradas, rutas, viajes, horarios, o, d = r
+    red = red_de(paradas, rutas, viajes, horarios)
+    if red.indice[d] in dict(red.caminatas[red.indice[o]]):
+        return  # origen y destino caminables: la respuesta puede ser ir a pie, no un viaje
+    assert min((x.llegada_s for x in e.adelante(red, o, d, t)), default=None) == exhaustiva(red, o, d, t, True)
+    assert max((x.salida_s for x in e.atras(red, o, d, t)), default=None) == exhaustiva(red, o, d, t, False)
+
+
+def test_llegar_a_pie_no_borra_la_llegada_en_bus():
+    """Contraejemplo de hypothesis (19-dic-2026): s1 -a pie-> s2 -bus-> s3. Hacia atrás, a s2 se llega
+    a pie desde s3 a la misma hora en que sale el bus; antes eso borraba la ruta."""
+    paradas = [(f"s{i}", *punto(0, 250 * x), None) for i, x in enumerate([0, 2, 3, 4])]
+    red = red_de(paradas, [("R0", "1")], [("v", "R0")],
+                 [("v", "s2", 1, 5 * H, 5 * H), ("v", "s3", 2, 5 * H + 60, 5 * H + 60)])
+    ops = e.atras(red, "s1", "s3", 5 * H + 260)
+    assert [(o.viajes, o.salida_s, o.llegada_s) for o in ops] == [(1, 5 * H - 260, 5 * H + 60)]

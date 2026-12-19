@@ -18,18 +18,28 @@
 - **Red hecha a mano** (`tests/test_enrutador.py`): tiempos calculables a ojo, cambio mínimo de 60 s en
   el borde (59 s no alcanza, 60 s sí), caminata de 200 m = 208 s, frecuencias del cable, viajes que se
   adelantan, servicio quitado por `calendar_dates`, costo con y sin ventana.
-- **Propiedades sobre redes aleatorias** (hypothesis; 60 redes por prueba en la suite, 600 una vez a
-  mano el 19-dic-2026, todas pasan):
+- **Propiedades sobre redes aleatorias** (hypothesis; 60 redes por prueba en la suite, 3.000 una vez a
+  mano el 19-dic-2026 después de la corrección de abajo, todas pasan):
   - salir más tarde nunca hace llegar antes;
   - ningún trasbordo es más corto que su caminata ni que el cambio mínimo, y cada tramo empieza
     donde y después de que termina el anterior;
   - reordenar las filas de todos los archivos no cambia el resultado;
   - **la salida más tardía es exacta**: saliendo a esa hora se llega a tiempo y saliendo 1 s después ya
     no.
+  - **coincide con una búsqueda exhaustiva** sin podas, en los dos sentidos.
 - **Pares de prueba contra el horario oficial** (`tests/test_enrutador_real.py`, se salta si el GTFS
   no está convertido en el equipo): cada tramo de cada respuesta existe al segundo en `stop_times`, y
   una búsqueda por fuerza bruta de viajes directos nunca encuentra una salida más tardía que la del
   enrutador con un viaje.
+
+## Error corregido (19-dic-2026)
+
+La primera versión guardaba una sola hora por parada. Si a una parada se llegaba a pie igual o antes que
+en bus, se borraba la llegada en bus y, con ella, las caminatas que salían de ahí: se perdían rutas
+válidas. Las pruebas de ese día pasaron porque el caso es raro y porque comparaban las dos búsquedas
+entre sí, y las dos tenían el mismo defecto. Ahora se llevan por separado la llegada en vehículo y la
+hora en que se puede tomar otro. En los pares de abajo cambiaron dos filas: Las Aguas → Portal 80 (07:30)
+permite salir 58 s más tarde, y Portal 80 → Pradera (18:30, 3 viajes) da otra ruta con la misma salida.
 
 ## Pares de prueba (horario, lunes hábil)
 
@@ -38,7 +48,7 @@
 | Portal 80 → Las Aguas | 07:30 | 1 | 06:29:45 | 07:27:53 | 58 | 3550 | J24 |
 | Portal 80 → Las Aguas | 07:30 | 2 | 06:33:30 | 07:27:53 | 54 | 3550 | G22 + J24 |
 | Portal 80 → Las Aguas | 07:30 | 3 | 06:42:00 | 07:30:00 | 48 | 3550 | G22 + F32 + J70 |
-| Las Aguas → Portal 80 | 07:30 | 2 | 06:29:46 | 07:29:45 | 60 | 3550 | 7 + D24 |
+| Las Aguas → Portal 80 | 07:30 | 2 | 06:30:44 | 07:28:15 | 58 | 3550 | B74 + D10 |
 | Portal 80 → Las Aguas | 18:30 | 1 | 17:19:00 | 18:25:23 | 66 | 3550 | J24 |
 | Portal 80 → Las Aguas | 18:30 | 2 | 17:27:00 | 18:29:03 | 62 | 3550 | G22 + FL422 |
 | Portal 80 → Las Aguas | 18:30 | 3 | 17:35:45 | 18:27:53 | 52 | 3550 | B10 + K23 + J74 |
@@ -55,7 +65,7 @@
 | Pradera → Portal 80 | 07:30 | 2 | 06:21:05 | 07:27:30 | 66 | 3550 | J23 + D21 |
 | Pradera → Portal 80 | 07:30 | 3 | 06:27:00 | 07:28:30 | 62 | 3550 | C154 + 539 + D22 |
 | Portal 80 → Pradera | 18:30 | 2 | 17:14:45 | 18:28:06 | 73 | 3550 | H21 + F51 |
-| Portal 80 → Pradera | 18:30 | 3 | 17:22:45 | 18:28:06 | 65 | 3550 | G22 + G12 + F51 |
+| Portal 80 → Pradera | 18:30 | 3 | 17:22:45 | 18:28:47 | 66 | 3550 | G22 + F32 + F23 |
 | Pradera → Portal 80 | 18:30 | 2 | 17:18:35 | 18:29:15 | 71 | 3550 | 5 + D21 |
 | Pradera → Portal 80 | 18:30 | 3 | 17:26:56 | 18:26:15 | 59 | 3550 | 5 + E32 + D22 |
 

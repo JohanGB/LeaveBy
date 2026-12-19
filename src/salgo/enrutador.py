@@ -326,46 +326,61 @@ def _buscar(red: Red, fuentes: list[int], metas: set[int], t0: int, max_viajes: 
     """RAPTOR en un sentido. adelante=True: llegada más temprana; False: salida más tardía (tiempos
     negados no sirven aquí porque los viajes se recorren al revés, así que hay dos ramas explícitas).
 
-    Devuelve (tau, etiq, etiq_v): por ronda, la mejor hora por parada (con caminatas), su etiqueta, y
-    la etiqueta de llegada en vehículo de esa ronda.
+    Por parada se llevan tres horas distintas, porque ninguna domina a las otras:
+    - en vehículo (`mejor_v`): la única desde la que se puede caminar (una caminata por ronda);
+    - lista para tomar otro vehículo (`lista`): en vehículo más el cambio mínimo, o a pie sin cambio;
+    - la mejor de todas (`tau`): la que vale si la parada es la meta.
+    Con una sola hora por parada, llegar a pie igual o antes borraba la llegada en vehículo y con ella
+    las caminatas que salían de ahí: se perdían rutas válidas (error corregido el 19-dic-2026).
+
+    Devuelve (tau, etiq, etiq_v, etiq_l) por ronda: la mejor hora por parada y su etiqueta, la etiqueta
+    de la llegada en vehículo de esa ronda y la de `lista`.
     """
     n = len(red.paradas)
     peor = INF if adelante else -INF
     mejora = (lambda a, b: a < b) if adelante else (lambda a, b: a > b)
     signo = 1 if adelante else -1
-    mejor = [peor] * n
+    mejor_v = [peor] * n
     tau = [[peor] * n]
-    tau_v = [[peor] * n]
+    lista = [[peor] * n]
     etiq: list[list[tuple | None]] = [[None] * n]
     etiq_v: list[list[tuple | None]] = [[None] * n]
-    marcadas: set[int] = set()
+    etiq_l: list[list[tuple | None]] = [[None] * n]
+    marcadas: set[int] = set()  # paradas cuya hora `lista` mejoró en la ronda anterior
+
+    def anotar(k: int, s: int, v: int, cambio: int, e: tuple) -> None:
+        if mejora(v, tau[k][s]):
+            tau[k][s] = v
+            etiq[k][s] = e
+        v += signo * cambio
+        if mejora(v, lista[k][s]):
+            lista[k][s] = v
+            etiq_l[k][s] = e
+            marcadas.add(s)
+
     for s in fuentes:
-        tau[0][s] = mejor[s] = t0
-        etiq[0][s] = ("origen",)
-        marcadas.add(s)
+        anotar(0, s, t0, 0, ("origen",))
     for s in fuentes:
         for q, w in red.caminatas[s]:
-            v = t0 + signo * w
-            if mejora(v, tau[0][q]):
-                tau[0][q] = mejor[q] = v
-                etiq[0][q] = ("caminata", s, w, 0)
-                marcadas.add(q)
+            anotar(0, q, t0 + signo * w, 0, ("caminata", s, w, 0))
 
     for k in range(1, max_viajes + 1):
         tau.append(list(tau[k - 1]))
+        lista.append(list(lista[k - 1]))
         etiq.append(list(etiq[k - 1]))
-        tau_v.append([peor] * n)
+        etiq_l.append(list(etiq_l[k - 1]))
         etiq_v.append([None] * n)
         cola: dict[int, int] = {}
         for s in marcadas:
             for pi, pos in red.pasan_por[s]:
                 if pi not in cola or (pos < cola[pi] if adelante else pos > cola[pi]):
                     cola[pi] = pos
-        marcadas = set()
+        marcadas.clear()
+        bajadas: set[int] = set()
         cota = peor
         for m in metas:
-            if mejora(mejor[m], cota):
-                cota = mejor[m]
+            if mejora(tau[k][m], cota):
+                cota = tau[k][m]
         for pi, extremo in cola.items():
             p = red.patrones[pi]
             nv = len(p.viajes)
@@ -376,61 +391,51 @@ def _buscar(red: Red, fuentes: list[int], metas: set[int], t0: int, max_viajes: 
                 s = p.paradas[pos]
                 if t_idx >= 0:
                     v = p.llegadas[pos][t_idx] if adelante else p.salidas[pos][t_idx]
-                    if mejora(v, mejor[s]) and mejora(v, cota):
-                        tau_v[k][s] = v
+                    if mejora(v, mejor_v[s]) and mejora(v, cota):
+                        mejor_v[s] = v
                         etiq_v[k][s] = ("viaje", pi, t_idx, pos_sube, pos, k)
-                        tau[k][s] = mejor[s] = v
-                        etiq[k][s] = etiq_v[k][s]
-                        marcadas.add(s)
+                        bajadas.add(s)
                         if s in metas:
                             cota = v
-                previo = tau[k - 1][s]
-                if previo == peor:
+                umbral = lista[k - 1][s]
+                if umbral == peor:
                     continue
-                e = etiq[k - 1][s]
-                cambio = CAMBIO_MIN_S if (e is not None and e[0] == "viaje") else 0
                 if adelante:
-                    umbral = previo + cambio
                     if t_idx < 0 or umbral <= p.salidas[pos][t_idx]:
                         j = bisect.bisect_left(p.salidas[pos], umbral)
                         if j < nv and (t_idx < 0 or j < t_idx):
                             t_idx, pos_sube = j, pos
                 else:
-                    umbral = previo - cambio
                     if t_idx < 0 or umbral >= p.llegadas[pos][t_idx]:
                         j = bisect.bisect_right(p.llegadas[pos], umbral) - 1
                         if j >= 0 and j > t_idx:
                             t_idx, pos_sube = j, pos
-        for s in list(marcadas):
-            base = tau_v[k][s]
-            if base == peor:
-                continue
+        for s in sorted(bajadas):
+            e_v = etiq_v[k][s]
+            assert e_v is not None
+            anotar(k, s, mejor_v[s], CAMBIO_MIN_S, e_v)
             for q, w in red.caminatas[s]:
-                v = base + signo * w
-                if mejora(v, tau[k][q]) and mejora(v, mejor[q]):
-                    tau[k][q] = mejor[q] = v
-                    etiq[k][q] = ("caminata", s, w, k)
-                    marcadas.add(q)
+                anotar(k, q, mejor_v[s] + signo * w, 0, ("caminata", s, w, k))
         if not marcadas:
             break
-    return tau, etiq, etiq_v
+    return tau, etiq, etiq_v, etiq_l
 
 
 def adelante(red: Red, origen: str, destino: str, salir_s: int, max_viajes: int = MAX_VIAJES) -> list[Opcion]:
     """Llegada más temprana saliendo a `salir_s` (segundos del día de servicio). Una opción por k."""
     metas = set(red.puntos(destino))
-    tau, etiq, etiq_v = _buscar(red, red.puntos(origen), metas, salir_s, max_viajes, True)
-    return _opciones(red, tau, etiq, etiq_v, metas, True)
+    tau, etiq, etiq_v, etiq_l = _buscar(red, red.puntos(origen), metas, salir_s, max_viajes, True)
+    return _opciones(red, tau, etiq, etiq_v, etiq_l, metas, True)
 
 
 def atras(red: Red, origen: str, destino: str, llegar_s: int, max_viajes: int = MAX_VIAJES) -> list[Opcion]:
     """Salida más tardía desde `origen` para llegar a `destino` a más tardar a `llegar_s`."""
     metas = set(red.puntos(origen))
-    tau, etiq, etiq_v = _buscar(red, red.puntos(destino), metas, llegar_s, max_viajes, False)
-    return _opciones(red, tau, etiq, etiq_v, metas, False)
+    tau, etiq, etiq_v, etiq_l = _buscar(red, red.puntos(destino), metas, llegar_s, max_viajes, False)
+    return _opciones(red, tau, etiq, etiq_v, etiq_l, metas, False)
 
 
-def _opciones(red: Red, tau, etiq, etiq_v, metas: set[int], adelante: bool) -> list[Opcion]:
+def _opciones(red: Red, tau, etiq, etiq_v, etiq_l, metas: set[int], adelante: bool) -> list[Opcion]:
     """Una opción por ronda que mejore a las de menos viajes (frente de Pareto)."""
     opciones: list[Opcion] = []
     previo = INF if adelante else -INF
@@ -441,7 +446,7 @@ def _opciones(red: Red, tau, etiq, etiq_v, metas: set[int], adelante: bool) -> l
         valor, meta = min(cand) if adelante else max(cand, key=lambda x: (x[0], -x[1]))
         if (valor >= previo) if adelante else (valor <= previo):
             continue
-        tramos = _reconstruir(red, etiq, etiq_v, k, meta, adelante)
+        tramos = _reconstruir(red, etiq, etiq_v, etiq_l, k, meta, adelante)
         viajes = sum(1 for x in tramos if x.tipo == "viaje")
         if viajes == 0:
             continue  # solo caminata: no es un viaje en transporte
@@ -450,7 +455,7 @@ def _opciones(red: Red, tau, etiq, etiq_v, metas: set[int], adelante: bool) -> l
     return opciones
 
 
-def _reconstruir(red: Red, etiq, etiq_v, k: int, parada: int, adelante: bool) -> list[Tramo]:
+def _reconstruir(red: Red, etiq, etiq_v, etiq_l, k: int, parada: int, adelante: bool) -> list[Tramo]:
     """Sigue las etiquetas desde la meta hasta la fuente. Devuelve los tramos en orden de viaje.
 
     Cada etiqueta guarda la ronda en que se puso (las rondas copian las etiquetas de la anterior), y la
@@ -478,7 +483,7 @@ def _reconstruir(red: Red, etiq, etiq_v, k: int, parada: int, adelante: bool) ->
         tramos.append(Tramo("viaje", red.paradas[p.paradas[sube]], red.paradas[p.paradas[baja]],
                             p.salidas[sube][t_idx], p.llegadas[baja][t_idx], p.ruta, p.viajes[t_idx], p.agencia))
         s = p.paradas[sube] if adelante else p.paradas[baja]
-        e = etiq[r - 1][s]
+        e = etiq_l[r - 1][s]  # cómo se llegó a tiempo para este vehículo
     if adelante:
         tramos.reverse()
     # Caminatas: empiezan al bajarse del vehículo anterior; la primera, justo a tiempo para el siguiente.
