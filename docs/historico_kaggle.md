@@ -80,5 +80,12 @@ corre ahí):
 Con eso, un mes de 2024-07 en adelante serían **unos 35–40 minutos** en una máquina parecida. En
 Kaggle **está por medir**: depende del ancho de banda hacia el servidor de TRANSMILENIO y de la CPU
 asignada. Los meses de 2020 a jun-2024 (CSV sin comprimir, ~600 MiB por archivo) serán bastante más
-lentos y también están **por medir**. Al terminar cada mes, el cuaderno imprime los minutos que tardó:
+lentos y también están por medir (ver abajo). Al terminar cada mes, el cuaderno imprime los minutos que tardó:
 anótelos aquí después de la primera corrida.
+
+**Medido en Kaggle el 19-dic-2026** (CPU, cuaderno privado, internet activado): **marzo de 2023**
+(CSV sin comprimir, troncal + zonal + dual) tardó **34,3 min**. Resultado: 93 parquet, 0 días con
+error, 0 problemas de privacidad. Hubo 5 avisos de rango con explicación: el festivo del 20-mar y dos
+domingos del dual comparados contra días hábiles por falta de domingos previos. Los CSV viejos se leen
+sin cambios de código. Con eso, el histórico 2020–2026 son ~48 h de proceso, partidas en semestres
+(~3,5 h cada uno, por debajo del límite de 12 h por sesión) y con hasta 5 sesiones a la vez.
