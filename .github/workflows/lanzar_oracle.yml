@@ -1,0 +1,67 @@
+name: Lanzar máquina Oracle
+
+# Reintenta crear la máquina Always Free salgo-grabador (D-021) hasta que Oracle tenga cupo.
+# Un intento cada 30 min (minutos 7 y 37, lejos de la hora en punto). Repositorio público: los minutos
+# de Actions no se cobran. "Sin cupo" y "demasiadas solicitudes" terminan bien (sin correo); cualquier
+# otro error falla la corrida y GitHub avisa. Al crearla abre un issue (sin la IP) y se apaga solo.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: lanzar-oracle
+  cancel-in-progress: false
+
+jobs:
+  lanzar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write    # abrir el aviso cuando se cree la máquina
+      actions: write   # apagar este flujo al terminar
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: nube/requirements.lock
+
+      - name: Dependencias desde el lock (con hashes)
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r nube/pip.lock
+          python -m pip install --require-hashes --only-binary=:all: -r nube/requirements.lock
+
+      - id: intento
+        name: Intentar crear la máquina
+        env:
+          OCI_USER: ${{ secrets.OCI_USER }}
+          OCI_TENANCY: ${{ secrets.OCI_TENANCY }}
+          OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+          OCI_KEY: ${{ secrets.OCI_KEY }}
+          OCI_COMPARTMENT: ${{ secrets.OCI_COMPARTMENT }}
+          OCI_AD: ${{ secrets.OCI_AD }}
+          SSH_PUBLIC_KEY: ${{ secrets.SSH_PUBLIC_KEY }}
+        run: python nube/lanzar_oracle.py
+
+      - name: Avisar (issue) si se creó
+        if: steps.intento.outputs.resultado == 'creada'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Máquina salgo-grabador creada en Oracle" \
+            --body "Oracle creó la máquina salgo-grabador (A1.Flex, 1 OCPU, 6 GB). La IP pública no se escribe aquí porque el repositorio es público: está en la consola de Oracle (Compute → Instances). Siguiente paso: docs/nube_oracle.md, etapa 3."
+
+      - name: Apagar este flujo
+        if: steps.intento.outputs.resultado == 'creada' || steps.intento.outputs.resultado == 'ya_existe'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable lanzar_oracle.yml --repo "$GITHUB_REPOSITORY"

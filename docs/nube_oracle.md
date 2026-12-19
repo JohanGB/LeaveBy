@@ -312,3 +312,24 @@ USD 0, dentro del nivel *Always Free* (documentación oficial de Oracle, revisad
 
 Las cifras reales de consumo (CPU, memoria pico, MB por día, solicitudes) se anotan aquí al terminar
 la etapa 4.
+
+## Lanzador automático (19-dic-2026)
+
+Como Oracle casi nunca tiene cupo de A1.Flex en `sa-bogota-1`, la máquina se pide sola:
+`.github/workflows/lanzar_oracle.yml` corre `nube/lanzar_oracle.py` cada 30 minutos hasta lograrlo.
+
+- Usa el usuario de API `salgo-lanzador`, que solo puede tocar el compartimento `salgo` (política
+  `salgo-lanzador-politica`) y solo tiene llave de API. No hay que activar su correo.
+- Crea `salgo-grabador` con los valores de la tabla de arriba e IP pública desde el arranque.
+- «Sin cupo» (`Out of host capacity`) y 429 terminan bien, sin correo. Cualquier otro error (401 por
+  llave o huella, límite de servicio, permisos) falla la corrida y GitHub avisa.
+- Al crearla abre un issue **sin la IP** (el repositorio es público) y se apaga solo. La IP está en la
+  consola: *Compute → Instances*. Después: etapa 3 y, con la máquina grabando,
+  `Disable-ScheduledTask -TaskName salgo-grabador` en el PC.
+- Secretos del repositorio (*Settings → Secrets and variables → Actions*): `OCI_USER`, `OCI_TENANCY`,
+  `OCI_FINGERPRINT`, `OCI_KEY` (el `.pem` completo), `OCI_COMPARTMENT`, `SSH_PUBLIC_KEY` y, opcional,
+  `OCI_AD`. La llave privada se carga desde el archivo (`gh secret set OCI_KEY < archivo.pem`) y no se
+  guarda en el repositorio.
+- Para detenerlo a mano: *Actions → Lanzar máquina Oracle → … → Disable workflow*.
+- Si en ~1 semana no hay cupo, el plan B (Pay As You Go con alerta de presupuesto de USD 1) lo decide
+  el autor.
