@@ -6,6 +6,16 @@
 - **Licencia del código:** MIT (D-024).
 - **Sin push.** Rama `main`. El repositorio público lo crea el autor: `docs/publicar.md`.
 
+## Publicación (19-dic-2026)
+
+- Repositorio público: https://github.com/JohanGB/LeaveBy (rama `main`).
+- Actions: solo acciones de GitHub, fijadas por SHA; permiso predeterminado de solo lectura (el job
+  pide `contents: write`).
+- Primera corrida manual: procesó el 16 y el 17-dic-2026 (4 componentes); el 18 aún no estaba
+  publicado. Prueba de privacidad: 0 problemas. El troncal del 17 tiene ~22 % menos celdas que el del 16
+  (posible archivo a medias, [SIN CONFIRMAR]); con `--revisar`, la corrida diaria lo reprocesa si
+  TRANSMILENIO reemplaza el archivo. El aviso de rango aún no tiene días de referencia.
+
 ## Fase 1 (empezada el 19-dic-2026)
 
 - Hecho:
