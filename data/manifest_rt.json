@@ -1,5 +1,5 @@
 {
-  "actualizado_utc": "2026-12-18T13:40:15Z",
+  "actualizado_utc": "2026-12-19T14:41:43Z",
   "dias": {
     "2026-11-23": {
       "alertas": {
@@ -1539,6 +1539,82 @@
       "sellado_utc": "2026-12-18T13:39:21Z",
       "ultima_lectura_utc": "2026-12-18T04:31:00+00:00",
       "version_codigo": "desconocido"
+    },
+    "2026-12-18": {
+      "alertas": {
+        "archivo": "alertas/2026-12-18.parquet",
+        "bytes": 7878,
+        "filas": 45,
+        "sha256": "9c7967689ba479436547e50ea63a9bd2351e187ebfbfe2d33100e91c27f30257"
+      },
+      "cobertura": {
+        "24h": {
+          "con_dato": 392,
+          "feed_caido": 173,
+          "minutos": 1440,
+          "pct_con_dato": 27.22,
+          "sin_guardar": 0,
+          "sin_lectura": 875
+        },
+        "dia": "2026-12-18",
+        "dia_completo": true,
+        "por_hora_pct": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.0,
+          "06": 0.0,
+          "07": 0.0,
+          "08": 35.0,
+          "09": 100.0,
+          "10": 100.0,
+          "11": 76.67,
+          "12": 100.0,
+          "13": 100.0,
+          "14": 100.0,
+          "15": 40.0,
+          "16": 0.0,
+          "17": 0.0,
+          "18": 1.67,
+          "19": 0.0,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        },
+        "servicio_04_24": {
+          "con_dato": 392,
+          "feed_caido": 173,
+          "minutos": 1200,
+          "pct_con_dato": 32.67,
+          "sin_guardar": 0,
+          "sin_lectura": 635
+        }
+      },
+      "fuente": "pc",
+      "lecturas": {
+        "archivo": "lecturas/2026-12-18.parquet",
+        "bytes": 54590,
+        "filas": 1229,
+        "sha256": "501418b621cf348b17efe7154cc2d8c9dd96596c3250c09ec981054563df376c"
+      },
+      "lecturas_por_estado": {
+        "congelado": 341,
+        "ok": 776
+      },
+      "pico_memoria_proceso_mb": 109.0,
+      "posiciones": {
+        "archivo": "posiciones/2026-12-18.parquet",
+        "bytes": 6019835,
+        "filas": 606635,
+        "sha256": "f3d90349f189441c9fdffb4d588c3c3ba69ee57445a583a77ce0f203db7e4287"
+      },
+      "primera_lectura_utc": "2026-12-18T13:37:38.526000+00:00",
+      "sellado_utc": "2026-12-19T14:39:45Z",
+      "ultima_lectura_utc": "2026-12-19T03:52:59.139000+00:00",
+      "version_codigo": "1cb868a3410a"
     }
   },
   "version": 1

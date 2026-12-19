@@ -1,6 +1,6 @@
 """Enrutador RAPTOR: una red hecha a mano y propiedades sobre redes aleatorias (hypothesis).
 
-Propiedades del plan (PROMPT_PROYECTO, fase 1):
+Propiedades del plan del proyecto (fase 1):
 - salir más tarde nunca hace llegar antes;
 - ningún trasbordo es más corto que su caminata (ni que el cambio mínimo en el mismo andén);
 - el resultado no cambia si se reordenan los archivos.
