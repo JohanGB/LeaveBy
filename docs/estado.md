@@ -2,9 +2,8 @@
 
 - **Fase 0 cerrada.** Entregable: `docs/fase0_datos.md`.
 - **Nombre público:** LeaveBy (D-015). Paquete: `salgo`.
-- **Pruebas:** 122 pasan (`python -m pytest -q`, 19-dic-2026).
+- **Pruebas:** 138 pasan (`python -m pytest -q`, 19-dic-2026).
 - **Licencia del código:** MIT (D-024).
-- **Sin push.** Rama `main`. El repositorio público lo crea el autor: `docs/publicar.md`.
 
 ## Publicación (19-dic-2026)
 
@@ -23,11 +22,15 @@
     `salgo.calendario`). Coinciden con el GTFS de 2026 salvo el 13-jul-2026 (anotado).
   - Enrutador RAPTOR propio (`salgo.enrutador`, `docs/enrutador.md`): llegada más temprana y salida
     más tardía, pruebas por propiedades y pares de prueba verificados contra `stop_times`.
+  - **Error del enrutador corregido** (perdía rutas con caminatas; `docs/enrutador.md`).
+  - Margen empírico con 21 días grabados (`salgo.margen`, D-025), primera respuesta
+    (`salgo.respuesta`), página (`salgo.pagina`) y comando único `python -m salgo`.
+  - Perfil de demanda (`salgo.demanda`, D-026): el código está; hay 2 de los 5 días hábiles mínimos.
 - Falta:
-  - Perfil de demanda por estación y cuarto de hora: espera los datos del flujo diario.
-  - Primera respuesta con margen.
-  - Página estática (`#salir`, `#estacion`, `#rutas`).
-  - Comando único `python -m salgo`.
+  - Días de demanda: llegan solos con el flujo diario o con el histórico de Kaggle.
+  - Trasbordo troncal ↔ zonal en los pares y margen medido fuera de la troncal.
+  - Escoger cualquier par en la página (D-018): hoy son los 6 trayectos de prueba, en dos horarios.
+  - Sábados: 1 día grabado, no alcanza para el margen.
 - Vacaciones escolares y días sin carro: sin fechas con fuente oficial todavía.
 
 ## Validaciones TuLlave (desbloqueadas el 18-dic-2026)
@@ -39,8 +42,9 @@
   de 15 min, supresión de celdas con menos de 10, parquet + manifiesto con SHA-256 del crudo.
 - **Diario:** `.github/workflows/validaciones_diarias.yml` (14:17 UTC). Empieza a correr cuando el
   autor publique el repositorio y active Actions.
-- **Histórico:** `cuadernos/historico_validaciones.ipynb` en Kaggle (`docs/historico_kaggle.md`). No se
-  ha corrido. Se publicará como dataset de Kaggle, fuera de git (D-024).
+- **Histórico:** en Kaggle por semestres (`docs/historico_kaggle.md`, `scripts/kaggle_lotes.py`). Listo:
+  mar-2023. Corriendo el 19-dic-2026: 2020 y 2021. En cola: 2022 a 2026, de 2 en 2 porque el servidor
+  responde 429. 2018–2019 no es utilizable. Se publicará como dataset de Kaggle, fuera de git (D-024).
 - Los totales del manifiesto que permitirían acotar celdas suprimidas quedan ocultos (D-024).
 - El archivo del 17-dic-2026 parece publicado a medias (la mitad de validaciones en cada hora frente al
   16). El flujo diario lo reprocesa solo si TRANSMILENIO lo reemplaza.
@@ -49,6 +53,9 @@
 
 ## Grabador del GTFS Realtime
 
+- **Lanzador automático:** `.github/workflows/lanzar_oracle.yml`. Única corrida (manual, 19-dic-2026,
+  12:00): `sin_cupo`. El horario de cada 30 min no se había disparado ni una vez a las 13:58
+  [SIN CONFIRMAR por qué]; mientras tanto se lanza a mano con `gh workflow run lanzar_oracle.yml`.
 - **Sigue sin máquina en la nube.** Oracle no ha tenido cupo de Ampere A1 en `sa-bogota-1`; la cuenta, el compartimento, el bucket y la política ya existen (D-021).
 - Lo hecho para la nube (24-nov-2026), listo para cuando haya máquina:
   - Etapa 1 (código): grabador para Linux 24/7, vigilante con avisos, respaldo a Object Storage,
@@ -59,19 +66,17 @@
     `salgo.testigo` (D-022), ya escrito y probado, que se activa al desplegar.
   - Etapa 5 (documentar): hecha en lo que no depende de la máquina; faltan las cifras reales de la
     etapa 3 (fallas, cobertura y consumo).
-- **Puente en el PC:** la tarea programada `salgo-grabador` sigue habilitada y grabando (estado
-  "Running" el 18-dic). Hay 20 días sellados entre el 23-nov y el 17-dic (faltan 28-nov, 4, 5, 6 y
-  10-dic) con 9–56 % de minutos con dato en 24 h, porque el equipo no está encendido todo el día.
-  D-021 dice deshabilitarla (no borrarla) al terminar la etapa 3, que no ha ocurrido porque no hay
-  máquina: `Disable-ScheduledTask -TaskName salgo-grabador`. Si se deshabilita antes, no se graba nada
-  hasta que exista la máquina (el feed no tiene historia). **Decisión (19-dic-2026, delegada por el
-  autor): se deja encendida** hasta que la máquina de Oracle grabe. Graba ~6 MB por día (dic-2026) y
-  quedan ~10 GB libres; lo que no se graba no se recupera. Lo grabado está en `data/rt/`, fuera de git.
+- **Puente en el PC: apagado.** El autor deshabilitó la tarea `salgo-grabador` el 19-dic-2026 (última
+  lectura: 12:01) y confirmó dejarla así aunque la máquina de Oracle todavía no existe. Reemplaza la
+  decisión de ese mismo día de dejarla encendida. **Mientras no haya máquina no se graba nada**, y lo
+  no grabado no se recupera: las 8 semanas que piden 2-B y 2-C se corren. Hay 21 días sellados entre el
+  23-nov y el 18-dic, con huecos, más las partes del 19-dic sin sellar; todo en `data/rt/`, fuera de
+  git. Para volver a grabar: `Enable-ScheduledTask -TaskName salgo-grabador`.
 - `data/manifest_rt.json` entra a git desde el 18-dic-2026 (D-005, D-024).
 
 ## Siguiente
 
-1. El autor publica el repositorio (`docs/publicar.md`) y revisa la primera corrida de Actions.
-2. Un mes viejo del histórico en Kaggle, para medir tiempo y ver el formato de los `.csv`.
+1. Revisar los errores de los lotes 2020a a 2021b y repetir esos días.
+2. Terminar los lotes 2022 a 2026 y publicar el dataset.
 3. Reintentar la máquina A1 en Oracle; al tenerla, etapa 3.
 4. Terminar la fase 1: perfiles de demanda, margen, página y `python -m salgo`.

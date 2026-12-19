@@ -21,3 +21,6 @@ en `decisiones.md`.
 | S-14 | `frequencies.txt` (TransMiCable) se expande a viajes cada `headway_secs` desde `start_time`, sin incluir `end_time` | La norma GTFS deja `end_time` exclusivo | Comparar con la operación publicada del cable |
 | S-15 | Los viajes con horas vacías en alguna parada se descartan, no se interpolan | En el GTFS de dic-2026 no hay horas vacías (arrival_time nulas: 0) | Se cuenta en cada versión nueva |
 | S-16 | Tarifa: se paga al entrar a una estación desde la calle o al subir a un bus fuera de estación; alimentadores gratis; trasbordo gratis dentro de la ventana con tarjeta personalizada | Aproximación de las reglas de TuLlave con `config/reglas/tarifa.yaml` | Contrastar con casos de la página de TRANSMILENIO |
+| S-17 | Un bus pasa por una parada en el punto medio entre la última posición que la trae como próxima y la siguiente | `secuencia` marca la próxima parada (S-04); la cadencia es de 43 s | Fase 2-B: contrastar con la coordenada de la parada |
+| S-18 | Quien llega al andén lo hace a una hora cualquiera, sin mirar cuándo pasa el bus | No hay datos de llegada de personas | No se puede comprobar con estas fuentes; es prudente |
+| S-19 | El margen medido entre el 23-nov y el 18-dic vale para otras fechas | Es todo lo grabado | Repetir `python -m salgo.margen` cuando haya enero y calendario escolar normal |

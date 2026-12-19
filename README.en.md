@@ -12,12 +12,13 @@ days like today".
 
 | Piece | Command |
 |---|---|
+| All of phase 1: margin, answers and page (`data/procesado/salgo.html`) | `python -m salgo` |
 | Realtime recorder (every 30 s) | `python -m salgo.grabador` (`--cobertura`, `--estado`) |
 | Source download with SHA-256 manifest | `python -m salgo.ingesta.descargar` |
 | GTFS to parquet, one folder per version | `python -m salgo.gtfs <zip>` |
 | Data feasibility profile | `python -m salgo.fase0` |
 | Daily validations to aggregates (GitHub Actions) | `python -m salgo.validaciones diario` |
-| Tests (offline) | `python -m pytest -q` (97 tests) |
+| Tests (offline) | `python -m pytest -q` |
 
 ## Phase 0 findings
 

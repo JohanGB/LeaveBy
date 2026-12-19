@@ -3,7 +3,8 @@
 **"Si tengo que llegar a X a tal hora, ¿a qué hora salgo y por dónde me voy?"** La respuesta que busca
 el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 de cada 10 días como hoy".
 
-> **Estado (18-dic-2026): fase 0 cerrada; validaciones TuLlave desbloqueadas y con proceso diario.**
+> **Estado (19-dic-2026): primera respuesta con margen medido en buses reales (fase 1); validaciones
+> TuLlave con proceso diario. Todavía no da una probabilidad de llegar a tiempo.**
 > El grabador del GTFS Realtime sigue en el PC como puente (la máquina de Oracle no se ha podido
 > crear). Todavía no hay enrutador, modelos ni página. No es un servicio oficial ni reemplaza a
 > TransMiApp ni los avisos de TRANSMILENIO S.A. English: [README.en.md](README.en.md).
@@ -12,13 +13,14 @@ el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 d
 
 | Pieza | Comando | Detalle |
 |---|---|---|
+| Todo lo de la fase 1: margen, respuestas y página | `python -m salgo` | Escribe `data/procesado/salgo.html`; necesita el GTFS convertido y días grabados |
 | Grabador del Realtime (cada 30 s) | `python -m salgo.grabador` | Cobertura: `--cobertura`, `--estado`. Tarea programada: `scripts/registrar_tarea.ps1` |
 | Descarga de fuentes con SHA-256 | `python -m salgo.ingesta.descargar` | Fuentes en `config/fuentes.yaml`; huellas en `data/manifest.json` |
 | GTFS a parquet por versión | `python -m salgo.gtfs data/raw/gtfs/gtfs_actual.zip` | La versión es el SHA-256 del zip |
 | Perfil de viabilidad | `python -m salgo.fase0` | Cifras de [`docs/fase0_datos.md`](docs/fase0_datos.md) |
 | Validaciones diarias a agregados | `python -m salgo.validaciones diario` | Corre en GitHub Actions ([flujo](.github/workflows/validaciones_diarias.yml)); privacidad: `python -m salgo.validaciones verificar` |
 | Histórico de validaciones | [`cuadernos/historico_validaciones.ipynb`](cuadernos/historico_validaciones.ipynb) | En Kaggle, por meses ([guía](docs/historico_kaggle.md)) |
-| Pruebas (sin internet) | `python -m pytest -q` | 97 pruebas |
+| Pruebas (sin internet) | `python -m pytest -q` | El número de pruebas está en [`docs/estado.md`](docs/estado.md) |
 
 ## Hallazgos de la fase 0
 

@@ -205,6 +205,25 @@ Estado: vigente (18-dic-2026).
 
 Estado: vigente.
 
+## Fase 1 (19-dic-2026)
+
+**D-025 · Margen empírico de la primera respuesta (`salgo.margen`, `salgo.respuesta`).**
+- Margen = por cada bus, (razón p90 − 1) × tiempo en el bus + espera p90 de esa ruta (la general de la
+  franja si la ruta tiene menos de 200 intervalos o 3 días). Sumar los p90 es prudente a propósito.
+- La página **no promete una probabilidad**: eso exige la «repetición» de la fase 2-C.
+- Solo se responden rutas con todos los buses troncales: es lo único medido.
+- Mínimos: 3 días y 200 bloques por tipo de día y franja. El sábado no alcanza (1 día): no se responde.
+- Los 5 últimos días grabados no entran en el cálculo. En ellos el recorrido cubrió 87–90 % y la espera
+  78–88 % (meta 90 %): **la espera se queda corta** y la página lo dice.
+
+Estado: vigente.
+
+**D-026 · Perfil de demanda: mínimo 5 días del mismo tipo para la mediana y 20 para el p90.**
+Con menos, la página dice cuántos días faltan en vez de mostrar una cifra. Estado: vigente.
+
+**D-027 · El histórico se baja con 2 lotes de Kaggle a la vez, no 5.** Con 5, el servidor de TRANSMILENIO
+respondió 429. Es más lento, pero no deja huecos ni abusa de un servicio público. Estado: vigente.
+
 ## Pendientes del autor
 
 **P-1 · ~~Dónde corre el grabador~~** → D-016.
