@@ -1,0 +1,46 @@
+# Calendario: festivos y días especiales (regla versionada; el código nunca los escribe a mano).
+# estado: verificado | por_verificar
+#
+# Los festivos se CALCULAN con las reglas de abajo (salgo.calendario); no se listan año por año.
+
+festivos:
+  fuente: "Ley 51 de 1983 (traslado al lunes, 'Ley Emiliani'); fechas fijas de la Ley 35 de 1939 y la Ley 37 de 1905"
+  estado: verificado
+  verificado_el: "2026-12-19"
+  verificacion: >-
+    Los 18 festivos calculados para 2026 coinciden con las fechas en que el GTFS de TRANSMILENIO
+    (versiones 42bb5cbc8efb y 9c7d642863b9) pone el horario de domingo, salvo el 13-jul-2026, que el
+    GTFS trata como festivo y la ley no (ver 'discrepancias_gtfs').
+  fijos:                 # no se trasladan
+    - {mes: 1,  dia: 1,  nombre: "Año Nuevo"}
+    - {mes: 5,  dia: 1,  nombre: "Día del Trabajo"}
+    - {mes: 7,  dia: 20, nombre: "Independencia"}
+    - {mes: 8,  dia: 7,  nombre: "Batalla de Boyacá"}
+    - {mes: 12, dia: 8,  nombre: "Inmaculada Concepción"}
+    - {mes: 12, dia: 25, nombre: "Navidad"}
+  trasladables:          # si no caen en lunes, pasan al lunes siguiente
+    - {mes: 1,  dia: 6,  nombre: "Reyes Magos"}
+    - {mes: 3,  dia: 19, nombre: "San José"}
+    - {mes: 6,  dia: 29, nombre: "San Pedro y San Pablo"}
+    - {mes: 8,  dia: 15, nombre: "Asunción de la Virgen"}
+    - {mes: 10, dia: 12, nombre: "Día de la Raza"}
+    - {mes: 11, dia: 1,  nombre: "Todos los Santos"}
+    - {mes: 11, dia: 11, nombre: "Independencia de Cartagena"}
+  pascua:                # días respecto al domingo de Pascua (calendario gregoriano)
+    - {desplazamiento: -3, trasladable: false, nombre: "Jueves Santo"}
+    - {desplazamiento: -2, trasladable: false, nombre: "Viernes Santo"}
+    - {desplazamiento: 39, trasladable: true,  nombre: "Ascensión del Señor"}
+    - {desplazamiento: 60, trasladable: true,  nombre: "Corpus Christi"}
+    - {desplazamiento: 68, trasladable: true,  nombre: "Sagrado Corazón"}
+
+discrepancias_gtfs:
+  - fecha: "2026-07-13"
+    nota: "El GTFS pone horario de domingo (service_id 4 agregado; 1, 2, 3, 5, 6 y 7 quitados) un lunes que no es festivo por ley. Causa sin confirmar."
+    estado: por_verificar
+  - fecha: "2027"
+    nota: "El GTFS dice valer hasta el 31-dic-2027, pero no trae ninguna excepción de festivo de 2027: esos días aplicaría el horario normal. Revisar con cada versión nueva."
+    estado: por_verificar
+
+# Días que cambian la demanda y no están en la ley. Vacíos hasta tener fuente oficial: no se inventan.
+vacaciones_escolares: []   # calendario escolar de Bogotá (Secretaría de Educación); por_verificar
+dias_sin_carro: []         # decreto de la Alcaldía de cada año; por_verificar
