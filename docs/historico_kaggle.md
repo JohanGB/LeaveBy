@@ -48,6 +48,24 @@ reglas de privacidad y supresión.
    `PREVIO` (por ejemplo `/kaggle/input/leaveby-historico/publicado/validaciones`). El cuaderno copia
    esos manifiestos y salta los días ya procesados.
 
+## Lanzar los lotes desde el PC
+
+`scripts/kaggle_lotes.py` lanza un cuaderno privado por semestre (`leaveby-hist-2022a`, …) con el cliente
+de Kaggle (`pip install kaggle six`, credencial en `~/.kaggle/`). El PC solo envía; el proceso corre en
+Kaggle. No vuelve a lanzar un lote que ya existe.
+
+```powershell
+python scripts/kaggle_lotes.py                       # estado
+python scripts/kaggle_lotes.py --lanzar --esperar    # lanza los que falten, 2 a la vez
+```
+
+- **Máximo 2 lotes a la vez.** Con 5, el servidor de TRANSMILENIO respondió 429 (demasiadas solicitudes).
+- El cuaderno repite al final, con pausas de 10, 20 y 40 min, los archivos que fallaron por red. Los
+  lotes 2020a a 2021b se lanzaron antes de este cambio: **hay que revisar sus errores** y repetir esos días.
+- **2018 y 2019 no sirven** (lote terminado el 19-dic-2026: 0 parquet). Los 8 archivos que bajaron tienen otro
+  formato: el troncal no trae fecha y estación legibles y zonal y dual no traen `Tipo_Tarifa`. Otros 43
+  intentos dieron 429. La historia útil empieza en 2020, que es cuando es continua.
+
 ## Publicar las salidas (fuera de git, D-024)
 
 Cada día de los cuatro componentes ocupa ~0,65 MB en parquet (medido con dic-2026: troncal
