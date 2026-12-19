@@ -1,10 +1,24 @@
-# Estado (18-dic-2026)
+# Estado (19-dic-2026)
 
 - **Fase 0 cerrada.** Entregable: `docs/fase0_datos.md`.
 - **Nombre público:** LeaveBy (D-015). Paquete: `salgo`.
-- **Pruebas:** 97 pasan (`python -m pytest -q`, 18-dic-2026; eran 75 antes de las validaciones).
+- **Pruebas:** 122 pasan (`python -m pytest -q`, 19-dic-2026).
 - **Licencia del código:** MIT (D-024).
 - **Sin push.** Rama `main`. El repositorio público lo crea el autor: `docs/publicar.md`.
+
+## Fase 1 (empezada el 19-dic-2026)
+
+- Hecho:
+  - Festivos y tipo de día como regla versionada (`config/reglas/calendario.yaml`,
+    `salgo.calendario`). Coinciden con el GTFS de 2026 salvo el 13-jul-2026 (anotado).
+  - Enrutador RAPTOR propio (`salgo.enrutador`, `docs/enrutador.md`): llegada más temprana y salida
+    más tardía, pruebas por propiedades y pares de prueba verificados contra `stop_times`.
+- Falta:
+  - Perfil de demanda por estación y cuarto de hora: espera los datos del flujo diario.
+  - Primera respuesta con margen.
+  - Página estática (`#salir`, `#estacion`, `#rutas`).
+  - Comando único `python -m salgo`.
+- Vacaciones escolares y días sin carro: sin fechas con fuente oficial todavía.
 
 ## Validaciones TuLlave (desbloqueadas el 18-dic-2026)
 
@@ -49,4 +63,4 @@
 1. El autor publica el repositorio (`docs/publicar.md`) y revisa la primera corrida de Actions.
 2. Un mes viejo del histórico en Kaggle, para medir tiempo y ver el formato de los `.csv`.
 3. Reintentar la máquina A1 en Oracle; al tenerla, etapa 3.
-4. Fase 1 (enrutador RAPTOR, perfiles de demanda y página); ya puede usar validaciones.
+4. Terminar la fase 1: perfiles de demanda, margen, página y `python -m salgo`.
