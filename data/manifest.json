@@ -1,5 +1,5 @@
 {
-  "actualizado_utc": "2026-12-18T21:15:12Z",
+  "actualizado_utc": "2026-12-19T14:56:21Z",
   "archivos": {
     "arcgis/estaciones_troncales.geojson": {
       "bytes": 109833,
@@ -33,6 +33,18 @@
       "sha256": "42bb5cbc8efb70690d4f871999eca2e53ce0668f095bdaf11bb5b6053d122c21",
       "tipo": "zip",
       "url": "https://gtfs.transmilenio.gov.co/GTFS.zip"
+    },
+    "gtfs/gtfs_actual__20261219.zip": {
+      "bytes": 115959734,
+      "destino": "gtfs/gtfs_actual__20261219.zip",
+      "fecha_descarga_utc": "2026-12-19T14:56:21Z",
+      "id": "gtfs_actual",
+      "origen": "descarga",
+      "pagina_origen": "https://gtfs.transmilenio.gov.co/",
+      "sha256": "9c7d642863b9dd42e3d047feccf6ca62d5c9ad3df688c924323ba066e540a003",
+      "tipo": "zip",
+      "url": "https://gtfs.transmilenio.gov.co/GTFS.zip",
+      "version_de": "gtfs/gtfs_actual.zip"
     },
     "lluvia/era5_bogota_2024_11.json": {
       "bytes": 17554,
