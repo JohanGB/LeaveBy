@@ -61,10 +61,31 @@ python scripts/kaggle_lotes.py --lanzar --esperar    # lanza los que falten, 2 a
 
 - **Máximo 2 lotes a la vez.** Con 5, el servidor de TRANSMILENIO respondió 429 (demasiadas solicitudes).
 - El cuaderno repite al final, con pausas de 10, 20 y 40 min, los archivos que fallaron por red. Los
-  lotes 2020a a 2021b se lanzaron antes de este cambio: **hay que revisar sus errores** y repetir esos días.
-- **2018 y 2019 no sirven** (lote terminado el 19-dic-2026: 0 parquet). Los 8 archivos que bajaron tienen otro
-  formato: el troncal no trae fecha y estación legibles y zonal y dual no traen `Tipo_Tarifa`. Otros 43
-  intentos dieron 429. La historia útil empieza en 2020, que es cuando es continua.
+  lotes 2020a a 2021b se lanzaron antes de este cambio: hay que repetir esos días (abajo).
+- **2018 y 2019 no se procesan**: son 3 días sueltos (lote del 19-dic-2026: 0 parquet). Fallaban por lo mismo que
+  enero de 2020; el lector nuevo quizá los lea [SIN CONFIRMAR], pero no aportan. La historia útil empieza en 2020.
+
+## Reparar lotes terminados
+
+Que un lote diga `COMPLETE` **no** quiere decir que no tenga huecos: solo que el cuaderno llegó al final.
+`--reparar` baja el zip de agregados de cada lote, lo compara con el calendario y lista lo que falta y los días
+que perdieron más del 2 % de las filas. Con `--lanzar`, los repite en un cuaderno `leaveby-hist-rep-…`, que
+clona `main`: el código corregido tiene que estar publicado antes.
+
+```powershell
+python scripts/kaggle_lotes.py --reparar 2020a 2020b 2021a 2021b            # lista
+python scripts/kaggle_lotes.py --reparar 2020a 2020b 2021a 2021b --lanzar   # repite
+```
+
+| Lote (19-dic-2026) | Parquet | 429 (de ellos, cable inexistente) | `error_calidad` | Por repetir |
+|---|---:|---:|---:|---:|
+| 2020a | 325 | 53 (15) | 177 | 234 |
+| 2020b | 516 | 43 (8) | 1 | 42 |
+| 2021a | 500 | 50 (9) | 2 | 43 |
+| 2021b | 507 | 57 (12) | 0 | 45 |
+
+Los días repetidos **reemplazan** a los del lote original al armar el dataset: 19 de ellos ya tenían parquet,
+pero con filas perdidas (D-028). De los 1.848 parquet, 1.829 quedan como buenos.
 
 ## Publicar las salidas (fuera de git, D-024)
 

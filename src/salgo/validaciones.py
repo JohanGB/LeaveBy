@@ -56,6 +56,8 @@ UMBRAL = 10
 BASE_URL = "https://validaciones.datosabiertos.transmilenio.gov.co"
 COMPONENTES = {"troncal": "Troncal", "zonal": "Zonal", "dual": "Dual", "cable": "Cable"}
 DESDE_ZIP = date(2024, 3, 1)  # antes de esta fecha los archivos son .csv sueltos
+DESDE_CABLE = date(2024, 3, 1)  # no hay archivos de cable anteriores: no se piden (gastan cuota del servidor)
+DESDE_TARIFA = date(2020, 3, 1)  # zonal y dual de ene y feb de 2020 no traen Tipo_Tarifa
 
 # Lista blanca: lo único que se carga del archivo (nombres canónicos: espacios -> "_").
 COLUMNAS_OBLIGATORIAS = ("Estacion_Parada", "Fecha_Transaccion", "Tipo_Tarifa", "Nombre_Perfil")
@@ -94,9 +96,16 @@ TOTAL = "total"
 CATEGORIA_TOTAL = "(todas)"
 SIN_DATO = "(sin dato)"
 CATEGORIA_SUPRIMIDAS = "(suprimidas)"
+COPIA = "copia_del_dia_en_otro_formato"
 
 OFFSET_BOGOTA = timedelta(hours=-5)  # D-013: sin horario de verano
 _FORMATOS_LOCALES = ("%Y-%m-%d %H:%M:%S%.f", "%Y-%m-%d %H:%M", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M")
+# Varios archivos de 2020 escriben la hora de Bogotá con el sufijo " UTC": la etiqueta es falsa (los picos
+# caen a las 06 y a las 17; docs/validaciones_datos.md §3.1), así que se quita sin correr la hora.
+_SUFIJO_UTC_FALSO = " UTC"
+COPIA_MINIMA = 0.95  # fracción de una copia que debe estar en la otra para tratarla como repetida
+COPIA_RESIDUO = 0.01  # filas sin pareja que se aceptan, como fracción de la copia mayor
+MAX_FECHAS_INVALIDAS = 0.02  # con más (y más de 100 filas) el archivo no se publica
 _RE_CON_ZONA = re.compile(r"(Z|[+-]\d{2}:?\d{2})$")
 
 TAMANO_BLOQUE = 16 << 20
@@ -201,7 +210,7 @@ def _detectar(ruta: Path) -> tuple[str, str, list[str]]:
 
 def _parsear_fecha_hora(s: pl.Expr) -> pl.Expr:
     """Texto -> datetime ingenuo en hora de Bogotá. Acepta hora local o con zona (Z, ±hh:mm)."""
-    s = s.str.replace("T", " ", literal=True)
+    s = s.str.strip_suffix(_SUFIJO_UTC_FALSO).str.replace("T", " ", literal=True)
     local = pl.coalesce(
         [s.str.to_datetime(fmt, strict=False, time_unit="us") for fmt in _FORMATOS_LOCALES]
     )
@@ -220,14 +229,16 @@ def _limpiar(e: pl.Expr) -> pl.Expr:
     return pl.when(e == "").then(None).otherwise(e)
 
 
-def _agregar_lote(lote: pa.RecordBatch, tiene_acceso: bool) -> tuple[pl.DataFrame, dict[str, int]]:
+def _agregar_lote(lote: pa.RecordBatch, tiene_acceso: bool, tiene_tarifa: bool = True) -> tuple[pl.DataFrame, dict[str, int]]:
     df = pl.from_arrow(lote)
     assert isinstance(df, pl.DataFrame)
     df = df.select(
         _limpiar(pl.col("Estacion_Parada")).alias("estacion_parada"),
         (_limpiar(pl.col("Acceso_Estacion")) if tiene_acceso else pl.lit(None, pl.String)).alias("acceso"),
         _parsear_fecha_hora(_limpiar(pl.col("Fecha_Transaccion"))).alias("ts"),
-        _limpiar(pl.col("Tipo_Tarifa")).str.replace(r"^(\d+)[.,]0+$", "$1").fill_null(SIN_DATO).alias("tarifa"),
+        pl.col("Fecha_Transaccion").str.strip_chars().str.ends_with(_SUFIJO_UTC_FALSO).alias("utc"),
+        (_limpiar(pl.col("Tipo_Tarifa")).str.replace(r"^(\d+)[.,]0+$", "$1").fill_null(SIN_DATO)
+         if tiene_tarifa else pl.lit(SIN_DATO)).alias("tarifa"),
         _limpiar(pl.col("Nombre_Perfil")).fill_null(SIN_DATO).alias("perfil"),
     )
     descartes = {
@@ -240,10 +251,37 @@ def _agregar_lote(lote: pa.RecordBatch, tiene_acceso: bool) -> tuple[pl.DataFram
             pl.col("ts").dt.date().alias("fecha"),
             pl.col("ts").dt.truncate("15m").dt.strftime("%H:%M").alias("franja"),
         )
-        .group_by(CLAVES + ["tarifa", "perfil"])
+        .group_by(CLAVES + ["tarifa", "perfil", "utc"])
         .agg(pl.len().cast(pl.Int64).alias("n"))
     )
     return agg, descartes
+
+
+def _quitar_copia(fino: pl.DataFrame) -> tuple[pl.DataFrame, int]:
+    """Deja una sola copia si el archivo trae el día dos veces. Devuelve (conteos, filas de la copia quitada).
+
+    Varios archivos de 2020 pegan dos exportaciones del mismo día: una con la hora sin sufijo y otra con
+    " UTC". Sumarlas duplicaría las validaciones. Se conserva la de más filas y se quita la otra solo si
+    está contenida en ella por fecha, parada y franja; si no lo está, no se adivina: ErrorCalidad.
+    """
+    clave = ["fecha", "estacion_parada", "franja"]
+    por_formato = dict(fino.group_by("utc").agg(pl.col("n").sum()).iter_rows())
+    if len(por_formato) < 2:
+        return fino.drop("utc"), 0
+    mayor = max(por_formato, key=lambda u: (por_formato[u], not u))
+    n_mayor, n_menor = por_formato[mayor], por_formato[not mayor]
+    a = fino.filter(pl.col("utc") == mayor).group_by(clave).agg(pl.col("n").sum())
+    b = fino.filter(pl.col("utc") != mayor).group_by(clave).agg(pl.col("n").sum().alias("m"))
+    comunes = int(b.join(a, on=clave, how="inner", nulls_equal=True)
+                  .select(pl.min_horizontal("n", "m").sum()).item() or 0)
+    sin_pareja = n_menor - comunes
+    pocas = sin_pareja <= COPIA_RESIDUO * n_mayor
+    if not pocas or (comunes < COPIA_MINIMA * n_menor and n_menor > COPIA_RESIDUO * n_mayor):
+        raise ErrorCalidad(
+            f"el archivo mezcla dos formatos de hora ({n_mayor} y {n_menor} filas) y no son copias del "
+            f"mismo día: {sin_pareja} filas sin pareja"
+        )
+    return fino.filter(pl.col("utc") == mayor).drop("utc"), n_menor
 
 
 def _suprimir(df: pl.DataFrame) -> pl.DataFrame:
@@ -303,11 +341,13 @@ def procesar_dia(
     canonicas = [canonico(n) for n in originales]
     if len(set(canonicas)) != len(canonicas):
         raise ErrorCalidad(f"nombres de columna repetidos: {canonicas}")
-    faltan = [c for c in COLUMNAS_OBLIGATORIAS if c not in canonicas]
+    faltan = [c for c in COLUMNAS_OBLIGATORIAS if c not in canonicas
+              and not (c == "Tipo_Tarifa" and componente in ("zonal", "dual") and fecha < DESDE_TARIFA)]
     if faltan:
         raise ErrorCalidad(f"faltan columnas obligatorias: {', '.join(faltan)}")
     leer = [c for c in COLUMNAS_LEIDAS if c in canonicas]
     tiene_acceso = "Acceso_Estacion" in leer
+    tiene_tarifa = "Tipo_Tarifa" in leer
 
     mal_formadas = 0
 
@@ -335,22 +375,28 @@ def procesar_dia(
         )
         for lote in lector:
             filas += lote.num_rows
-            agg, d = _agregar_lote(lote, tiene_acceso)
+            agg, d = _agregar_lote(lote, tiene_acceso, tiene_tarifa)
             parciales.append(agg)
             for k, v in d.items():
                 descartes[k] = descartes.get(k, 0) + v
             # Compacta de vez en cuando para que la memoria no crezca con el número de bloques.
             if len(parciales) >= 16:
-                parciales = [pl.concat(parciales).group_by(CLAVES + ["tarifa", "perfil"]).agg(pl.col("n").sum())]
+                parciales = [pl.concat(parciales).group_by(CLAVES + ["tarifa", "perfil", "utc"]).agg(pl.col("n").sum())]
 
     if mal_formadas:
         descartes["fila_mal_formada"] = mal_formadas
     descartes = {k: v for k, v in descartes.items() if v}
     if not parciales or filas == 0:
         raise ErrorCalidad("día vacío: el archivo no trae filas")
-    fino = pl.concat(parciales).group_by(CLAVES + ["tarifa", "perfil"]).agg(pl.col("n").sum())
+    fino = pl.concat(parciales).group_by(CLAVES + ["tarifa", "perfil", "utc"]).agg(pl.col("n").sum())
     if fino.is_empty():
         raise ErrorCalidad("día vacío: ninguna fila tiene fecha y estación válidas")
+    invalidas = descartes.get("fecha_transaccion_vacia_o_invalida", 0)
+    if invalidas > 100 and invalidas > MAX_FECHAS_INVALIDAS * filas:
+        raise ErrorCalidad(f"{invalidas} de {filas} filas tienen una fecha que no se entiende")
+    fino, copia = _quitar_copia(fino)
+    if copia:
+        descartes[COPIA] = copia
 
     por_fecha = fino.group_by("fecha").agg(pl.col("n").sum()).sort("n", descending=True)
     mayoritaria = por_fecha["fecha"][0]
@@ -511,6 +557,8 @@ def totales_publicables(informe: dict[str, Any], df: pl.DataFrame) -> dict[str, 
     if ocultas and not total_seguro(ocultas_r, ocultas_k):
         for clave in ("filas_leidas", "filas_validas", "total_validaciones"):
             publico[clave] = None
+        if COPIA in publico.get("filas_descartadas", {}):  # la copia suma lo mismo que el total oculto
+            publico["filas_descartadas"] = {**publico["filas_descartadas"], COPIA: None}
         notas.append("totales del archivo ocultos por la misma razón")
     publico["totales_ocultos"] = notas
     return publico
@@ -598,6 +646,8 @@ def descargar_dia(componente: str, fecha: date, carpeta: Path, reintentos: int =
     """Baja el archivo de un día. None si el componente no lo publicó (404/403)."""
     from salgo.ingesta import descargar as dsc
 
+    if componente == "cable" and fecha < DESDE_CABLE:
+        return None
     opciones = dict(dsc.DESCARGA_POR_DEFECTO)
     opciones.update(tiempo_espera_s=300, reintentos=reintentos, espera_entre_reintentos_s=20,
                     user_agent="salgo/0.1 (datos abiertos; proyecto personal sin fines comerciales)")

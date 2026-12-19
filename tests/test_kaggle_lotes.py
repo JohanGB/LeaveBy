@@ -60,7 +60,8 @@ def test_el_cuaderno_repite_los_errores_de_red_y_no_los_de_calidad(tmp_path, mon
 
     monkeypatch.setattr(time, "sleep", pausas.append)
     ns = dict(v=Falso, pl=pl, time=time, date=date, timedelta=timedelta, Path=Path, salida=tmp_path,
-              TRABAJO=str(tmp_path), DESDE_MES="2023-03", HASTA_MES="2023-03", COMPONENTES=["troncal"])
+              TRABAJO=str(tmp_path), DESDE_MES="2023-03", HASTA_MES="2023-03", COMPONENTES=["troncal"],
+              SOLO=None)
     celda = next("".join(c["source"]) for c in json.loads(kl.CUADERNO.read_text(encoding="utf-8"))["cells"]
                  if "def dias_del_mes" in "".join(c["source"]))
     exec(celda, ns)
@@ -69,3 +70,48 @@ def test_el_cuaderno_repite_los_errores_de_red_y_no_los_de_calidad(tmp_path, mon
     assert estados["2023-03-02"] == "procesado" and estados["2023-03-03"] == "error_calidad"
     assert pedidos.count(("2023-03-02", "troncal")) == 3 and pedidos.count(("2023-03-03", "troncal")) == 1
     assert pausas == [600, 1200]
+
+
+def test_por_reparar_lista_lo_que_falta_y_lo_que_perdio_filas(tmp_path):
+    import zipfile
+
+    def man(fecha, c, leidas, visibles, invalidas):
+        return json.dumps({"fecha_archivo": fecha, "componente": c, "filas_leidas": leidas,
+                           "validaciones_visibles": {fecha: visibles},
+                           "filas_descartadas": {"fecha_transaccion_vacia_o_invalida": invalidas} if invalidas else {}})
+
+    z = tmp_path / "h.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        for d in range(1, 30):
+            for c in ("troncal", "zonal", "dual"):
+                if (d, c) == (5, "zonal"):
+                    continue  # nunca se bajo
+                inv = {(7, "dual"): 5000, (9, "troncal"): 600_000, (11, "dual"): 3}.get((d, c), 0)
+                leidas = None if d == 9 else 10_000
+                f.writestr(f"{d}{c}.json", man(f"2020-02-{d:02d}", c, leidas, 0 if d == 9 else 4000, inv))
+    assert kl.por_reparar(z, "2020-02", "2020-02") == [
+        ["2020-02-05", "zonal"], ["2020-02-07", "dual"], ["2020-02-09", "troncal"]]
+    # El cable solo se espera desde mar-2024, y nunca se piden dias que aun no pasan.
+    assert len(kl.por_reparar(z, "2024-03", "2024-03", hoy=date(2024, 3, 3))) == 2 * 4
+
+
+def test_el_cuaderno_de_reparacion_solo_procesa_la_lista(tmp_path):
+    solo = [["2020-02-05", "zonal"], ["2020-03-07", "dual"]]
+    n = kl.cuaderno_de("2020-01", "2020-06", solo)
+    celdas = ["".join(c["source"]) for c in n["cells"]]
+    pedidos = []
+
+    class Falso:
+        @staticmethod
+        def diario(fechas, componentes, salida, trabajo):
+            pedidos.append([fechas[0].isoformat(), *componentes])
+            return [{"fecha": fechas[0].isoformat(), "componente": componentes[0], "estado": "procesado"}], 0
+
+    import polars as pl
+    from datetime import timedelta
+    from pathlib import Path
+
+    ns = dict(v=Falso, pl=pl, time=time, date=date, timedelta=timedelta, Path=Path, salida=tmp_path)
+    exec(celdas[2], ns)
+    exec(next(c for c in celdas if "def dias_del_mes" in c), ns)
+    assert pedidos == solo

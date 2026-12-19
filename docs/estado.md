@@ -2,7 +2,7 @@
 
 - **Fase 0 cerrada.** Entregable: `docs/fase0_datos.md`.
 - **Nombre público:** LeaveBy (D-015). Paquete: `salgo`.
-- **Pruebas:** 138 pasan (`python -m pytest -q`, 19-dic-2026).
+- **Pruebas:** 150 pasan (`python -m pytest -q`, 19-dic-2026).
 - **Licencia del código:** MIT (D-024).
 
 ## Publicación (19-dic-2026)
@@ -43,8 +43,10 @@
 - **Diario:** `.github/workflows/validaciones_diarias.yml` (14:17 UTC). Empieza a correr cuando el
   autor publique el repositorio y active Actions.
 - **Histórico:** en Kaggle por semestres (`docs/historico_kaggle.md`, `scripts/kaggle_lotes.py`). Listo:
-  mar-2023. Corriendo el 19-dic-2026: 2020 y 2021. En cola: 2022 a 2026, de 2 en 2 porque el servidor
-  responde 429. 2018–2019 no es utilizable. Se publicará como dataset de Kaggle, fuera de git (D-024).
+  mar-2023. 2020 y 2021 terminaron el 19-dic-2026 con huecos: 364 archivos por repetir (429, y un formato de
+  2020 que el lector no entendía: D-028, ya corregido). Corriendo: 2026a y 2026b. En cola: la reparación y
+  2022 a 2025, de 2 en 2 porque el servidor responde 429. Se publicará como dataset de Kaggle, fuera de git
+  (D-024).
 - Los totales del manifiesto que permitirían acotar celdas suprimidas quedan ocultos (D-024).
 - El archivo del 17-dic-2026 parece publicado a medias (la mitad de validaciones en cada hora frente al
   16). El flujo diario lo reprocesa solo si TRANSMILENIO lo reemplaza.
@@ -76,7 +78,7 @@
 
 ## Siguiente
 
-1. Revisar los errores de los lotes 2020a a 2021b y repetir esos días.
-2. Terminar los lotes 2022 a 2026 y publicar el dataset.
+1. Lanzar la reparación de 2020a a 2021b (`scripts/kaggle_lotes.py --reparar … --lanzar`).
+2. Terminar los lotes 2022 a 2026, revisarlos con `--reparar` y publicar el dataset.
 3. Reintentar la máquina A1 en Oracle; al tenerla, etapa 3.
 4. Terminar la fase 1: perfiles de demanda, margen, página y `python -m salgo`.

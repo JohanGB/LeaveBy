@@ -224,6 +224,18 @@ Con menos, la página dice cuántos días faltan en vez de mostrar una cifra. Es
 **D-027 · El histórico se baja con 2 lotes de Kaggle a la vez, no 5.** Con 5, el servidor de TRANSMILENIO
 respondió 429. Es más lento, pero no deja huecos ni abusa de un servicio público. Estado: vigente.
 
+**D-028 · Archivos de 2020 con la hora rotulada « UTC» y con el día repetido (`salgo.validaciones`).**
+- El sufijo « UTC» es falso: es hora de Bogotá (evidencia en `docs/validaciones_datos.md` §3.1). Se quita y
+  no se corre la hora.
+- Si el archivo trae el día dos veces, una por formato, se cuenta **una** copia: la de más filas. Solo se
+  quita la otra si al menos el 95 % está contenido en ella y sobran filas por menos del 1 % de la mayor. Si
+  no, `error_calidad`: no se adivina.
+- Un archivo con más del 2 % de fechas ilegibles (y más de 100) ya no se publica. Antes se publicaba a medias.
+- Zonal y dual de enero y febrero de 2020 no traen `Tipo_Tarifa`: se publican con la tarifa «(sin dato)».
+- El cable no se pide antes de marzo de 2024: no existe y gastaba solicitudes.
+
+Estado: vigente.
+
 ## Pendientes del autor
 
 **P-1 · ~~Dónde corre el grabador~~** → D-016.

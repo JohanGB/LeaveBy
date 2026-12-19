@@ -49,6 +49,7 @@ tampoco se cargaron: sus nulos no se midieron.
 - Es **hora local de Bogotá**: el perfil por hora tiene picos a las 06:00 y a las 17:00 y casi nada de
   00:00 a 03:00 (si fuera UTC, los picos caerían a las 11:00 y a las 22:00). Troncal, validaciones por
   hora del 17-dic: 05 h 54 mil · 06 h 87 mil · 07 h 83 mil · 12 h 48 mil · 17 h 131 mil · 22 h 7 mil.
+- En 2020 hay otro formato (§3.1).
 - **Un archivo no es exactamente un día.** El archivo del 17 trae filas de los días vecinos:
 
 | Fecha de la transacción | Troncal | Zonal |
@@ -62,6 +63,27 @@ tampoco se cargaron: sus nulos no se midieron.
   `fecha`) y anota en el manifiesto `fecha_archivo` y `filas_por_fecha`. Para el total de un día hay
   que sumar las celdas con esa `fecha` en todos los archivos. Se exige que la fecha mayoritaria
   coincida con la del nombre del archivo.
+
+### 3.1 Archivos de 2020: hora con « UTC» y días repetidos (revisado el 19-dic-2026)
+
+- Enero y febrero de 2020, y días sueltos de marzo a noviembre, escriben `2020-01-15 06:41:15 UTC`.
+  **La etiqueta es falsa: es hora de Bogotá.** En una muestra de 6.801 filas del troncal del 15-ene-2020 los
+  picos caen a las 06–07 y a las 17, y hay 1 fila a las 03. Si fuera UTC, el servicio cerraría de 23 a 04 UTC,
+  es decir, de 18 a 23 en Bogotá.
+- **Algunos archivos traen el mismo día dos veces**, primero en un formato y luego en el otro. Comparando
+  segundo, parada y perfil:
+
+| Archivo | Filas sin sufijo | Filas « UTC» | « UTC» que también están sin sufijo |
+|---|---:|---:|---:|
+| Dual 2020-03-11 | 84.102 | 84.102 | 84.102 |
+| Dual 2020-04-16 | 8.037 | 5.744 | 5.744 |
+| Dual 2020-04-23 | 7.934 | 7.934 | 7.934 |
+| Dual 2020-11-01 | 8.395 | 8.395 | 8.395 |
+| Zonal 2020-03-20 | 241.723 | 195.845 | 195.770 |
+| Troncal 2020-04-30 | 1 | 367.171 | 1 |
+
+- Cómo se tratan: D-028. Los archivos de 2022 a feb-2024, salvo mar-2023, siguen sin revisar; si alguno
+  mezcla formatos de otra manera, falla con `error_calidad`.
 
 ## 4. Nulos (columnas cargadas)
 
@@ -143,7 +165,6 @@ la mitad en cada hora). **Parece que el 17 se publicó a medias** [SIN CONFIRMAR
 vuelve a bajar los últimos 3 días y reprocesa si el archivo cambia (`--revisar`), y avisa cuando el
 total se sale de 0,7–1,3 veces el mismo día de las semanas anteriores.
 
-Los `.csv` anteriores a mar-2024 no se revisaron (ver `docs/historico_kaggle.md`): pueden traer otro
-formato de fecha u otra codificación. El código prueba UTF-8 y si no, Windows-1252, y varios formatos
+Los `.csv` de 2020 sí traen otro formato de fecha (§3.1). El código prueba UTF-8 y si no, Windows-1252, y varios formatos
 de fecha. Si falta una columna obligatoria (`Estacion_Parada`, `Fecha_Transaccion`, `Tipo_Tarifa`,
 `Nombre_Perfil`), falla en voz alta.

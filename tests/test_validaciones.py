@@ -146,6 +146,72 @@ def test_cruce_de_medianoche(tmp_path):
     assert df["fecha_archivo"].unique().to_list() == [FECHA]
 
 
+# --------------------------------------------------------------------------- archivos de 2020
+
+
+def _por_horas(sufijo: str, n: int = 20, horas=range(5, 22), **kw) -> list[dict[str, str]]:
+    return [x for h in horas for x in repetir(n, f"2026-12-17 {h:02d}:05:00{sufijo}", **kw)]
+
+
+def test_sufijo_utc_de_2020_es_hora_de_bogota(tmp_path):
+    df = v.procesar_dia(escribir_zip(tmp_path, _por_horas(" UTC")), FECHA)
+    assert celdas(df)["franja"].to_list() == [f"{h:02d}:00" for h in range(5, 22)]
+    assert df["fecha"].unique().to_list() == [FECHA]
+
+
+@pytest.mark.parametrize("extra_sin, extra_utc", [(0, 0), (5, 0), (0, 5)])
+def test_dia_repetido_en_dos_formatos_se_cuenta_una_vez(tmp_path, extra_sin, extra_utc):
+    filas = _por_horas("", 20 + extra_sin) + _por_horas(" UTC", 20 + extra_utc)
+    informe: dict = {}
+    df = v.procesar_dia(escribir_zip(tmp_path, filas), FECHA, informe=informe)
+    assert set(celdas(df)["validaciones"]) == {20 + max(extra_sin, extra_utc)}
+    assert informe["filas_descartadas"] == {v.COPIA: 17 * (20 + min(extra_sin, extra_utc))}
+    assert informe["filas_validas"] == 17 * (20 + max(extra_sin, extra_utc))
+
+
+def test_dos_formatos_que_no_son_copia_fallan(tmp_path):
+    filas = _por_horas("", horas=range(5, 13)) + _por_horas(" UTC", horas=range(13, 22))
+    with pytest.raises(v.ErrorCalidad, match="no son copias"):
+        v.procesar_dia(escribir_zip(tmp_path, filas), FECHA)
+
+
+def test_una_fila_suelta_en_otro_formato_no_tumba_el_dia(tmp_path):
+    # Como el troncal del 30-abr-2020: 367.171 filas " UTC" y una sin sufijo, del dia anterior.
+    filas = _por_horas(" UTC") + repetir(1, "2026-12-16 10:00:00")
+    df = v.procesar_dia(escribir_zip(tmp_path, filas), FECHA)
+    assert df["fecha"].unique().to_list() == [FECHA]
+
+
+def test_muchas_fechas_ilegibles_fallan_en_vez_de_publicar_un_dia_a_medias(tmp_path):
+    filas = _por_horas("") + repetir(200, "17.12.2026")
+    with pytest.raises(v.ErrorCalidad, match="no se entiende"):
+        v.procesar_dia(escribir_zip(tmp_path, filas), FECHA)
+
+
+def test_la_copia_no_revela_un_total_oculto(tmp_path):
+    # 3 validaciones en una sola celda suprimida de otro dia: los totales quedan ocultos.
+    filas = [x for s in ("", " UTC") for x in _por_horas(s) + repetir(3, f"2026-12-16 23:50:00{s}")]
+    m = v.procesar_y_guardar(escribir_zip(tmp_path, filas), FECHA, "troncal", tmp_path / "pub")
+    assert m["total_validaciones"] is None and m["filas_descartadas"] == {v.COPIA: None}
+
+
+def test_zonal_de_enero_de_2020_sin_tipo_tarifa(tmp_path):
+    cab = [c for c in CABECERA_ZONAL if c != "Tipo_Tarifa"]
+    ruta = escribir_zip(tmp_path, repetir(30, "2020-01-15 12:00:00 UTC"), cabecera=cab)
+    df = v.procesar_dia(ruta, date(2020, 1, 15), "zonal")
+    assert celdas(df, "tipo_tarifa")["categoria"].to_list() == [v.SIN_DATO]
+    assert v.verificar_df(df) == []
+    with pytest.raises(v.ErrorCalidad, match="Tipo_Tarifa"):
+        v.procesar_dia(ruta, date(2020, 3, 1), "zonal")
+
+
+def test_cable_anterior_a_mar_2024_no_se_pide(tmp_path, monkeypatch):
+    from salgo.ingesta import descargar as dsc
+
+    monkeypatch.setattr(dsc, "descargar_a_temporal", lambda *a, **k: pytest.fail("no debe pedir nada"))
+    assert v.descargar_dia("cable", date(2024, 2, 29), tmp_path) is None
+
+
 # --------------------------------------------------------------------------- supresión
 
 
