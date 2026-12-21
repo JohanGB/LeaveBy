@@ -2,7 +2,7 @@
 
 Uso (desde la raíz del proyecto):
 
-    python -m salgo.validaciones diario                      # ayer y 2 días antes, 4 componentes
+    python -m salgo.validaciones diario                      # ayer y 6 días antes, 4 componentes
     python -m salgo.validaciones diario --fecha 2026-12-17   # reprocesar un día
     python -m salgo.validaciones archivo data/raw/validaciones/troncal/validacionTroncal20261217.zip
     python -m salgo.validaciones verificar                   # prueba de privacidad de lo publicado
@@ -53,6 +53,7 @@ import pyarrow.csv as pacsv
 from salgo import __version__
 
 UMBRAL = 10
+DIAS_ATRAS = 7  # ventana del flujo diario: un archivo reemplazado hasta una semana después se recoge
 BASE_URL = "https://validaciones.datosabiertos.transmilenio.gov.co"
 COMPONENTES = {"troncal": "Troncal", "zonal": "Zonal", "dual": "Dual", "cable": "Cable"}
 DESDE_ZIP = date(2024, 3, 1)  # antes de esta fecha los archivos son .csv sueltos
@@ -781,7 +782,8 @@ def main(argv: list[str] | None = None) -> int:
 
     d = sub.add_parser("diario", help="Baja, procesa y borra el crudo (GitHub Actions).")
     d.add_argument("--fecha", type=date.fromisoformat, help="Un solo día (AAAA-MM-DD). Por defecto: ventana hasta ayer.")
-    d.add_argument("--dias-atras", type=int, default=3, help="Ventana hacia atrás desde ayer (por defecto 3).")
+    d.add_argument("--dias-atras", type=int, default=DIAS_ATRAS,
+                   help=f"Días de la ventana, contando ayer (por defecto {DIAS_ATRAS}).")
     d.add_argument("--componentes", default=",".join(COMPONENTES))
     d.add_argument("--salida", type=Path, default=salida_def)
     d.add_argument("--trabajo", type=Path, default=None, help="Carpeta temporal para el crudo.")

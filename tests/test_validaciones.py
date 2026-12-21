@@ -11,7 +11,7 @@ import hashlib
 import io
 import json
 import zipfile
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import polars as pl
@@ -481,3 +481,11 @@ def test_manifiesto_publica_el_total_si_lo_oculto_junto_es_seguro(tmp_path):
     m = v.procesar_y_guardar(escribir_zip(tmp_path, filas), FECHA, "troncal", tmp_path / "pub")
     assert m["filas_por_fecha"] == {"2026-12-16": None, "2026-12-17": 50, "2026-12-18": None}
     assert m["total_validaciones"] == 60 and m["filas_leidas"] == 60
+
+
+def test_ventana_diaria_por_defecto_es_de_siete_dias_hasta_ayer(tmp_path, monkeypatch):
+    pedidas = []
+    monkeypatch.setattr(v, "diario", lambda fechas, *a: (pedidas.extend(fechas), ([], 0))[1])
+    assert v.main(["diario", "--revisar", "--salida", str(tmp_path / "pub"), "--trabajo", str(tmp_path / "t")]) == 0
+    ayer = (datetime.now(timezone.utc) + v.OFFSET_BOGOTA).date() - timedelta(days=1)
+    assert pedidas == [ayer - timedelta(days=i) for i in range(6, -1, -1)]

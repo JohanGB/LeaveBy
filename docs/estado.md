@@ -1,8 +1,8 @@
-# Estado (19-dic-2026)
+# Estado (21-dic-2026)
 
 - **Fase 0 cerrada.** Entregable: `docs/fase0_datos.md`.
 - **Nombre público:** LeaveBy (D-015). Paquete: `salgo`.
-- **Pruebas:** 150 pasan (`python -m pytest -q`, 19-dic-2026).
+- **Pruebas:** 155 pasan (`python -m pytest -q`, 21-dic-2026).
 - **Licencia del código:** MIT (D-024).
 
 ## Publicación (19-dic-2026)
@@ -11,9 +11,8 @@
 - Actions: solo acciones de GitHub, fijadas por SHA; permiso predeterminado de solo lectura (el job
   pide `contents: write`).
 - Primera corrida manual: procesó el 16 y el 17-dic-2026 (4 componentes); el 18 aún no estaba
-  publicado. Prueba de privacidad: 0 problemas. El troncal del 17 tiene ~22 % menos celdas que el del 16
-  (posible archivo a medias, [SIN CONFIRMAR]); con `--revisar`, la corrida diaria lo reprocesa si
-  TRANSMILENIO reemplaza el archivo. El aviso de rango aún no tiene días de referencia.
+  publicado. Prueba de privacidad: 0 problemas. El troncal del 17 viene bajo (ver «Histórico»).
+  La corrida diaria vuelve a bajar los últimos 7 días (antes 3) y reprocesa los archivos que cambien. El aviso de rango aún no tiene días de referencia.
 
 ## Fase 1 (empezada el 19-dic-2026)
 
@@ -42,16 +41,44 @@
   de 15 min, supresión de celdas con menos de 10, parquet + manifiesto con SHA-256 del crudo.
 - **Diario:** `.github/workflows/validaciones_diarias.yml` (14:17 UTC). Empieza a correr cuando el
   autor publique el repositorio y active Actions.
-- **Histórico:** en Kaggle por semestres (`docs/historico_kaggle.md`, `scripts/kaggle_lotes.py`). Listo:
-  mar-2023. 2020 y 2021 terminaron el 19-dic-2026 con huecos: 364 archivos por repetir (429, y un formato de
-  2020 que el lector no entendía: D-028, ya corregido). Corriendo: 2026a y 2026b. En cola: la reparación y
-  2022 a 2025, de 2 en 2 porque el servidor responde 429. Se publicará como dataset de Kaggle, fuera de git
-  (D-024).
+- **Histórico:** en Kaggle por semestres (`docs/historico_kaggle.md`, `scripts/kaggle_lotes.py`), fuera de git
+  (D-024). Resultado: sección siguiente.
 - Los totales del manifiesto que permitirían acotar celdas suprimidas quedan ocultos (D-024).
-- El archivo del 17-dic-2026 parece publicado a medias (la mitad de validaciones en cada hora frente al
-  16). El flujo diario lo reprocesa solo si TRANSMILENIO lo reemplaza.
 - Con validaciones ya se pueden retomar la fase 2-A (demanda) y la 2-D (destino inferido), que estaban
   en pausa (D-017).
+
+## Histórico 2020–2026: completo y revisado (21-dic-2026)
+
+Los 14 semestres y la reparación terminaron. Unido con `scripts/armar_historico.py` en
+`data/procesado/historico/` (fuera de git); **falta publicarlo**.
+
+| | Fecha × componente |
+|---|---:|
+| Esperados (1-ene-2020 a 18-dic-2026) | 8.655 |
+| Con parquet | 8.495 (0 problemas de privacidad, SHA-256 comprobado) |
+| Sin archivo en la fuente | 152 (ninguno está en los índices oficiales) |
+| Archivo con solo la cabecera | 8 |
+
+`calidad_dias.csv` trae una fila por fecha y componente con su estado:
+
+| Estado | Filas | Qué es |
+|---|---:|---|
+| `ok` | 8.197 | |
+| `atipico` | 266 | fuera de 0,7–1,5 veces lo normal: festivos, cuarentenas, paros; no prueba que falten datos |
+| `sin_archivo` | 152 | TRANSMILENIO no lo publicó |
+| `parcial` | 21 | faltan operadores completos en el archivo original |
+| `sin_dato_util` | 11 | cable, oct-2025 y 3 y 4-jul-2026: 1 o 2 validaciones sueltas |
+| `archivo_vacio` | 8 | |
+
+- **Los días parciales no son un error de proceso** (evidencia en `docs/validaciones_datos.md` §8).
+- **17-dic-2026:** sumando las filas que llegaron en archivos posteriores, zonal y dual quedan en 92 y 93 % de lo
+  normal. Troncal (63 %) y cable (71 %) siguen bajos: archivo incompleto o caída real [SIN CONFIRMAR]. El
+  21-dic la fuente tenía el mismo archivo.
+- **13-jul-2026:** demanda de festivo en los cuatro componentes. Apoya el horario de domingo que pone el GTFS
+  (`config/reglas/calendario.yaml`, discrepancias); la causa sigue sin confirmar.
+- **Límite:** un operador pequeño ausente (menos de ~5 % del zonal) puede no verse, porque el parquet no guarda el
+  operador. En 2020 y 2021 la pandemia y los paros tapan esa señal.
+- `leaveby-hist-2018-2019` no sirve (0 parquet): no entra al dataset.
 
 ## Grabador del GTFS Realtime
 
@@ -78,7 +105,7 @@
 
 ## Siguiente
 
-1. Lanzar la reparación de 2020a a 2021b (`scripts/kaggle_lotes.py --reparar … --lanzar`).
-2. Terminar los lotes 2022 a 2026, revisarlos con `--reparar` y publicar el dataset.
+1. Publicar el dataset del histórico en Kaggle (`docs/historico_kaggle.md`).
+2. Usar el histórico en el perfil de demanda, sin los días `parcial`, `sin_dato_util` ni `archivo_vacio`.
 3. Reintentar la máquina A1 en Oracle; al tenerla, etapa 3.
 4. Terminar la fase 1: perfiles de demanda, margen, página y `python -m salgo`.

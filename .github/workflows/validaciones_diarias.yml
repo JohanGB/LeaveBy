@@ -2,7 +2,7 @@
 # con menos de 10 validaciones, borra el crudo y publica solo los agregados en data/publicado/.
 #
 # TRANSMILENIO publica cada día al día siguiente (hora sin confirmar), así que cada corrida revisa una
-# ventana de 3 días hasta ayer: un día publicado tarde se recoge al siguiente, y un día ya procesado se
+# ventana de 7 días hasta ayer: un día publicado tarde se recoge al siguiente, y un día ya procesado se
 # reprocesa solo si el SHA-256 del archivo cambió (--revisar).
 name: Validaciones diarias
 
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       fecha:
-        description: "Reprocesar un solo día (AAAA-MM-DD). Vacío = ventana de 3 días hasta ayer."
+        description: "Reprocesar un solo día (AAAA-MM-DD). Vacío = ventana de 7 días hasta ayer."
         required: false
         default: ""
       forzar:

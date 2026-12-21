@@ -87,6 +87,18 @@ python scripts/kaggle_lotes.py --reparar 2020a 2020b 2021a 2021b --lanzar   # re
 Los días repetidos **reemplazan** a los del lote original al armar el dataset: 19 de ellos ya tenían parquet,
 pero con filas perdidas (D-028). De los 1.848 parquet, 1.829 quedan como buenos.
 
+## Unir los lotes y calificar cada día
+
+Con cada zip en su carpeta (`2022a/historico_validaciones.zip`, …):
+
+```powershell
+python scripts/armar_historico.py CARPETA_DE_ZIPS
+```
+
+Deja en `data/procesado/historico/` los parquet, sus manifiestos y `calidad_dias.csv`. Lo reparado reemplaza a lo
+original y se comprueban el SHA-256 y la privacidad. Los días revisados a mano están en
+`config/reglas/calidad_historico.yaml`. Al bajar los zip, Kaggle responde 429 si se piden varios a la vez: de a uno.
+
 ## Publicar las salidas (fuera de git, D-024)
 
 Cada día de los cuatro componentes ocupa ~0,65 MB en parquet (medido con dic-2026: troncal

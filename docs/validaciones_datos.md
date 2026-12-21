@@ -162,9 +162,24 @@ procesa y borra el crudo) para probar el flujo de punta a punta. Del manifiesto:
 
 Los cuatro componentes del 17-dic traen bastante menos que los del 16 (troncal 1,13 M frente a 1,86 M,
 la mitad en cada hora). **Parece que el 17 se publicó a medias** [SIN CONFIRMAR]: el flujo diario
-vuelve a bajar los últimos 3 días y reprocesa si el archivo cambia (`--revisar`), y avisa cuando el
+vuelve a bajar los últimos 7 días y reprocesa si el archivo cambia (`--revisar`), y avisa cuando el
 total se sale de 0,7–1,3 veces el mismo día de las semanas anteriores.
 
 Los `.csv` de 2020 sí traen otro formato de fecha (§3.1). El código prueba UTF-8 y si no, Windows-1252, y varios formatos
 de fecha. Si falta una columna obligatoria (`Estacion_Parada`, `Fecha_Transaccion`, `Tipo_Tarifa`,
 `Nombre_Perfil`), falla en voz alta.
+
+## 8. Días con operadores ausentes (revisado el 21-dic-2026)
+
+**Pregunta:** ¿los días muy bajos son un error de `salgo.validaciones` o vienen así? **Vienen así.** Se volvieron a leer
+66 archivos originales en memoria, sin guardar el crudo y sin cargar columnas personales:
+
+- En los 58 que tienen manifiesto, el SHA-256 es el mismo que procesó Kaggle, y el número de filas coincide donde
+  el manifiesto lo publica. No hubo descargas cortadas ni filas mal formadas. Los otros 8 solo traen la cabecera.
+- En 13 días de zonal y 8 de dual faltan **operadores completos**, y los demás operadores están en su nivel normal.
+  Ejemplo, zonal del 29-abr-2023: 16 de 20 operadores en cero y los otros 4 entre 97 y 102 % del sábado anterior.
+- Esas filas no aparecen en los archivos de otros días. Por qué faltan no se sabe [SIN CONFIRMAR].
+- La lista, con los códigos de operador, está en `config/reglas/calidad_historico.yaml`.
+
+**El total de un día se suma sobre todos los archivos.** El 17-dic-2026, el 20 % del zonal y el 35 % del dual llegaron en
+archivos posteriores; mirando solo el archivo del día parecían incompletos.

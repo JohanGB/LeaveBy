@@ -1,0 +1,133 @@
+# Días del histórico revisados a mano contra el archivo original (docs/validaciones_datos.md §8).
+#
+# estado: parcial       faltan operadores completos en el archivo que publicó TRANSMILENIO
+#         archivo_vacio el archivo existe y solo trae la cabecera
+#         sin_dato_util el archivo trae 1 o 2 validaciones sueltas: no es demanda cero
+#         atipico       cae mucho, pero no hay prueba de que falten datos
+# Los días sin archivo y los demás atípicos los calcula scripts/armar_historico.py.
+verificado_el: "2026-12-21"
+dias:
+  - componente: zonal
+    estado: parcial
+    fechas: ["2022-07-11"]
+    motivo: "sin datos de 14 de 18 operadores: 007, 008, 011, 012, 014, 015, 016, 017, 018, 019, 020, 131, 132, 133"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2022-08-27"]
+    motivo: "sin datos de 1 de 19 operadores: 004; el 008 trae cerca de un tercio de lo normal"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2023-02-25"]
+    motivo: "sin datos de 12 de 20 operadores: 011, 012, 014, 015, 016, 018, 020, 130, 131, 132, 133, 134"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2023-04-13"]
+    motivo: "sin datos de 3 de 20 operadores: 011, 012, 020; el 133 trae cerca del 60 % de lo normal"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2023-04-18"]
+    motivo: "sin datos de 1 de 20 operadores: 001"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2023-04-27"]
+    motivo: "sin datos de 13 de 20 operadores: 012, 014, 015, 016, 017, 018, 019, 020, 130, 131, 132, 133, 134"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2023-04-29"]
+    motivo: "sin datos de 16 de 20 operadores: 007, 008, 011, 012, 014, 015, 016, 017, 018, 019, 020, 130, 131, 132, 133, 134"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2023-05-06"]
+    motivo: "sin datos de 8 de 20 operadores: 014, 019, 020, 130, 131, 132, 133, 134"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2023-08-12"]
+    motivo: "sin datos de 12 de 20 operadores: 001, 004, 005, 008, 011, 014, 015, 017, 018, 020, 131, 132"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2023-09-09"]
+    motivo: "sin datos de 11 de 20 operadores: 007, 011, 012, 014, 016, 017, 019, 020, 130, 132, 133"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2024-02-15"]
+    motivo: "sin datos de 1 de 20 operadores: 001"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2026-03-18"]
+    motivo: "sin datos de 1 de 19 operadores: 012"
+  - componente: zonal
+    estado: parcial
+    fechas: ["2026-04-13"]
+    motivo: "sin datos de 1 de 19 operadores: 001"
+  - componente: dual
+    estado: parcial
+    fechas: ["2022-07-11"]
+    motivo: "sin datos de 1 de 3 operadores: 011"
+  - componente: dual
+    estado: parcial
+    fechas: ["2023-02-25"]
+    motivo: "sin datos de 1 de 3 operadores: 011"
+  - componente: dual
+    estado: parcial
+    fechas: ["2023-04-13"]
+    motivo: "sin datos de 1 de 3 operadores: 011"
+  - componente: dual
+    estado: parcial
+    fechas: ["2023-04-18"]
+    motivo: "sin datos de 1 de 3 operadores: 001"
+  - componente: dual
+    estado: parcial
+    fechas: ["2023-04-29"]
+    motivo: "sin datos de 1 de 3 operadores: 011"
+  - componente: dual
+    estado: parcial
+    fechas: ["2023-09-09"]
+    motivo: "sin datos de 1 de 3 operadores: 011"
+  - componente: dual
+    estado: parcial
+    fechas: ["2024-02-15"]
+    motivo: "sin datos de 1 de 3 operadores: 001"
+  - componente: dual
+    estado: parcial
+    fechas: ["2026-04-13"]
+    motivo: "sin datos de 1 de 3 operadores: 001"
+  - componente: dual
+    estado: archivo_vacio
+    fechas: ["2021-06-06", "2021-06-07", "2023-08-12"]
+    motivo: "el archivo solo trae la cabecera"
+  - componente: cable
+    estado: archivo_vacio
+    fechas: ["2025-10-04", "2025-10-05", "2025-10-09", "2025-10-12", "2025-10-13"]
+    motivo: "el archivo solo trae la cabecera"
+  - componente: cable
+    estado: sin_dato_util
+    fechas: ["2025-10-06", "2025-10-07", "2025-10-08", "2025-10-10", "2025-10-11", "2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2026-07-03", "2026-07-04"]
+    motivo: "el archivo trae unas pocas validaciones sueltas; no es demanda cero"
+  - componente: troncal
+    estado: atipico
+    fechas: ["2026-12-17"]
+    motivo: "63 % de lo normal con zonal y dual casi normales: posible archivo incompleto, sin confirmar"
+  - componente: cable
+    estado: atipico
+    fechas: ["2026-12-17"]
+    motivo: "71 % de lo normal con zonal y dual casi normales: posible archivo incompleto, sin confirmar"
+  - componente: dual
+    estado: atipico
+    fechas: ["2020-01-21"]
+    motivo: "baja en los tres operadores, más desde el mediodía; el troncal de ese día no se publicó"
+  - componente: zonal
+    estado: atipico
+    fechas: ["2024-03-02"]
+    motivo: "casi sin validaciones de 06 a 12 h en todos los operadores; normal desde las 13 h"
+  - componente: dual
+    estado: atipico
+    fechas: ["2024-03-02"]
+    motivo: "casi sin validaciones de 06 a 12 h en todos los operadores; normal desde las 13 h"
+  - componente: dual
+    estado: atipico
+    fechas: ["2023-02-16"]
+    motivo: "baja de 04 a 08 h en dos operadores (001 y 011); normal desde las 09 h"
+  - componente: zonal
+    estado: atipico
+    fechas: ["2021-09-07"]
+    motivo: "baja de 04 a 06 h en casi todos los operadores; casi normal desde las 08 h"

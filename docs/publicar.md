@@ -78,8 +78,8 @@ git push -u origin main
 2. Si proteges la rama `main` (*Settings → Branches*), permite que `github-actions[bot]` haga push o el
    commit diario fallará.
 3. *Actions → Validaciones diarias → Run workflow* (deja la fecha vacía). La primera corrida baja los
-   últimos 3 días de los cuatro componentes (~600 MB; unos 4–5 minutos, estimado con los 73 s por día
-   medidos en el PC, sin medir aún en GitHub) y hace un commit con
+   últimos 7 días de los cuatro componentes (~1,4 GB; con 3 días tardó entre 1,5 y 4 minutos en GitHub, con 7
+   está por medir) y hace un commit con
    `data/publicado/validaciones/2026/12/`. Revisa el resumen del job: filas, celdas suprimidas y SHA-256.
 4. Para reprocesar un día: *Run workflow* con `fecha = AAAA-MM-DD` y, si ya existe, `forzar = true`.
 5. Desde ahí corre solo todos los días a las 14:17 UTC (09:17 en Bogotá). GitHub apaga los flujos
