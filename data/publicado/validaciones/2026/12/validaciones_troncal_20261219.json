@@ -1,6 +1,6 @@
 {
   "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionTroncal/validacionTroncal20261219.zip",
-  "sha256_crudo": "d377542cb9aa42408344a3115c4d2d5fb783d7ce3baee79a6bd7bb48ef01fbb8",
+  "sha256_crudo": "d9c8e060503cc8ef74c6dffce1f9f3685baafb689eae3d84c0134b263f499557",
   "bytes_crudo": 94241819,
   "componente": "troncal",
   "fecha_archivo": "2026-12-19",
@@ -57,7 +57,7 @@
     "total": 9604
   },
   "umbral_supresion": 10,
-  "segundos_proceso": 2.0,
+  "segundos_proceso": 1.7,
   "validaciones_visibles": {
     "2026-12-16": 0,
     "2026-12-17": 0,
@@ -73,8 +73,8 @@
   "parquet": "validaciones_troncal_20261219.parquet",
   "sha256_parquet": "3183c476432837dd56a619933f9320e623e4344b8acfad330df67da991786c48",
   "bytes_parquet": 135421,
-  "version_codigo": "0.1.0+6b9bfbce10e7",
-  "procesado_utc": "2026-12-20T18:26:45Z",
+  "version_codigo": "0.1.0+c8cade76c183",
+  "procesado_utc": "2026-12-21T22:05:59Z",
   "licencia_fuente": "CC-BY 4.0",
   "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
 }

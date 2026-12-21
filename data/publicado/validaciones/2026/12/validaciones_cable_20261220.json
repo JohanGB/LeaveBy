@@ -1,0 +1,69 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionCable/validacionCable20261220.zip",
+  "sha256_crudo": "4a2e767529f7db5bcdf37e611bedb9e169aa18bbc4c0095ef7289e230d634bd9",
+  "bytes_crudo": 799693,
+  "componente": "cable",
+  "fecha_archivo": "2026-12-20",
+  "archivo_interno": "20261220.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Acceso_Estacion",
+    "Day_Group_Type",
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil",
+    "Acceso_Estacion"
+  ],
+  "filas_leidas": 15482,
+  "filas_validas": 15482,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2026-12-20": 15482
+  },
+  "total_validaciones": 15482,
+  "celdas": 1202,
+  "celdas_suprimidas": 397,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 241,
+    "tipo_tarifa": 147,
+    "total": 9
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 0.1,
+  "validaciones_visibles": {
+    "2026-12-20": 15419
+  },
+  "totales_ocultos": [],
+  "avisos": [],
+  "parquet": "validaciones_cable_20261220.parquet",
+  "sha256_parquet": "0495d46fa6b86a2876f192dfa7552120556011b044ca7eb809204aa4a5a8f82c",
+  "bytes_parquet": 6890,
+  "version_codigo": "0.1.0+c8cade76c183",
+  "procesado_utc": "2026-12-21T22:06:42Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}

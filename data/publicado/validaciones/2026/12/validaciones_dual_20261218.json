@@ -1,0 +1,75 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionDual/validacionDual20261218.zip",
+  "sha256_crudo": "1d27702476c10ed67107a7d80030ee03d2fc62520743c390b3eec65881391c05",
+  "bytes_crudo": 4889511,
+  "componente": "dual",
+  "fecha_archivo": "2026-12-18",
+  "archivo_interno": "20261218.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil"
+  ],
+  "filas_leidas": null,
+  "filas_validas": null,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2026-12-16": 282,
+    "2026-12-17": 21627,
+    "2026-12-18": 63578,
+    "2026-12-19": null
+  },
+  "total_validaciones": null,
+  "celdas": 13861,
+  "celdas_suprimidas": 9207,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 2319,
+    "tipo_tarifa": 1208,
+    "total": 5680
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 0.3,
+  "validaciones_visibles": {
+    "2026-12-16": 68,
+    "2026-12-17": 14966,
+    "2026-12-18": 50760,
+    "2026-12-19": 0
+  },
+  "totales_ocultos": [
+    "filas_por_fecha oculto para 2026-12-19: con las celdas publicadas permitiría acotar celdas suprimidas",
+    "totales del archivo ocultos por la misma razón"
+  ],
+  "avisos": [],
+  "parquet": "validaciones_dual_20261218.parquet",
+  "sha256_parquet": "8a2c25316a02685b4806cfd327885e2666c6143bfdf1dc7ee4f5be9e4ca153de",
+  "bytes_parquet": 26066,
+  "version_codigo": "0.1.0+c8cade76c183",
+  "procesado_utc": "2026-12-21T22:05:52Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}

@@ -1,0 +1,73 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionDual/validacionDual20261220.zip",
+  "sha256_crudo": "f6ada0d03164546051a5a57123663e0485dfc5f84e496f958b336a675cac66ac",
+  "bytes_crudo": 1308458,
+  "componente": "dual",
+  "fecha_archivo": "2026-12-20",
+  "archivo_interno": "20261220.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil"
+  ],
+  "filas_leidas": null,
+  "filas_validas": null,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2026-12-18": null,
+    "2026-12-19": 59,
+    "2026-12-20": 23680
+  },
+  "total_validaciones": null,
+  "celdas": 5003,
+  "celdas_suprimidas": 3750,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 663,
+    "tipo_tarifa": 330,
+    "total": 2757
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 0.1,
+  "validaciones_visibles": {
+    "2026-12-18": 0,
+    "2026-12-19": 40,
+    "2026-12-20": 15100
+  },
+  "totales_ocultos": [
+    "filas_por_fecha oculto para 2026-12-18: con las celdas publicadas permitiría acotar celdas suprimidas",
+    "totales del archivo ocultos por la misma razón"
+  ],
+  "avisos": [],
+  "parquet": "validaciones_dual_20261220.parquet",
+  "sha256_parquet": "2b154971e9bc3828490cdfc88d131906280eacce204a75938b229f9e98ce2413",
+  "bytes_parquet": 13870,
+  "version_codigo": "0.1.0+c8cade76c183",
+  "procesado_utc": "2026-12-21T22:06:41Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}
