@@ -236,6 +236,18 @@ respondió 429. Es más lento, pero no deja huecos ni abusa de un servicio públ
 
 Estado: vigente.
 
+**D-029 · Días con problemas en el histórico: se descartan los vacíos y los que no traen dato útil; los parciales se usan.**
+- En un día `parcial` faltan operadores completos, pero los que están vienen en su nivel normal: sirven para sus
+  paradas. No sirven para el total del componente ni para una parada que atienda un operador ausente (los códigos
+  están en `config/reglas/calidad_historico.yaml`). En troncal no hay días parciales.
+- El perfil de demanda usa los últimos 182 días: alcanza para el p90 y no mezcla años con otra demanda.
+
+Estado: vigente.
+
+**D-030 · Nada del proyecto corre en segundo plano en el PC del autor (21-dic-2026).** Lo programado vive en GitHub
+Actions. Sin máquina en la nube no se graba el GTFS Realtime y esos días no se recuperan: las validaciones cuentan
+entradas, no posiciones de buses. El margen queda con los 21 días ya grabados. Estado: vigente.
+
 ## Pendientes del autor
 
 **P-1 · ~~Dónde corre el grabador~~** → D-016.

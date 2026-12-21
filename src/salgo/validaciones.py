@@ -53,6 +53,7 @@ import pyarrow.csv as pacsv
 from salgo import __version__
 
 UMBRAL = 10
+PAUSAS_REINTENTO_S = (60, 180, 300)  # antes de repetir lo que falló por red (429 del servidor)
 DIAS_ATRAS = 7  # ventana del flujo diario: un archivo reemplazado hasta una semana después se recoge
 BASE_URL = "https://validaciones.datosabiertos.transmilenio.gov.co"
 COMPONENTES = {"troncal": "Troncal", "zonal": "Zonal", "dual": "Dual", "cable": "Cable"}
@@ -735,6 +736,32 @@ def diario(
     return resumen, errores
 
 
+def repetir_errores_de_red(
+    resumen: list[dict[str, Any]], salida: Path, trabajo: Path, forzar: bool = False, revisar: bool = False,
+) -> list[dict[str, Any]]:
+    """Repite con pausas lo que falló por red. Lo de `error_calidad` no: volvería a fallar igual."""
+    for pausa in PAUSAS_REINTENTO_S:
+        fallidos = [i for i, r in enumerate(resumen) if r["estado"] == "error"]
+        if not fallidos:
+            break
+        print(f"{len(fallidos)} archivos con error de red: se repiten en {pausa} s", flush=True)
+        time.sleep(pausa)
+        for i in fallidos:
+            r = resumen[i]
+            resumen[i] = diario([date.fromisoformat(r["fecha"])], [r["componente"]], salida, trabajo, forzar, revisar)[0][0]
+    return resumen
+
+
+def hay_que_fallar(resumen: list[dict[str, Any]], fechas: list[date]) -> bool:
+    """¿La corrida debe terminar en error? Un error de red se tolera si mañana se vuelve a intentar.
+
+    Falla si es de calidad, si no se pudo bajar nada o si el día ya sale de la ventana (nadie lo repetiría).
+    """
+    red = [r for r in resumen if r["estado"] == "error"]
+    return (any(r["estado"] == "error_calidad" for r in resumen) or (bool(red) and len(red) == len(resumen))
+            or any(r["fecha"] == min(fechas).isoformat() for r in red))
+
+
 def _cifra(x: Any) -> str:
     return "oculto" if x is None else str(x)
 
@@ -837,14 +864,18 @@ def main(argv: list[str] | None = None) -> int:
         ayer = (datetime.now(timezone.utc) + OFFSET_BOGOTA).date() - timedelta(days=1)
         fechas = [ayer - timedelta(days=i) for i in range(max(1, args.dias_atras))][::-1]
     trabajo = args.trabajo or Path(tempfile.mkdtemp(prefix="salgo_validaciones_"))
-    resumen, errores = diario(fechas, componentes, args.salida, trabajo, args.forzar, args.revisar)
+    resumen, _ = diario(fechas, componentes, args.salida, trabajo, args.forzar, args.revisar)
+    resumen = repetir_errores_de_red(resumen, args.salida, trabajo, args.forzar, args.revisar)
+    for r in resumen:
+        if r["estado"] == "error":
+            print(f"::warning::{r['fecha']} {r['componente']}: no se pudo bajar; {r.get('detalle', '')}")
     n, problemas = verificar_publicado(args.salida)
     texto = resumen_markdown(resumen, n, problemas)
     print(texto)
     if args.resumen:
         with open(args.resumen, "a", encoding="utf-8") as f:
             f.write(texto)
-    return 1 if (errores or problemas) else 0
+    return 1 if (problemas or hay_que_fallar(resumen, fechas)) else 0
 
 
 if __name__ == "__main__":

@@ -122,6 +122,29 @@ def test_lo_publicado_se_lee_y_cuadra_con_su_manifiesto():
     assert t.filter(pl.col("estacion") == "4000").height > 0
 
 
+def test_la_demanda_une_el_historico_y_descarta_solo_los_dias_sin_dato(tmp_path):
+    def dia(raiz, f, n):
+        r = raiz / f"{f:%Y}" / f"{f:%m}"
+        r.mkdir(parents=True, exist_ok=True)
+        base = f"validaciones_troncal_{f:%Y%m%d}"
+        pl.DataFrame({"fecha": [f], "codigo_parada": ["04000"], "franja": ["06:00"], "desglose": ["total"],
+                      "validaciones": [n]}).write_parquet(r / f"{base}.parquet")
+        (r / f"{base}.json").write_text(json.dumps({"fecha_archivo": f.isoformat(), "parquet": f"{base}.parquet",
+            "sha256_crudo": "", "sha256_parquet": "", "avisos": []}), encoding="utf-8")
+
+    pub, his = tmp_path / "pub", tmp_path / "his"
+    for f, n in ((date(2020, 1, 2), 1), (date(2026, 12, 14), 20), (date(2026, 12, 15), 30), (date(2026, 12, 16), 40)):
+        dia(his, f, n)
+    dia(pub, date(2026, 12, 16), 99)
+    (his / "calidad_dias.csv").write_text(
+        "fecha,componente,estado\n2026-12-14,troncal,parcial\n2026-12-15,troncal,sin_dato_util\n2026-12-15,dual,ok\n",
+        encoding="utf-8")
+    t, fuentes = demanda.leer(pub, his)
+    assert dict(t.sort("fecha").select("fecha", "entradas").iter_rows()) == {date(2026, 12, 14): 20, date(2026, 12, 16): 99}
+    assert len(fuentes) == 2
+    assert demanda.leer(pub, tmp_path / "no_hay")[0]["entradas"].to_list() == [99]
+
+
 def test_la_pagina_no_deja_que_los_datos_cierren_el_script():
     html = pagina.generar({"x": "</script><b>"})
     crudo = re.search(r'id="d">(.*?)</script>', html, re.S).group(1)

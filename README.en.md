@@ -4,8 +4,9 @@
 answer the project aims for is probabilistic: "leave at 6:41; you arrive before 7:30 on 9 out of 10
 days like today".
 
-> **Status (18 Dec 2026): phase 0 closed; smart-card validations unblocked and processed daily.**
-> There is no router, model or web page yet. Not an official service. Spanish:
+> **Status (21 Dec 2026): first answer with a margin measured on real buses (phase 1); smart-card
+> validations processed daily and the 2020–2026 history published. No on-time probability yet.**
+> There is a router and a local page with 6 test trips; the models are missing. Not an official service. Spanish:
 > [README.md](README.md).
 
 ## What exists today

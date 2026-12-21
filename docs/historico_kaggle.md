@@ -99,6 +99,9 @@ Deja en `data/procesado/historico/` los parquet, sus manifiestos y `calidad_dias
 original y se comprueban el SHA-256 y la privacidad. Los días revisados a mano están en
 `config/reglas/calidad_historico.yaml`. Al bajar los zip, Kaggle responde 429 si se piden varios a la vez: de a uno.
 
+**No hace falta volver a correr los lotes ni bajar los zip:** esa carpeta es la copia de trabajo y es igual al
+dataset público. Si se pierde: `kaggle datasets download johanegarciabautista/leaveby-validaciones-historico --unzip`.
+
 ## Publicar las salidas (fuera de git, D-024)
 
 Cada día de los cuatro componentes ocupa ~0,65 MB en parquet (medido con dic-2026: troncal

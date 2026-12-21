@@ -2,7 +2,7 @@
 
 - **Fase 0 cerrada.** Entregable: `docs/fase0_datos.md`.
 - **Nombre público:** LeaveBy (D-015). Paquete: `salgo`.
-- **Pruebas:** 155 pasan (`python -m pytest -q`, 21-dic-2026).
+- **Pruebas:** 157 pasan (`python -m pytest -q`, 21-dic-2026).
 - **Licencia del código:** MIT (D-024).
 
 ## Publicación (19-dic-2026)
@@ -13,6 +13,8 @@
 - Primera corrida manual: procesó el 16 y el 17-dic-2026 (4 componentes); el 18 aún no estaba
   publicado. Prueba de privacidad: 0 problemas. El troncal del 17 viene bajo (ver «Histórico»).
   La corrida diaria vuelve a bajar los últimos 7 días (antes 3) y reprocesa los archivos que cambien. El aviso de rango aún no tiene días de referencia.
+- La corrida del 20-dic falló por un 429 del servidor en un solo archivo. Ahora lo repite con pausas (1, 3 y 5 min) y
+  solo falla si el error es de calidad, si no bajó nada o si el día ya sale de la ventana.
 
 ## Fase 1 (empezada el 19-dic-2026)
 
@@ -24,9 +26,9 @@
   - **Error del enrutador corregido** (perdía rutas con caminatas; `docs/enrutador.md`).
   - Margen empírico con 21 días grabados (`salgo.margen`, D-025), primera respuesta
     (`salgo.respuesta`), página (`salgo.pagina`) y comando único `python -m salgo`.
-  - Perfil de demanda (`salgo.demanda`, D-026): el código está; hay 2 de los 5 días hábiles mínimos.
+  - Perfil de demanda (`salgo.demanda`, D-026 y D-029): une lo diario con el histórico; 122 días hábiles por
+    estación en los últimos 182 días, con mediana y p90.
 - Falta:
-  - Días de demanda: llegan solos con el flujo diario o con el histórico de Kaggle.
   - Trasbordo troncal ↔ zonal en los pares y margen medido fuera de la troncal.
   - Escoger cualquier par en la página (D-018): hoy son los 6 trayectos de prueba, en dos horarios.
   - Sábados: 1 día grabado, no alcanza para el margen.
@@ -71,7 +73,9 @@ https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-histor
 | `sin_dato_util` | 11 | cable, oct-2025 y 3 y 4-jul-2026: 1 o 2 validaciones sueltas |
 | `archivo_vacio` | 8 | |
 
-- **Los días parciales no son un error de proceso** (evidencia en `docs/validaciones_datos.md` §8).
+- **Los 40 días `parcial`, `archivo_vacio` y `sin_dato_util` vienen así de la fuente**: se releyeron todos
+  (`scripts/auditar_crudo.py --reglas`; evidencia en `docs/validaciones_datos.md` §8). No se reportarán a
+  TRANSMILENIO, por decisión del autor (21-dic-2026).
 - **17-dic-2026:** sumando las filas que llegaron en archivos posteriores, zonal y dual quedan en 92 y 93 % de lo
   normal. Troncal (63 %) y cable (71 %) siguen bajos: archivo incompleto o caída real [SIN CONFIRMAR]. El
   21-dic la fuente tenía el mismo archivo.
@@ -83,9 +87,8 @@ https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-histor
 
 ## Grabador del GTFS Realtime
 
-- **Lanzador automático:** `.github/workflows/lanzar_oracle.yml`. Única corrida (manual, 19-dic-2026,
-  12:00): `sin_cupo`. El horario de cada 30 min no se había disparado ni una vez a las 13:58
-  [SIN CONFIRMAR por qué]; mientras tanto se lanza a mano con `gh workflow run lanzar_oracle.yml`.
+- **Lanzador automático:** `.github/workflows/lanzar_oracle.yml`, en GitHub. Está programado cada 30 min, pero
+  GitHub lo dispara cada varias horas. Último intento revisado (21-dic-2026): `sin_cupo`.
 - **Sigue sin máquina en la nube.** Oracle no ha tenido cupo de Ampere A1 en `sa-bogota-1`; la cuenta, el compartimento, el bucket y la política ya existen (D-021).
 - Lo hecho para la nube (24-nov-2026), listo para cuando haya máquina:
   - Etapa 1 (código): grabador para Linux 24/7, vigilante con avisos, respaldo a Object Storage,
@@ -101,12 +104,11 @@ https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-histor
   decisión de ese mismo día de dejarla encendida. **Mientras no haya máquina no se graba nada**, y lo
   no grabado no se recupera: las 8 semanas que piden 2-B y 2-C se corren. Hay 21 días sellados entre el
   23-nov y el 18-dic, con huecos, más las partes del 19-dic sin sellar; todo en `data/rt/`, fuera de
-  git. Para volver a grabar: `Enable-ScheduledTask -TaskName salgo-grabador`.
+  git. **Decisión del autor (21-dic-2026): ningún proceso del proyecto corre en segundo plano en su PC** (D-030).
 - `data/manifest_rt.json` entra a git desde el 18-dic-2026 (D-005, D-024).
 
 ## Siguiente
 
-1. Reportar a TRANSMILENIO los 21 días `parcial`; si los corrige, reprocesarlos y publicar una versión nueva.
-2. Usar el histórico en el perfil de demanda, sin los días `parcial`, `sin_dato_util` ni `archivo_vacio`.
-3. Reintentar la máquina A1 en Oracle; al tenerla, etapa 3.
-4. Terminar la fase 1: perfiles de demanda, margen, página y `python -m salgo`.
+1. Terminar la fase 1: escoger cualquier par en la página y margen fuera de la troncal.
+2. Demanda zonal y dual con el histórico, descontando los operadores ausentes de los días `parcial`.
+3. Si Oracle da la máquina A1 (lo intenta GitHub, no el PC), etapa 3.

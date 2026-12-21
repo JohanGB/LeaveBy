@@ -172,9 +172,10 @@ de fecha. Si falta una columna obligatoria (`Estacion_Parada`, `Fecha_Transaccio
 ## 8. Días con operadores ausentes (revisado el 21-dic-2026)
 
 **Pregunta:** ¿los días muy bajos son un error de `salgo.validaciones` o vienen así? **Vienen así.** Se volvieron a leer
-66 archivos originales en memoria, sin guardar el crudo y sin cargar columnas personales:
+75 archivos originales en memoria (los 40 días marcados y otros de comparación), sin guardar el crudo y sin cargar
+columnas personales. Se repite con `python scripts/auditar_crudo.py --reglas`:
 
-- En los 58 que tienen manifiesto, el SHA-256 es el mismo que procesó Kaggle, y el número de filas coincide donde
+- En los 67 que tienen manifiesto, el SHA-256 es el mismo que procesó Kaggle, y el número de filas coincide donde
   el manifiesto lo publica. No hubo descargas cortadas ni filas mal formadas. Los otros 8 solo traen la cabecera.
 - En 13 días de zonal y 8 de dual faltan **operadores completos**, y los demás operadores están en su nivel normal.
   Ejemplo, zonal del 29-abr-2023: 16 de 20 operadores en cero y los otros 4 entre 97 y 102 % del sábado anterior.

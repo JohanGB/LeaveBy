@@ -489,3 +489,26 @@ def test_ventana_diaria_por_defecto_es_de_siete_dias_hasta_ayer(tmp_path, monkey
     assert v.main(["diario", "--revisar", "--salida", str(tmp_path / "pub"), "--trabajo", str(tmp_path / "t")]) == 0
     ayer = (datetime.now(timezone.utc) + v.OFFSET_BOGOTA).date() - timedelta(days=1)
     assert pedidas == [ayer - timedelta(days=i) for i in range(6, -1, -1)]
+
+
+def test_un_429_se_repite_y_solo_falla_si_el_dia_se_va_a_perder(tmp_path, monkeypatch):
+    pausas, intentos = [], []
+    monkeypatch.setattr(v.time, "sleep", pausas.append)
+
+    def falso(fechas, componentes, *a):
+        intentos.append(componentes[0])
+        estado = "error" if len(intentos) < 2 else "procesado"
+        return [{"fecha": fechas[0].isoformat(), "componente": componentes[0], "estado": estado}], 0
+
+    monkeypatch.setattr(v, "diario", falso)
+    dias = [FECHA - timedelta(days=1), FECHA]
+    base = [{"fecha": dias[0].isoformat(), "componente": "dual", "estado": "sin_cambios"},
+            {"fecha": FECHA.isoformat(), "componente": "dual", "estado": "error"},
+            {"fecha": FECHA.isoformat(), "componente": "zonal", "estado": "error_calidad"}]
+    r = v.repetir_errores_de_red([dict(x) for x in base], tmp_path, tmp_path)
+    assert [x["estado"] for x in r] == ["sin_cambios", "procesado", "error_calidad"]
+    assert intentos == ["dual", "dual"] and pausas == list(v.PAUSAS_REINTENTO_S[:2])
+    assert not v.hay_que_fallar(base[:2], dias)  # mañana sigue en la ventana
+    assert v.hay_que_fallar(base, dias)  # calidad: siempre
+    assert v.hay_que_fallar(base[1:2], [FECHA])  # no se bajó nada
+    assert v.hay_que_fallar([{**base[1], "fecha": dias[0].isoformat()}, base[0]], dias)  # último intento

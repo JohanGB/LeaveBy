@@ -4,14 +4,19 @@ Sale de los agregados publicados (data/publicado/validaciones), que ya vienen si
 celdas de menos de 10 suprimidas. Son validaciones, no personas (evasión medida: 15,32 % en 2023), y no
 incluyen las celdas suprimidas: en troncal, 1–2 % de las validaciones.
 
+Une lo publicado cada día con el histórico (scripts/armar_historico.py), si está. Usa los últimos
+DIAS_RECIENTES: años atrás la demanda era otra. Los días vacíos o sin dato útil no entran; los parciales sí,
+porque lo que traen es válido (D-029).
+
 La mediana pide MIN_DIAS_MEDIANA días del mismo tipo y el percentil 90, MIN_DIAS_P90. Con menos no se
 calcula nada: se dice cuántos días faltan.
 """
 
 from __future__ import annotations
 
+import csv
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -21,15 +26,34 @@ from salgo.comun import RAIZ
 from salgo.margen import grupo_dia
 
 PUBLICADO = RAIZ / "data" / "publicado" / "validaciones"
+HISTORICO = RAIZ / "data" / "procesado" / "historico"
+DIAS_RECIENTES = 182
+SIN_USO = {"archivo_vacio", "sin_dato_util"}
 MIN_DIAS_MEDIANA = 5
 MIN_DIAS_P90 = 20
 
 
-def leer(carpeta: Path = PUBLICADO) -> tuple[pl.DataFrame, list[dict[str, Any]]]:
+def _estados(historico: Path) -> dict[str, str]:
+    """{fecha: estado} del troncal en calidad_dias.csv. Vacío si no hay histórico."""
+    ruta = historico / "calidad_dias.csv"
+    if not ruta.is_file():
+        return {}
+    with open(ruta, encoding="utf-8", newline="") as f:
+        return {x["fecha"]: x["estado"] for x in csv.DictReader(f) if x["componente"] == "troncal"}
+
+
+def leer(carpeta: Path = PUBLICADO, historico: Path = HISTORICO) -> tuple[pl.DataFrame, list[dict[str, Any]]]:
     """(validaciones por día, estación y franja; archivos usados). Solo días con archivo propio: los
-    archivos traen filas sueltas de días vecinos, que completan esos días pero no los reemplazan."""
+    archivos traen filas sueltas de días vecinos, que completan esos días pero no los reemplazan.
+    Si un día está en las dos carpetas vale el publicado: el flujo diario recoge los reemplazos."""
     tablas, fuentes = [], []
-    for man in sorted(carpeta.rglob("validaciones_troncal_*.json")):
+    estados = _estados(historico)
+    elegidos = {m.stem[-8:]: m for c in (historico, carpeta) for m in c.rglob("validaciones_troncal_*.json")}
+    if elegidos:
+        desde = date.fromisoformat(max(elegidos)) - timedelta(days=DIAS_RECIENTES - 1)
+        elegidos = {f: m for f, m in elegidos.items() if (d := date.fromisoformat(f)) >= desde
+                    and estados.get(d.isoformat()) not in SIN_USO}
+    for _, man in sorted(elegidos.items()):
         m = json.loads(man.read_text(encoding="utf-8"))
         tablas.append(pl.read_parquet(man.parent / m["parquet"]).filter(pl.col("desglose") == "total")
                       .select("fecha", "codigo_parada", "franja", "validaciones"))

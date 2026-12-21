@@ -3,10 +3,10 @@
 **"Si tengo que llegar a X a tal hora, ¿a qué hora salgo y por dónde me voy?"** La respuesta que busca
 el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 de cada 10 días como hoy".
 
-> **Estado (19-dic-2026): primera respuesta con margen medido en buses reales (fase 1); validaciones
-> TuLlave con proceso diario. Todavía no da una probabilidad de llegar a tiempo.**
-> El grabador del GTFS Realtime sigue en el PC como puente (la máquina de Oracle no se ha podido
-> crear). Todavía no hay enrutador, modelos ni página. No es un servicio oficial ni reemplaza a
+> **Estado (21-dic-2026): primera respuesta con margen medido en buses reales (fase 1); validaciones
+> TuLlave con proceso diario e histórico 2020–2026 publicado. Todavía no da una probabilidad de llegar a tiempo.**
+> Hay enrutador y una página local con 6 trayectos de prueba; faltan los modelos. El grabador del GTFS Realtime
+> está detenido hasta tener máquina en la nube. No es un servicio oficial ni reemplaza a
 > TransMiApp ni los avisos de TRANSMILENIO S.A. English: [README.en.md](README.en.md).
 
 ## Qué hay hoy
