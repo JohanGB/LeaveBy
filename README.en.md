@@ -28,7 +28,8 @@ days like today".
   TRANSMILENIO confirmed (letter 2026-EE-44599) they are published at
   validaciones.datosabiertos.transmilenio.gov.co (CC-BY 4.0). Only aggregated counts are published
   here, with every cell under 10 validations suppressed; card numbers, device and vehicle ids,
-  balances and clearing dates are never loaded or published. Details in the Spanish README.
+  balances and clearing dates are never loaded or published. The 2020–2026 history is a
+  [Kaggle dataset](https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-historico). Details in the Spanish README.
 - **BRT exits:** available from May 2020 to Nov 2024; the parsed data matches the file's own totals
   in 100% of rows.
 - **Static GTFS:** 169 archived versions since 2020. Only 27% of `trip_id`s survive between two

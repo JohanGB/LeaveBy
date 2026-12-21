@@ -19,7 +19,7 @@ el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 d
 | GTFS a parquet por versión | `python -m salgo.gtfs data/raw/gtfs/gtfs_actual.zip` | La versión es el SHA-256 del zip |
 | Perfil de viabilidad | `python -m salgo.fase0` | Cifras de [`docs/fase0_datos.md`](docs/fase0_datos.md) |
 | Validaciones diarias a agregados | `python -m salgo.validaciones diario` | Corre en GitHub Actions ([flujo](.github/workflows/validaciones_diarias.yml)); privacidad: `python -m salgo.validaciones verificar` |
-| Histórico de validaciones | [`cuadernos/historico_validaciones.ipynb`](cuadernos/historico_validaciones.ipynb) | En Kaggle, por meses ([guía](docs/historico_kaggle.md)) |
+| Histórico de validaciones | [`cuadernos/historico_validaciones.ipynb`](cuadernos/historico_validaciones.ipynb) | [Dataset en Kaggle](https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-historico), 2020–2026 ([guía](docs/historico_kaggle.md)) |
 | Pruebas (sin internet) | `python -m pytest -q` | El número de pruebas está en [`docs/estado.md`](docs/estado.md) |
 
 ## Hallazgos de la fase 0
@@ -58,8 +58,9 @@ el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 d
   El archivo crudo se borra en el mismo trabajo que lo procesa y no se guarda en ningún lado.
 - Los manifiestos tampoco publican un total que, restándole las celdas publicadas, permita acotar
   celdas suprimidas (D-024): esos totales quedan en `null`.
-- El histórico (2020 a hoy) se publica aparte como dataset de Kaggle, no en este repositorio (enlace
-  cuando exista).
+- El histórico (1-ene-2020 a 18-dic-2026) se publica aparte, no en este repositorio:
+  [dataset en Kaggle](https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-historico).
+  Trae `calidad_dias.csv`, que marca los días sin datos o incompletos en la fuente.
 - Una prueba (`tests/test_validaciones.py`) recorre todo lo publicado y falla si aparece una columna
   prohibida o una celda no suprimida con menos de 10. El flujo diario no publica si esa prueba falla.
 

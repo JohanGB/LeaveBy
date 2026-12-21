@@ -50,7 +50,8 @@
 ## Histórico 2020–2026: completo y revisado (21-dic-2026)
 
 Los 14 semestres y la reparación terminaron. Unido con `scripts/armar_historico.py` en
-`data/procesado/historico/` (fuera de git); **falta publicarlo**.
+`data/procesado/historico/` (fuera de git) y **publicado el 21-dic-2026** (CC BY 4.0):
+https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-historico
 
 | | Fecha × componente |
 |---|---:|
@@ -105,7 +106,7 @@ Los 14 semestres y la reparación terminaron. Unido con `scripts/armar_historico
 
 ## Siguiente
 
-1. Publicar el dataset del histórico en Kaggle (`docs/historico_kaggle.md`).
+1. Reportar a TRANSMILENIO los 21 días `parcial`; si los corrige, reprocesarlos y publicar una versión nueva.
 2. Usar el histórico en el perfil de demanda, sin los días `parcial`, `sin_dato_util` ni `archivo_vacio`.
 3. Reintentar la máquina A1 en Oracle; al tenerla, etapa 3.
 4. Terminar la fase 1: perfiles de demanda, margen, página y `python -m salgo`.
