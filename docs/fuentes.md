@@ -41,7 +41,7 @@ portal ArcGIS ni Kaggle. Hay archivos de terceros:
 
 | Archivo | Qué trae | Sirve |
 |---|---|---|
-| [Fozzy3/parallel-computing-final](https://github.com/Fozzy3/parallel-computing-final) | Todas las posiciones, del 11 al 24-nov-2026, unos 3,7 GB. Sin licencia declarada; los datos son de TRANSMILENIO | **Sí, sin usar todavía.** Suma 11 días que no grabamos (12 al 22-nov), dos de ellos sábados. El 20-nov le falta el pico de la mañana |
+| [Fozzy3/parallel-computing-final](https://github.com/Fozzy3/parallel-computing-final) | Todas las posiciones, del 11 al 24-nov-2026, unos 3,7 GB. Sin licencia declarada; los datos son de TRANSMILENIO | **Sí, pero no se usa** (decisión del autor, 21-dic-2026). Suma 11 días que no grabamos (12 al 22-nov), dos de ellos sábados. El 20-nov le falta el pico de la mañana |
 | [Aplicaciones-DATA/Proyecto-2-TransMilenio](https://github.com/Aplicaciones-DATA/Proyecto-2-TransMilenio) | Capturas de un piloto, en Google Drive | No: pide permiso de acceso |
 | [bsalarconm/tm-gtfsrt](https://github.com/bsalarconm/tm-gtfsrt) | Código de un recolector que guarda en un Drive personal | No: no enlaza los datos |
 | [s4mesag/tm-horarios](https://github.com/s4mesag/tm-horarios) | Pasos por tramo en ventanas de lunes a viernes, desde el 28-nov-2026 | No: no trae viaje ni parada |
