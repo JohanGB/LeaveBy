@@ -111,4 +111,5 @@ https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-histor
 
 1. Terminar la fase 1: escoger cualquier par en la página y margen fuera de la troncal.
 2. Demanda zonal y dual con el histórico, descontando los operadores ausentes de los días `parcial`.
-3. Si Oracle da la máquina A1 (lo intenta GitHub, no el PC), etapa 3.
+3. Sumar los 11 días de posiciones de un archivo público (`docs/fuentes.md`): los sábados pasarían de 1 a 3 días.
+4. Si Oracle da la máquina A1 (lo intenta GitHub, no el PC), etapa 3.

@@ -34,6 +34,21 @@ SHA-256), y la grabación del Realtime en `data/manifest_rt.json`.
 | Troncal Av. 68 prevista para 2027; metro con pasajeros hacia 2028; estaciones temporales en la Caracas | Fuentes del prompt (Publimetro 25-sep-2026; Infobae 10-mar-2026) | — | **Por verificar** (no afecta la fase 0). Av. 39 temporal sí aparece en el GTFS |
 | Festivos (Ley 51 de 1983) | Paquete `holidays` (clase CO): 16-nov-2026 trasladado y 2-nov-2026 | — | Coincide con `calendar_dates` del GTFS para los días mirados; regla YAML en la fase 1 |
 
+## Historial de posiciones de buses (buscado el 21-dic-2026)
+
+TRANSMILENIO publica las posiciones solo en vivo. No se encontró un historial oficial en Datos Abiertos Bogotá, el
+portal ArcGIS ni Kaggle. Hay archivos de terceros:
+
+| Archivo | Qué trae | Sirve |
+|---|---|---|
+| [Fozzy3/parallel-computing-final](https://github.com/Fozzy3/parallel-computing-final) | Todas las posiciones, del 11 al 24-nov-2026, unos 3,7 GB. Sin licencia declarada; los datos son de TRANSMILENIO | **Sí, sin usar todavía.** Suma 11 días que no grabamos (12 al 22-nov), dos de ellos sábados. El 20-nov le falta el pico de la mañana |
+| [Aplicaciones-DATA/Proyecto-2-TransMilenio](https://github.com/Aplicaciones-DATA/Proyecto-2-TransMilenio) | Capturas de un piloto, en Google Drive | No: pide permiso de acceso |
+| [bsalarconm/tm-gtfsrt](https://github.com/bsalarconm/tm-gtfsrt) | Código de un recolector que guarda en un Drive personal | No: no enlaza los datos |
+| [s4mesag/tm-horarios](https://github.com/s4mesag/tm-horarios) | Pasos por tramo en ventanas de lunes a viernes, desde el 28-nov-2026 | No: no trae viaje ni parada |
+
+**Contraste del primero con nuestra grabación** (23-nov-2026, 16:30 de Bogotá, dos capturas): de 12.735 buses, 12.670
+(99,5 %) tienen la misma lectura en lo nuestro, y en todas coinciden viaje, parada y posición.
+
 ## Antecedentes (se citan; no se copia código)
 
 - [transmilenio-mcp](https://github.com/PRestrepo2312/transmilenio-mcp)
