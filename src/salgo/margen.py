@@ -2,7 +2,7 @@
 
     python -m salgo.margen      # mide y escribe data/procesado/margen.json
 
-Dos medidas, solo para la troncal (agency_id 1), por tipo de día y franja del día:
+Dos medidas por servicio (troncal, dual, alimentador y zonal), tipo de día y franja del día:
 - **Recorrido:** tiempo real / tiempo del horario, en bloques de 20 a 45 min de horario de un mismo bus.
   La hora de paso por una parada es el punto medio entre la última posición que la trae como próxima
   parada y la siguiente posición (S-04); si entre las dos hay más de 150 s, no se usa.
@@ -16,6 +16,8 @@ El margen NO es una probabilidad calibrada de llegar a tiempo: eso es la fase 2-
 from __future__ import annotations
 
 import argparse
+import hashlib
+import inspect
 import math
 import sys
 import tempfile
@@ -31,6 +33,8 @@ from salgo.comun import DATOS, RAIZ, ahora_utc, escribir_json_atomico, sha256_de
 from salgo.enrutador import servicios_activos
 
 AGENCIA_TRONCAL = "1"
+# Servicios que se miden por separado: agency_id del GTFS -> nombre. Los demás no tienen margen.
+SERVICIOS = {AGENCIA_TRONCAL: "troncal", "6": "dual", "2": "alimentador", "3": "zonal"}
 HUECO_PASO_S = 150          # entre dos posiciones del mismo bus, para fechar un paso
 HUECO_GRABACION_S = 150     # entre dos lecturas, para dar por continua la grabación
 BLOQUE_S = 1800
@@ -62,26 +66,28 @@ def conectar(temporal: str) -> duckdb.DuckDBPyConnection:
 def _tabla(c: duckdb.DuckDBPyConnection, sql: str, parametros: list[Any] | None = None) -> pl.DataFrame:
     cur = c.execute(sql, parametros or [])
     nombres = [d[0] for d in cur.description or []]
-    tipos = {n: pl.String if n == "ruta_id" else pl.Float64 for n in nombres}
+    tipos = {n: pl.String if n in ("ruta_id", "servicio") else pl.Float64 for n in nombres}
     return pl.DataFrame(cur.fetchall(), schema=tipos, orient="row")
 
 
 def medir_dia(c: duckdb.DuckDBPyConnection, posiciones: Path, lecturas: Path, gtfs: Path, dia: date
               ) -> tuple[pl.DataFrame, pl.DataFrame]:
-    """(bloques, intervalos) de un día. Las horas van en segundos desde la medianoche de Bogotá."""
+    """(bloques, intervalos) de un día, con su servicio. Las horas van en segundos desde la medianoche de Bogotá."""
     def leer(n: str) -> pl.DataFrame | None:
         f = gtfs / f"{n}.parquet"
         return pl.read_parquet(f) if f.is_file() else None
 
     servicios = sorted(servicios_activos(dia, leer("calendar"), leer("calendar_dates")))
+    c.execute("create or replace temp table rutas (ruta_id varchar, servicio varchar)")
+    casos = " ".join(f"when '{a}' then '{s}'" for a, s in SERVICIOS.items())
+    c.execute(f"""insert into rutas select route_id, case agency_id::varchar {casos} end as servicio
+        from read_parquet(?) where servicio is not null""", [str(gtfs / "routes.parquet")])
     base = f"epoch(timestamptz '{dia.isoformat()} 00:00:00-05:00')"
     c.execute(f"""
         create or replace temp table obs as
         select distinct p.ruta_id, vehiculo_id, viaje_id, viaje_inicio, parada_id, secuencia,
                epoch(t_vehiculo) - {base} as t
-        from read_parquet(?) p join read_parquet(?) r on r.route_id = p.ruta_id
-        where r.agency_id = '{AGENCIA_TRONCAL}' and secuencia is not null""",
-              [str(posiciones), str(gtfs / "routes.parquet")])
+        from read_parquet(?) p semi join rutas using (ruta_id) where secuencia is not null""", [str(posiciones)])
     # Paso por una parada: cuando la próxima parada cambia.
     c.execute(f"""
         create or replace temp table pasos as
@@ -92,15 +98,16 @@ def medir_dia(c: duckdb.DuckDBPyConnection, posiciones: Path, lecturas: Path, gt
     # Horario: segundos desde el inicio del viaje, mediana de los viajes de la ruta que salen a esa hora.
     c.execute("""
         create or replace temp table horario as
-        with st as (
-            select t.route_id as ruta_id, s.trip_id, s.stop_id as parada_id, s.stop_sequence::int as secuencia,
-                   s.departure_time_s as dep, min(s.departure_time_s) over (partition by s.trip_id) as ini
-            from read_parquet(?) s join read_parquet(?) t using (trip_id) join read_parquet(?) r using (route_id)
-            where r.agency_id = ? and list_contains(?, t.service_id))
+        with viajes as (
+            select trip_id, route_id as ruta_id from read_parquet(?)
+            where list_contains(?, service_id) and route_id in (select ruta_id from rutas)),
+        st as (
+            select ruta_id, trip_id, stop_id as parada_id, stop_sequence::int as secuencia, departure_time_s as dep
+            from read_parquet(?) join viajes using (trip_id)),
+        inicios as (select trip_id, min(dep) as ini from st group by trip_id)
         select ruta_id, parada_id, secuencia, (ini // 3600)::int as hora, median(dep - ini) as rel
-        from st group by all""",
-              [str(gtfs / "stop_times.parquet"), str(gtfs / "trips.parquet"), str(gtfs / "routes.parquet"),
-               AGENCIA_TRONCAL, servicios])
+        from st join inicios using (trip_id) group by all""",
+              [str(gtfs / "trips.parquet"), servicios, str(gtfs / "stop_times.parquet")])
     bloques = _tabla(c, f"""
         with p as (
             select p.*, h.rel, h.rel - min(h.rel) over (partition by p.ruta_id, vehiculo_id, viaje_id) as r0
@@ -108,21 +115,41 @@ def medir_dia(c: duckdb.DuckDBPyConnection, posiciones: Path, lecturas: Path, gt
                  and h.secuencia = p.secuencia and h.hora = (split_part(viaje_inicio, ':', 1)::int * 3600
                      + split_part(viaje_inicio, ':', 2)::int * 60) // 3600),
         b as (select ruta_id, vehiculo_id, viaje_id, floor(r0 / {BLOQUE_S}) as k, min(rel) as rel,
-                     arg_min(paso, rel) as paso from p group by all),
+                     arg_min(paso, {{'r': rel, 's': secuencia}}) as paso from p group by all),
         f as (select ruta_id, paso as inicio, lead(paso) over w - paso as real, lead(rel) over w - rel as horario
               from b window w as (partition by ruta_id, vehiculo_id, viaje_id order by k))
-        select * from f where horario between {BLOQUE_MIN_S} and {BLOQUE_MAX_S} and real > 0""")
+        select servicio, f.* from f join rutas using (ruta_id) where horario between {BLOQUE_MIN_S} and {BLOQUE_MAX_S} and real > 0""")
     intervalos = _tabla(c, f"""
         with l as (select epoch(t_lectura) - {base} as t from read_parquet(?) where feed = 'posiciones' and estado = 'ok'),
         g as (select t as t1, lead(t) over (order by t) as t2 from l),
         huecos as (select t1, t2 from g where t2 - t1 > {HUECO_GRABACION_S}),
         i as (select ruta_id, parada_id, paso as inicio,
                      lead(paso) over (partition by ruta_id, parada_id order by paso) - paso as intervalo from pasos)
-        select ruta_id, inicio, intervalo from i
+        select servicio, ruta_id, inicio, intervalo from i join rutas using (ruta_id)
         where intervalo between 1 and {INTERVALO_MAX_S}
           and not exists (select 1 from huecos h where h.t1 < i.inicio + i.intervalo and h.t2 > i.inicio)""",
                            [str(lecturas)])
     return bloques, intervalos
+
+
+def medir_dia_guardado(c: duckdb.DuckDBPyConnection, posiciones: Path, lecturas: Path, gtfs: Path, dia: date,
+                       guardado: Path) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """`medir_dia`, guardado en disco: un día grabado no cambia. La clave incluye los datos, el GTFS y el propio
+    código de la medición; si algo de eso cambia, se vuelve a medir."""
+    clave = hashlib.sha256("|".join([
+        sha256_de(posiciones), sha256_de(lecturas), gtfs.name, inspect.getsource(medir_dia),
+        repr((SERVICIOS, HUECO_PASO_S, HUECO_GRABACION_S, BLOQUE_S, BLOQUE_MIN_S, BLOQUE_MAX_S, INTERVALO_MAX_S)),
+    ]).encode("utf-8")).hexdigest()[:16]
+    archivos = [guardado / f"{dia.isoformat()}_{clave}_{n}.parquet" for n in ("bloques", "intervalos")]
+    if all(f.is_file() for f in archivos):
+        return pl.read_parquet(archivos[0]), pl.read_parquet(archivos[1])
+    tablas = medir_dia(c, posiciones, lecturas, gtfs, dia)
+    guardado.mkdir(parents=True, exist_ok=True)
+    for f, t in zip(archivos, tablas):
+        temporal = f.with_suffix(".tmp")
+        t.write_parquet(temporal)
+        temporal.replace(f)
+    return tablas
 
 
 def espera_cuantil(intervalos: list[float], q: float) -> float:
@@ -154,13 +181,13 @@ def resumir(bloques: pl.DataFrame, intervalos: pl.DataFrame, dias_prueba: set[st
         return float(v)
 
     filas = []
-    claves = bloques.select("grupo", "franja").unique().sort("grupo", "franja")
-    for grupo, franja in claves.iter_rows():
-        sel = (pl.col("grupo") == grupo) & (pl.col("franja") == franja)
+    claves = bloques.select("servicio", "grupo", "franja").unique().sort("servicio", "grupo", "franja")
+    for servicio, grupo, franja in claves.iter_rows():
+        sel = (pl.col("servicio") == servicio) & (pl.col("grupo") == grupo) & (pl.col("franja") == franja)
         es_prueba = pl.col("dia").is_in(sorted(dias_prueba))
         b, i = bloques.filter(sel), intervalos.filter(sel)
         ba, bp, ia, ip = b.filter(~es_prueba), b.filter(es_prueba), i.filter(~es_prueba), i.filter(es_prueba)
-        f: dict[str, Any] = {"grupo": grupo, "franja": franja, "dias": ba["dia"].n_unique(), "bloques": ba.height,
+        f: dict[str, Any] = {"servicio": servicio, "grupo": grupo, "franja": franja, "dias": ba["dia"].n_unique(), "bloques": ba.height,
                              "intervalos": ia.height}
         f["suficiente"] = f["dias"] >= MIN_DIAS and ba.height >= MIN_BLOQUES and ia.height >= MIN_BLOQUES
         if f["suficiente"]:
@@ -211,7 +238,7 @@ def medir(datos: Path = DATOS, dias_de_prueba: int = 5) -> dict[str, Any]:
                 print(f"{f.stem}: sin registro de lecturas, se omite", file=sys.stderr)
                 continue
             g = gtfs_para(dia, datos)
-            b, h = medir_dia(c, f, lect, g, dia)
+            b, h = medir_dia_guardado(c, f, lect, g, dia, datos / "procesado" / "margen_dias")
             extra = [pl.lit(f.stem).alias("dia"), pl.lit(grupo_dia(dia)).alias("grupo"),
                      pl.col("inicio").map_elements(franja_de, return_dtype=pl.String).alias("franja")]
             b = b.filter(pl.col("inicio").is_between(0, 30 * 3600 - 1))
@@ -224,7 +251,7 @@ def medir(datos: Path = DATOS, dias_de_prueba: int = 5) -> dict[str, Any]:
         c.close()
     return {
         "generado_utc": ahora_utc(), "version_codigo": version_codigo(), "cuantil": CUANTIL,
-        "alcance": "troncal (agency_id 1)", "minimos": {"dias": MIN_DIAS, "bloques": MIN_BLOQUES},
+        "servicios": SERVICIOS, "minimos": {"dias": MIN_DIAS, "bloques": MIN_BLOQUES},
         "franjas_horas": FRANJAS, "fuentes": fuentes, "medidas": resumir(pl.concat(bs), pl.concat(hs), prueba),
     }
 

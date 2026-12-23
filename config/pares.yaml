@@ -13,9 +13,10 @@ pares_prueba:
   - {origen: portal_80, destino: las_aguas}
   - {origen: pradera,   destino: las_aguas}
   - {origen: portal_80, destino: pradera}
-  # Viaje con trasbordo troncal <-> zonal: se fija en la fase 1 con el enrutador (candidato: Pradera
-  # troncal <-> paraderos zonales "Estación Pradera", stop_id 56144/56145).
-  - {origen: pradera, destino: null, estado: por_definir_fase_1, nota: "trasbordo troncal-zonal"}
+
+# Viaje con trasbordo troncal -> zonal (fijado el 22-dic-2026): bus troncal y luego zonal hasta el paradero
+# Br. El Charco. Se responde con todos los buses: python -m salgo.respuesta --origen 5105 --destino 56483 --llegar 07:30
+par_trasbordo_zonal: {origen: "5105", destino: "56483"}
 
 franjas_prueba:
   manana: {llegar_antes_de: "07:30"}
