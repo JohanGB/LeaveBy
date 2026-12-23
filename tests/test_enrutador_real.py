@@ -93,3 +93,21 @@ def test_par_de_prueba_contra_stop_times(origen, destino, limite):
         mejor_directo = directos["departure_time_s"].max()
         uno = [op for op in ops if op.viajes == 1]
         assert uno and uno[0].salida_s >= mejor_directo
+
+
+def test_viaje_con_trasbordo_zonal_tiene_respuesta_con_margen():
+    import json
+
+    from salgo import margen as mg
+    from salgo.respuesta import Margen, responder
+
+    if not mg.SALIDA.is_file():
+        pytest.skip("sin margen medido en este equipo")
+    par = yaml.safe_load((RAIZ / "config" / "pares.yaml").read_text(encoding="utf-8"))["par_trasbordo_zonal"]
+    m = Margen(json.loads(mg.SALIDA.read_text(encoding="utf-8"))["medidas"], "habil")
+    llegar = e.a_segundos("07:30")
+    r = responder(red(), m, par["origen"], par["destino"], llegar)
+    assert r is not None
+    op, margen = r
+    assert {mg.SERVICIOS[x.agencia] for x in op.tramos if x.tipo == "viaje"} == {"troncal", "zonal"}
+    assert op.llegada_s + sum(margen.values()) <= llegar

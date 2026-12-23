@@ -24,6 +24,9 @@ dev = ["pytest>=7", "hypothesis>=6"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+salgo = ["*.js"]
+
 [tool.pyright]
 venvPath = "."
 venv = ".venv"

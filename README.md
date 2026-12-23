@@ -3,9 +3,9 @@
 **"Si tengo que llegar a X a tal hora, ¿a qué hora salgo y por dónde me voy?"** La respuesta que busca
 el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 de cada 10 días como hoy".
 
-> **Estado (21-dic-2026): primera respuesta con margen medido en buses reales (fase 1); validaciones
+> **Estado (22-dic-2026): primera respuesta con margen medido en buses reales (fase 1); validaciones
 > TuLlave con proceso diario e histórico 2020–2026 publicado. Todavía no da una probabilidad de llegar a tiempo.**
-> Hay enrutador y una página local con 6 trayectos de prueba; faltan los modelos. El grabador del GTFS Realtime
+> Hay enrutador y una página local que responde entre cualquier par de estaciones; faltan los modelos. El grabador del GTFS Realtime
 > está detenido hasta tener máquina en la nube. No es un servicio oficial ni reemplaza a
 > TransMiApp ni los avisos de TRANSMILENIO S.A. English: [README.en.md](README.en.md).
 
@@ -14,6 +14,7 @@ el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 d
 | Pieza | Comando | Detalle |
 |---|---|---|
 | Todo lo de la fase 1: margen, respuestas y página | `python -m salgo` | Escribe `data/procesado/salgo.html`; necesita el GTFS convertido y días grabados |
+| Respuesta entre dos paradas, con alimentadores y zonales | `python -m salgo.respuesta --origen 5105 --destino 56483 --llegar 07:30` | Los códigos son los `stop_id` del GTFS; usa el margen ya medido |
 | Grabador del Realtime (cada 30 s) | `python -m salgo.grabador` | Cobertura: `--cobertura`, `--estado`. Tarea programada: `scripts/registrar_tarea.ps1` |
 | Descarga de fuentes con SHA-256 | `python -m salgo.ingesta.descargar` | Fuentes en `config/fuentes.yaml`; huellas en `data/manifest.json` |
 | GTFS a parquet por versión | `python -m salgo.gtfs data/raw/gtfs/gtfs_actual.zip` | La versión es el SHA-256 del zip |

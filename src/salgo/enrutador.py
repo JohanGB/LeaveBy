@@ -104,6 +104,7 @@ class Red:
     pasan_por: list[list[tuple[int, int]]]          # parada -> [(patrón, posición)]
     caminatas: list[list[tuple[int, int]]]          # parada -> [(otra, segundos)] (simétrico)
     nombres_ruta: dict[str, str]
+    nombres_estacion: dict[str, str] = field(default_factory=dict)
 
     # ----------------------------------------------------------------- construcción
 
@@ -211,20 +212,33 @@ class Red:
         caminatas = _caminatas(fisicas["stop_lat"].cast(pl.Float64).to_list(),
                                fisicas["stop_lon"].cast(pl.Float64).to_list(), padre)
         return cls(fecha, version, paradas, [nombres_estacion.get(s, s) for s in paradas], padre, indice,
-                   hijos, patrones, pasan_por, caminatas, nombres_ruta)
+                   hijos, patrones, pasan_por, caminatas, nombres_ruta,
+                   {s: (nombres_estacion.get(s) or s).strip() for s in hijos})
 
     @classmethod
-    def desde_gtfs(cls, carpeta: Path, fecha: date) -> "Red":
+    def desde_gtfs(cls, carpeta: Path, fecha: date, agencias: set[str] | None = None) -> "Red":
+        """Con `agencias` solo entran los buses de esas agencias (p. ej. {"1"}: la troncal, en ~3 s)."""
         carpeta = Path(carpeta)
 
         def leer(nombre: str) -> pl.DataFrame | None:
             f = carpeta / f"{nombre}.parquet"
             return pl.read_parquet(f) if f.is_file() else None
 
+        columnas = ["trip_id", "stop_id", "stop_sequence", "arrival_time_s", "departure_time_s"]
+        paradas, rutas, viajes = leer("stops"), leer("routes"), leer("trips")
+        assert paradas is not None and rutas is not None and viajes is not None
+        if agencias is None:
+            horas = pl.read_parquet(carpeta / "stop_times.parquet", columns=columnas)
+        else:
+            rutas = rutas.filter(pl.col("agency_id").cast(pl.String).is_in(sorted(agencias)))
+            viajes = viajes.filter(pl.col("route_id").is_in(rutas["route_id"].to_list()))
+            horas = (pl.scan_parquet(carpeta / "stop_times.parquet").select(columnas)
+                     .filter(pl.col("trip_id").is_in(viajes["trip_id"].to_list())).collect())
+            # Sin los andenes que esas agencias no usan; quedan los que tienen `location_type` 1 (estaciones).
+            paradas = paradas.filter(pl.col("stop_id").is_in(horas["stop_id"].unique().to_list())
+                                     | (pl.col("location_type").cast(pl.String) == "1"))
         return cls.desde_tablas(
-            fecha, leer("stops"), leer("routes"), leer("trips"),
-            pl.read_parquet(carpeta / "stop_times.parquet",
-                            columns=["trip_id", "stop_id", "stop_sequence", "arrival_time_s", "departure_time_s"]),
+            fecha, paradas, rutas, viajes, horas,
             leer("calendar"), leer("calendar_dates"), leer("frequencies"), version=carpeta.name,
         )
 
@@ -371,7 +385,7 @@ def _buscar(red: Red, fuentes: list[int], metas: set[int], t0: int, max_viajes: 
         etiq_l.append(list(etiq_l[k - 1]))
         etiq_v.append([None] * n)
         cola: dict[int, int] = {}
-        for s in marcadas:
+        for s in sorted(marcadas):  # orden fijo: los empates dan siempre la misma ruta (y la misma que en JS)
             for pi, pos in red.pasan_por[s]:
                 if pi not in cola or (pos < cola[pi] if adelante else pos > cola[pi]):
                     cola[pi] = pos

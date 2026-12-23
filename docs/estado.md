@@ -1,8 +1,8 @@
-# Estado (21-dic-2026)
+# Estado (22-dic-2026)
 
 - **Fase 0 cerrada.** Entregable: `docs/fase0_datos.md`.
 - **Nombre público:** LeaveBy (D-015). Paquete: `salgo`.
-- **Pruebas:** 157 pasan (`python -m pytest -q`, 21-dic-2026).
+- **Pruebas:** 164 pasan (`python -m pytest -q`, 22-dic-2026); en cada PR corren en GitHub las que no piden datos locales.
 - **Licencia del código:** MIT (D-024).
 
 ## Publicación (19-dic-2026)
@@ -16,7 +16,7 @@
 - La corrida del 20-dic falló por un 429 del servidor en un solo archivo. Ahora lo repite con pausas (1, 3 y 5 min) y
   solo falla si el error es de calidad, si no bajó nada o si el día ya sale de la ventana.
 
-## Fase 1 (empezada el 19-dic-2026)
+## Fase 1 (19-dic a 22-dic-2026)
 
 - Hecho:
   - Festivos y tipo de día como regla versionada (`config/reglas/calendario.yaml`,
@@ -28,9 +28,14 @@
     (`salgo.respuesta`), página (`salgo.pagina`) y comando único `python -m salgo`.
   - Perfil de demanda (`salgo.demanda`, D-026 y D-029): une lo diario con el histórico; 122 días hábiles por
     estación en los últimos 182 días, con mediana y p90.
-- Falta:
-  - Trasbordo troncal ↔ zonal en los pares y margen medido fuera de la troncal.
-  - Escoger cualquier par en la página (D-018): hoy son los 6 trayectos de prueba, en dos horarios.
+  - **Cualquier par de estaciones a cualquier hora en la página** (D-031): 143 estaciones, buses troncales y
+    duales, calculado en el navegador sin internet. JavaScript y Python dan lo mismo valor por valor
+    (`tests/test_red_web.py`).
+  - **Margen por servicio** (D-032): troncal, dual, alimentador y zonal. Los trasbordos entre ellos se
+    responden con `python -m salgo.respuesta`.
+  - **Error de la primera respuesta corregido** (D-033): en 1 de cada 5 consultas mandaba a salir antes de lo
+    necesario, hasta 31 minutos.
+- Falta, y no depende del código:
   - Sábados: 1 día grabado, no alcanza para el margen.
 - Vacaciones escolares y días sin carro: sin fechas con fuente oficial todavía.
 
@@ -109,6 +114,5 @@ https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-histor
 
 ## Siguiente
 
-1. Terminar la fase 1: escoger cualquier par en la página y margen fuera de la troncal.
-2. Demanda zonal y dual con el histórico, descontando los operadores ausentes de los días `parcial`.
-3. Si Oracle da la máquina A1 (lo intenta GitHub, no el PC), etapa 3.
+1. Demanda zonal y dual con el histórico, descontando los operadores ausentes de los días `parcial`.
+2. Si Oracle da la máquina A1 (lo intenta GitHub, no el PC), etapa 3.

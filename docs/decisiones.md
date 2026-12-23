@@ -248,6 +248,31 @@ Estado: vigente.
 Actions. Sin máquina en la nube no se graba el GTFS Realtime y esos días no se recuperan: las validaciones cuentan
 entradas, no posiciones de buses. El margen queda con los 21 días ya grabados. Estado: vigente.
 
+**D-031 · La página lleva la red adentro y calcula en el navegador (`salgo.red_web`, `enrutador.js`).**
+- Cumple D-018 (cualquier par). Precalcular 143 × 142 pares por cada hora no era viable; la red troncal y dual
+  de un día pesa cerca de 1 MB con la página y cada cambio responde en milisegundos.
+- `enrutador.js` repite la lógica de `enrutador.py` y `respuesta.py`. Una prueba compara los dos resultados
+  exactos en redes al azar y en la red real: si cambia uno, hay que cambiar el otro.
+- Alimentadores y zonales no van en la página: son 8 millones de filas de horario. Se consultan por comando.
+
+Estado: vigente.
+
+**D-032 · El margen se mide por servicio: troncal, dual, alimentador y zonal (amplía D-025).**
+- Mismo método, mismos mínimos y misma comprobación en los 5 últimos días. No se mezclan servicios.
+- Comprobación en día hábil (meta 90 %): recorrido 80–92 % en zonal, 87–93 % en dual y 76–93 % en alimentador;
+  espera 79–93 %, 75–86 % y 83–89 %. Como en la troncal, **queda corto** en varias franjas.
+- El complementario, el especial y el cable no tienen margen: las rutas que los usan no se ofrecen.
+- Lo medido de cada día se guarda en `data/procesado/margen_dias/`; se vuelve a medir solo si cambian los
+  datos, el GTFS o el código de la medición.
+
+Estado: vigente.
+
+**D-033 · La respuesta baja el límite de llegada sin saltarse ninguna (corrige la primera versión).**
+La versión del 21-dic bajaba el límite de golpe, según el margen de las opciones que veía, y se brincaba salidas
+mejores. En 298 consultas al azar, 61 cambiaban al bajar de minuto en minuto, con una diferencia de hasta 31
+minutos. Ahora el límite baja a la última llegada encontrada menos un segundo. En 12 consultas coincidió con
+revisar todos los segundos. Estado: vigente.
+
 ## Pendientes del autor
 
 **P-1 · ~~Dónde corre el grabador~~** → D-016.

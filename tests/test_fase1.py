@@ -60,6 +60,7 @@ def _dia_sintetico(tmp, factor, hueco=None):
 
 def test_medir_dia_recupera_la_razon_y_los_intervalos_conocidos(tmp_path):
     b, h = _dia_sintetico(tmp_path, 1.5)
+    assert set(b["servicio"]) == set(h["servicio"]) == {"troncal"}
     assert b.height >= 6
     razones = (b["real"] / b["horario"]).to_list()
     assert all(r == pytest.approx(1.5, abs=0.03) for r in razones)
@@ -73,8 +74,29 @@ def test_un_hueco_de_grabacion_descarta_los_intervalos_que_lo_cruzan(tmp_path):
     assert all(i + d <= a or i >= b for i, d in h.select("inicio", "intervalo").iter_rows())
 
 
+def test_un_dia_medido_no_se_mide_otra_vez_salvo_que_cambien_los_datos(tmp_path, monkeypatch):
+    pos, lec, veces = tmp_path / "p", tmp_path / "l", []
+    pos.write_bytes(b"1")
+    lec.write_bytes(b"1")
+    tabla = pl.DataFrame({"inicio": [1.0]})
+    c = duckdb.connect()
+
+    def medir(*_):
+        veces.append(1)
+        return tabla, tabla
+
+    monkeypatch.setattr(mg, "medir_dia", medir)
+    for _ in range(2):
+        b, h = mg.medir_dia_guardado(c, pos, lec, tmp_path / "gtfs", date(2026, 12, 15), tmp_path / "g")
+        assert b.equals(tabla) and h.equals(tabla)
+    assert len(veces) == 1
+    pos.write_bytes(b"2")
+    mg.medir_dia_guardado(c, pos, lec, tmp_path / "gtfs", date(2026, 12, 15), tmp_path / "g")
+    assert len(veces) == 2
+
+
 def _medidas(**cambios):
-    return [{"grupo": "habil", "franja": f, "suficiente": True, "razon_p90": 1.2, "espera_p90_s": 300,
+    return [{"servicio": "troncal", "grupo": "habil", "franja": f, "suficiente": True, "razon_p90": 1.2, "espera_p90_s": 300,
              "espera_p90_s_por_ruta": {}, **cambios} for f in mg.FRANJAS]
 
 
@@ -94,6 +116,29 @@ def test_respuesta_respeta_el_margen_y_es_la_mas_tardia():
     op, m = r
     assert m == {"recorrido_s": 240, "espera_s": 300}
     assert (e.hhmm(op.salida_s), e.hhmm(op.llegada_s)) == ("07:00:00", "07:20:00")
+
+
+def test_cada_servicio_usa_su_propio_margen():
+    medidas = _medidas() + [{**m, "servicio": "zonal", "espera_p90_s": 900} for m in _medidas()]
+    r = responder(_linea("3"), Margen(medidas, "habil"), "a", "b", 7 * H + 1800)
+    # Margen = 240 + 900 = 1140 s. Llegar 07:30 -> llegada por horario <= 07:11.
+    assert r is not None and r[1] == {"recorrido_s": 240, "espera_s": 900}
+    assert e.hhmm(r[0].llegada_s) == "07:10:00"
+
+
+def test_no_se_salta_una_salida_mejor_con_menos_margen():
+    # El bus L (espera 1500 s) sale más tarde y tapa al C (espera 60 s), que llega apenas antes. Bajar el límite
+    # de golpe según el margen de L se brincaba el C de las 07:09 y respondía uno más temprano.
+    viajes, horarios = [], []
+    for r, desfase in (("L", 0), ("C", -60)):
+        for i in range(30):
+            t = 6 * H + 300 * i + desfase
+            viajes.append((f"{r}{i}", r))
+            horarios += [(f"{r}{i}", "a", 1, t, t), (f"{r}{i}", "b", 2, t + 1200, t + 1200)]
+    red = red_de([("a", *punto(0, 0), None), ("b", *punto(0, 5000), None)], [("L", "1"), ("C", "1")], viajes, horarios)
+    m = Margen(_medidas(razon_p90=1.0, espera_p90_s_por_ruta={"L": 1500, "C": 60}), "habil")
+    r = responder(red, m, "a", "b", 7 * H + 1800)
+    assert r is not None and r[0].tramos[0].ruta == "C" and e.hhmm(r[0].salida_s) == "07:09:00"
 
 
 def test_sin_medida_no_hay_respuesta():
