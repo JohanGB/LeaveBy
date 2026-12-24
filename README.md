@@ -1,5 +1,7 @@
 # LeaveBy — ¿A qué hora salgo? (TransMilenio troncal y SITP zonal)
 
+[![La historia del proyecto: qué es, cómo funciona y a qué se llegó](docs/historia.png)](https://johangb.github.io/proyectos/leaveby.html)
+
 **"Si tengo que llegar a X a tal hora, ¿a qué hora salgo y por dónde me voy?"** La respuesta que busca
 el proyecto es probabilística: "sal a las 6:41; llegas antes de las 7:30 en 9 de cada 10 días como hoy".
 
