@@ -1,0 +1,71 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionDual/validacionDual20261223.zip",
+  "sha256_crudo": "33b4e7200123dff22a5d5376b2061c46ff499453a375157a06b073794abb0cd8",
+  "bytes_crudo": 3318299,
+  "componente": "dual",
+  "fecha_archivo": "2026-12-23",
+  "archivo_interno": "20261223.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil"
+  ],
+  "filas_leidas": null,
+  "filas_validas": null,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2026-12-23": 57181,
+    "2026-12-24": null
+  },
+  "total_validaciones": null,
+  "celdas": 9026,
+  "celdas_suprimidas": 5877,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 1589,
+    "tipo_tarifa": 845,
+    "total": 3443
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 0.2,
+  "validaciones_visibles": {
+    "2026-12-23": 44605,
+    "2026-12-24": 0
+  },
+  "totales_ocultos": [
+    "filas_por_fecha oculto para 2026-12-24: con las celdas publicadas permitiría acotar celdas suprimidas",
+    "totales del archivo ocultos por la misma razón"
+  ],
+  "avisos": [],
+  "parquet": "validaciones_dual_20261223.parquet",
+  "sha256_parquet": "e31b2ac770492c7945c4cf589c00bf7b32d5e5732b3169288cd63f8c10d42fbb",
+  "bytes_parquet": 18720,
+  "version_codigo": "0.1.0+96ed750260d1",
+  "procesado_utc": "2026-12-24T20:02:10Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}

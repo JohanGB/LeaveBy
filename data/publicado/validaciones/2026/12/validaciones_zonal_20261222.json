@@ -1,7 +1,7 @@
 {
   "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionZonal/validacionZonal20261222.zip",
-  "sha256_crudo": "c69ea870c78bf2a3f54705245aa48d07105a678b3ad9346c70c09897b6299574",
-  "bytes_crudo": 118304621,
+  "sha256_crudo": "67c1b2a506bb70ddb86796382eb967a8fa57e7f29300074d912d6b67dadd92d8",
+  "bytes_crudo": 118304593,
   "componente": "zonal",
   "fecha_archivo": "2026-12-22",
   "archivo_interno": "20261222.csv",
@@ -53,7 +53,7 @@
     "total": 222893
   },
   "umbral_supresion": 10,
-  "segundos_proceso": 4.3,
+  "segundos_proceso": 4.1,
   "validaciones_visibles": {
     "2026-12-16": 0,
     "2026-12-21": 0,
@@ -68,8 +68,8 @@
   "parquet": "validaciones_zonal_20261222.parquet",
   "sha256_parquet": "ffe9309e2d3085d067a0f25731dc013a51c9fed4fe53938b4541043b2410cfb6",
   "bytes_parquet": 502919,
-  "version_codigo": "0.1.0+b6ae5b67f261",
-  "procesado_utc": "2026-12-23T20:00:33Z",
+  "version_codigo": "0.1.0+96ed750260d1",
+  "procesado_utc": "2026-12-24T20:01:21Z",
   "licencia_fuente": "CC-BY 4.0",
   "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
 }

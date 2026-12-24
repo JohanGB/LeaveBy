@@ -1,7 +1,7 @@
 {
   "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionDual/validacionDual20261222.zip",
-  "sha256_crudo": "c2be20858d0c2d73363dc5ed983b36750f30768cc0b3e5fd9f505d39f158c103",
-  "bytes_crudo": 3441862,
+  "sha256_crudo": "c3b4efeb9ba6adcc44d606f47dd5771eba28f4485d9b0af786aca490bed5da5e",
+  "bytes_crudo": 3441677,
   "componente": "dual",
   "fecha_archivo": "2026-12-22",
   "archivo_interno": "20261222.csv",
@@ -64,8 +64,8 @@
   "parquet": "validaciones_dual_20261222.parquet",
   "sha256_parquet": "a83c4e3937906ac3c8a20a2a02c5f33000210f725b5453f824f177498762e3f6",
   "bytes_parquet": 19049,
-  "version_codigo": "0.1.0+b6ae5b67f261",
-  "procesado_utc": "2026-12-23T20:00:34Z",
+  "version_codigo": "0.1.0+96ed750260d1",
+  "procesado_utc": "2026-12-24T20:01:46Z",
   "licencia_fuente": "CC-BY 4.0",
   "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
 }
