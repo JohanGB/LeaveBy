@@ -1,5 +1,7 @@
 # LeaveBy — when should I leave? TransMilenio BRT and SITP buses (Bogotá)
 
+[![The story of the project: what it is, how it works and where it got to](docs/historia.en.png)](https://johangb.github.io/en/projects/leaveby.html)
+
 **"If I need to be at X by a given time, when should I leave and which way should I go?"** The
 answer the project aims for is probabilistic: "leave at 6:41; you arrive before 7:30 on 9 out of 10
 days like today".
