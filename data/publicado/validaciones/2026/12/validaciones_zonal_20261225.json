@@ -1,0 +1,72 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionZonal/validacionZonal20261225.zip",
+  "sha256_crudo": "0caaedb372231cd1da1765d3a49eff6ce77b23ce86c0cf86edc91c7aa4462de0",
+  "bytes_crudo": 26518562,
+  "componente": "zonal",
+  "fecha_archivo": "2026-12-25",
+  "archivo_interno": "20261225.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil"
+  ],
+  "filas_leidas": 379800,
+  "filas_validas": 379800,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2026-12-24": 566,
+    "2026-12-25": 377778,
+    "2026-12-26": 1456
+  },
+  "total_validaciones": 379800,
+  "celdas": 143303,
+  "celdas_suprimidas": 136033,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 5238,
+    "tipo_tarifa": 3676,
+    "total": 127119
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 1.2,
+  "validaciones_visibles": {
+    "2026-12-24": 0,
+    "2026-12-25": 73926,
+    "2026-12-26": 90
+  },
+  "totales_ocultos": [],
+  "avisos": [
+    "total 377778 fuera del rango razonable (0.25–2.5 × la mediana de 10 días anteriores: 1654332): revisar si es festivo, paro o un archivo incompleto"
+  ],
+  "parquet": "validaciones_zonal_20261225.parquet",
+  "sha256_parquet": "a9a2d01d203a40bc256e2329871ac384fdde880b67812102f6e7e62d42a08aac",
+  "bytes_parquet": 247304,
+  "version_codigo": "0.1.0+42a1a6b16ec1",
+  "procesado_utc": "2026-12-26T18:54:08Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}
