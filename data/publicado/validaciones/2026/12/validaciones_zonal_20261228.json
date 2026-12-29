@@ -1,0 +1,79 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionZonal/validacionZonal20261228.zip",
+  "sha256_crudo": "3bde7bebda1e9166009f8f2c974298a486ecf6b7fbe01a39bce4b0c06a44719e",
+  "bytes_crudo": 99625741,
+  "componente": "zonal",
+  "fecha_archivo": "2026-12-28",
+  "archivo_interno": "20261228.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil"
+  ],
+  "filas_leidas": null,
+  "filas_validas": null,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2026-12-20": null,
+    "2026-12-24": null,
+    "2026-12-26": 231,
+    "2026-12-27": 399,
+    "2026-12-28": 1396744,
+    "2026-12-29": 3048
+  },
+  "total_validaciones": null,
+  "celdas": 345776,
+  "celdas_suprimidas": 286936,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 39259,
+    "tipo_tarifa": 29653,
+    "total": 218024
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 3.8,
+  "validaciones_visibles": {
+    "2026-12-20": 0,
+    "2026-12-24": 0,
+    "2026-12-26": 10,
+    "2026-12-27": 11,
+    "2026-12-28": 720791,
+    "2026-12-29": 319
+  },
+  "totales_ocultos": [
+    "filas_por_fecha oculto para 2026-12-20, 2026-12-24: con las celdas publicadas permitiría acotar celdas suprimidas",
+    "totales del archivo ocultos por la misma razón"
+  ],
+  "avisos": [],
+  "parquet": "validaciones_zonal_20261228.parquet",
+  "sha256_parquet": "07064d009e68478491668f58e96688fc58367ecd7ce6db7e2af40e0292250129",
+  "bytes_parquet": 449904,
+  "version_codigo": "0.1.0+ff642948d39e",
+  "procesado_utc": "2026-12-29T21:15:37Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}
