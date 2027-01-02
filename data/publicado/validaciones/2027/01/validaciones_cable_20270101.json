@@ -1,0 +1,71 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionCable/validacionCable20270101.zip",
+  "sha256_crudo": "182ad206c5683c008ba51a2b966948784078f7ba4bcf699ef5c9c42ce9a181f5",
+  "bytes_crudo": 380605,
+  "componente": "cable",
+  "fecha_archivo": "2027-01-01",
+  "archivo_interno": "20270101.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Acceso_Estacion",
+    "Day_Group_Type",
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil",
+    "Acceso_Estacion"
+  ],
+  "filas_leidas": 7545,
+  "filas_validas": 7545,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2027-01-01": 7545
+  },
+  "total_validaciones": 7545,
+  "celdas": 846,
+  "celdas_suprimidas": 339,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 195,
+    "tipo_tarifa": 90,
+    "total": 54
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 0.0,
+  "validaciones_visibles": {
+    "2027-01-01": 7219
+  },
+  "totales_ocultos": [],
+  "avisos": [
+    "total 7545 fuera del rango razonable (0.7–1.3 × la mediana de 2 mismos días de la semana: 15918): revisar si es festivo, paro o un archivo incompleto"
+  ],
+  "parquet": "validaciones_cable_20270101.parquet",
+  "sha256_parquet": "e0de4be8728b1434844b49705e9d6bce06a7878b46248d17c63433dc4a4c8c0c",
+  "bytes_parquet": 6278,
+  "version_codigo": "0.1.0+b95a89c677bd",
+  "procesado_utc": "2027-01-02T19:29:47Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}

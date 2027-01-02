@@ -1,0 +1,71 @@
+{
+  "url_origen": "https://validaciones.datosabiertos.transmilenio.gov.co/ValidacionTroncal/validacionTroncal20270101.zip",
+  "sha256_crudo": "f22d65f50c55e026fc7dcc8ad8771bfdac92446df18d59e75cf6601e82c1bf85",
+  "bytes_crudo": 15020316,
+  "componente": "troncal",
+  "fecha_archivo": "2027-01-01",
+  "archivo_interno": "20270101.csv",
+  "codificacion": "utf-8",
+  "separador": ",",
+  "columnas_en_archivo": [
+    "Acceso_Estacion",
+    "Day_Group_Type",
+    "Dispositivo",
+    "Emisor",
+    "Estacion_Parada",
+    "Fase",
+    "Fecha_Clearing",
+    "Fecha_Transaccion",
+    "Hora_Pico_SN",
+    "ID_Vehiculo",
+    "Linea",
+    "Nombre_Perfil",
+    "Numero_Tarjeta",
+    "Operador",
+    "Ruta",
+    "Saldo_Despues_Transaccion",
+    "Saldo_Previo_a_Transaccion",
+    "Sistema",
+    "Tipo_Tarifa",
+    "Tipo_Tarjeta",
+    "Tipo_Vehiculo",
+    "Valor"
+  ],
+  "columnas_leidas": [
+    "Estacion_Parada",
+    "Fecha_Transaccion",
+    "Tipo_Tarifa",
+    "Nombre_Perfil",
+    "Acceso_Estacion"
+  ],
+  "filas_leidas": 239981,
+  "filas_validas": 239981,
+  "filas_descartadas": {},
+  "filas_por_fecha": {
+    "2027-01-01": 239981
+  },
+  "total_validaciones": 239981,
+  "celdas": 38509,
+  "celdas_suprimidas": 23538,
+  "celdas_suprimidas_por_desglose": {
+    "nombre_perfil": 7271,
+    "tipo_tarifa": 3833,
+    "total": 12434
+  },
+  "umbral_supresion": 10,
+  "segundos_proceso": 0.6,
+  "validaciones_visibles": {
+    "2027-01-01": 194063
+  },
+  "totales_ocultos": [],
+  "avisos": [
+    "total 239981 fuera del rango razonable (0.7–1.3 × la mediana de 2 mismos días de la semana: 1068548): revisar si es festivo, paro o un archivo incompleto"
+  ],
+  "parquet": "validaciones_troncal_20270101.parquet",
+  "sha256_parquet": "0361e2a52f5eed3d5e4b8b1f07c86c72f69a6bfcebad77ef1b9b45f3efaa618f",
+  "bytes_parquet": 55706,
+  "version_codigo": "0.1.0+b95a89c677bd",
+  "procesado_utc": "2027-01-02T19:29:43Z",
+  "licencia_fuente": "CC-BY 4.0",
+  "cita": "Fuente: TRANSMILENIO S.A., Validaciones Diarias SITP (datos abiertos, CC-BY 4.0). Agregado y suprimido por LeaveBy."
+}
